@@ -4,8 +4,8 @@ PoracleNG provides a pre-built multi-arch (amd64/arm64) Docker image containing 
 
 | Image tag | Contents |
 |-----------|----------|
-| `ghcr.io/jfberry/poracleng:main` (also `:latest`) | Stable 5.2.x from the `main` branch |
-| `ghcr.io/jfberry/poracleng:develop` | 5.3 development builds from the `develop` branch |
+| `ghcr.io/jfberry/poracleng:main` (also `:latest`) | Stable release (5.4.0) from the `main` branch |
+| `ghcr.io/jfberry/poracleng:develop` | Development builds from the `develop` branch |
 | `ghcr.io/jfberry/poracleng:<sha>` | A specific commit (short SHA) |
 
 Images are rebuilt on every push to a branch, so pulling `:main` or `:develop` always gets the latest commit on that branch.
@@ -56,7 +56,7 @@ services:
       - ./poracledb:/var/lib/mysql
 
   poracle:
-    image: ghcr.io/jfberry/poracleng:main     # or :develop for 5.3
+    image: ghcr.io/jfberry/poracleng:main     # or :develop for unreleased changes
     restart: always
     ports:
       - "127.0.0.1:3030:3030"   # Processor (webhook receiver + API + metrics)
@@ -103,8 +103,8 @@ port = 3030
 !!! warning "Change `host` from the example value"
     The image sets `PORACLE_HOST=0.0.0.0`, but that only applies when `host` is **absent** from `config.toml`. `config.example.toml` sets `host = "127.0.0.1"` explicitly, which wins — so a copied example config binds to the container's loopback and nothing outside the container can reach port 3030. Set `host = "0.0.0.0"` (or delete the line). The Compose file's `127.0.0.1:3030:3030` mapping still keeps the port private to the Docker host.
 
-!!! note "PoracleNG 5.3+"
-    Because the container listens on `0.0.0.0`, 5.3 logs a startup warning if `api_secret` is blank. Set one. If you put a reverse proxy (nginx, Traefik) in front of Poracle and use `ip_whitelist` / `ip_blacklist`, list the proxy in `[processor] trusted_proxies`, otherwise every request appears to come from the proxy. See [`[processor]`](../config/processor.md).
+!!! note "PoracleNG 5.4+"
+    Because the container listens on `0.0.0.0`, 5.4 logs a startup warning if `api_secret` is blank. Set one. If you put a reverse proxy (nginx, Traefik) in front of Poracle and use `ip_whitelist` / `ip_blacklist`, list the proxy in `[processor] trusted_proxies`, otherwise every request appears to come from the proxy. See [`[processor]`](../config/processor.md).
 
 #### Database
 

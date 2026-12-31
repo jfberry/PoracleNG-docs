@@ -52,7 +52,7 @@ The processor handles webhook ingestion, in-memory matching, alert template rend
 
 ### Prerequisites
 
-- Go 1.25+ for 5.2.x (`main`), Go 1.27+ for 5.3 (`develop`) — or use [Docker](installation/docker.md) and skip Go entirely
+- Go 1.27+ — or use [Docker](installation/docker.md) and skip Go entirely
 - `bash` and `git` — `make build` runs `scripts/goldflags.sh`, which stamps the commit, branch and build date from your git checkout into the binary (shown by `!version`)
 - MySQL 8.0+ or MariaDB 10.6+
 - A Golbat instance sending webhooks

@@ -137,7 +137,7 @@ Legacy no-colon forms (`d500`) still work.
     /gym remove everything
     ```
 
-`!gym remove` with no team also removes **all** your gym rules.
+A bare `!gym remove` is refused: name a team, an ID or `everything`. See [How removing works](commands.md#how-removing-works).
 
 ## Fort Tracking
 
@@ -232,4 +232,4 @@ Add `include_empty` to also receive alerts for forts that have no name or descri
     /fort remove everything
     ```
 
-`!fort remove` with no fort type removes **all** your fort rules.
+A bare `!fort remove` is refused: name a fort type (or several), an ID or `everything`. See [How removing works](commands.md#how-removing-works).

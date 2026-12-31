@@ -4,7 +4,7 @@ This guide walks you through migrating an existing PoracleJS installation to Por
 
 ## Prerequisites
 
-- Go 1.25+ for 5.2.x (`main`) or Go 1.27+ for 5.3 (`develop`), plus `bash` and `git` — or use [Docker](../installation/docker.md) instead
+- Go 1.25+ for 5.2.x (`main`) or Go 1.27+ for 5.4 (`develop`), plus `bash` and `git` — or use [Docker](../installation/docker.md) instead
 - Node.js 18+ — **only needed to run the migration script**. PoracleNG itself has no Node.js runtime dependency.
 - Your existing PoracleJS installation accessible on the filesystem
 - Your existing database (will be auto-adopted) — **and a fresh backup of it** (`mysqldump`)
@@ -20,7 +20,7 @@ make build
 This produces a single binary at `processor/poracle-processor`. There is no separate alerter component in PoracleNG — all webhook handling, matching, rendering, and Discord/Telegram delivery happens inside the one binary.
 
 !!! danger "Back up the database before first start"
-    PoracleNG adopts your PoracleJS database in place and applies its own migrations on first startup. Several of these change data, and one (000009, in 5.3) is irreversible. A `mysqldump` taken now is your only clean way back to PoracleJS.
+    PoracleNG adopts your PoracleJS database in place and applies its own migrations on first startup. Several of these change data, and one (000009, in 5.4) is irreversible. A `mysqldump` taken now is your only clean way back to PoracleJS.
 
 ## Step 2: Run the Migration Script
 
@@ -76,11 +76,11 @@ database = "poracle"
 !!! note "api_secret location"
     The migration script moves PoracleJS's `server.apiSecret` to `[processor] api_secret`. Early PoracleNG configs kept it under `[alerter]`; PoracleNG still reads that location for backward compatibility and copies the value into `[processor]` at load time, but new configs should put it directly under `[processor]`.
 
-!!! note "IP lists and reverse proxies (5.3+)"
-    The script copies `server.ipWhitelist` / `ipBlacklist` to `[processor] ip_whitelist` / `ip_blacklist`. From 5.3 these accept exact IPs and CIDR ranges, an invalid entry stops startup, and forwarded headers are only believed from `[processor] trusted_proxies`. If PoracleJS sat behind a reverse proxy and you rely on the IP lists, add the proxy to `trusted_proxies`. See [`[processor]`](../config/processor.md).
+!!! note "IP lists and reverse proxies (5.4+)"
+    The script copies `server.ipWhitelist` / `ipBlacklist` to `[processor] ip_whitelist` / `ip_blacklist`. From 5.4 these accept exact IPs and CIDR ranges, an invalid entry stops startup, and forwarded headers are only believed from `[processor] trusted_proxies`. If PoracleJS sat behind a reverse proxy and you rely on the IP lists, add the proxy to `trusted_proxies`. See [`[processor]`](../config/processor.md).
 
-!!! note "Delegated admins (5.3+)"
-    The script converts `delegatedAdministration` to `[[discord.delegated_admins]]` / `[[telegram.delegated_admins]]`. Category targets on Discord and all Telegram delegated admins only take effect from 5.3; on 5.2.x use guild or channel IDs on Discord.
+!!! note "Delegated admins (5.4+)"
+    The script converts `delegatedAdministration` to `[[discord.delegated_admins]]` / `[[telegram.delegated_admins]]`. Category targets on Discord and all Telegram delegated admins only take effect from 5.4; on 5.2.x use guild or channel IDs on Discord.
 
 !!! warning "Migrated before PoracleNG 5.1?"
     Two migration-script bugs were fixed in 5.1. If you converted your config with an older copy of the script, check by hand:
@@ -131,7 +131,7 @@ If you use a web UI or other API clients, point them at the processor (port 3030
 
 Your existing PoracleJS database is adopted in place. On first startup, PoracleNG's migration tool detects the existing Knex-managed schema, creates a `schema_migrations` table marked at version 1, drops PoracleJS's foreign-key constraints, and then runs the remaining PoracleNG migrations. No manual database work is needed.
 
-All existing user registrations, tracking rules, profiles, and areas are preserved. Users who were on the legacy "profile 0" are moved to profile 1 by migration 000009 in 5.3 — see [Upgrading & Release Notes](../operation/upgrading.md#migration-000009-profile-0-profile-1).
+All existing user registrations, tracking rules, profiles, and areas are preserved. Users who were on the legacy "profile 0" are moved to profile 1 by migration 000009 in 5.4 — see [Upgrading & Release Notes](../operation/upgrading.md#migration-000009-profile-0-profile-1).
 
 ## Rollback
 
@@ -143,7 +143,7 @@ If you need to roll back to PoracleJS:
 4. Start PoracleJS as before
 
 !!! warning "The database is not left unchanged"
-    PoracleNG's migrations go well beyond bookkeeping. Besides `schema_migrations` and dropping the foreign keys, they add tables (`maxbattle` if missing, `summary_schedules`, `user_locations`), add columns (per-rule location/area overrides, `pvp_ranking_evolution`, `costume` on `monsters` and `raid`), drop the legacy `invasion`/`lures` unique keys, and in 5.3 rewrite profile data (000009). PoracleNG has no downgrade command, and 000009 cannot be reversed at all. Rules created under PoracleNG may also use features PoracleJS doesn't understand.
+    PoracleNG's migrations go well beyond bookkeeping. Besides `schema_migrations` and dropping the foreign keys, they add tables (`maxbattle` if missing, `summary_schedules`, `user_locations`), add columns (per-rule location/area overrides, `pvp_ranking_evolution`, `costume` on `monsters` and `raid`), drop the legacy `invasion`/`lures` unique keys, and in 5.4 rewrite profile data (000009). PoracleNG has no downgrade command, and 000009 cannot be reversed at all. Rules created under PoracleNG may also use features PoracleJS doesn't understand.
 
     Pointing PoracleJS at the migrated database may appear to work, but it is untested and unsupported. Restore your backup instead — any tracking changes made while on PoracleNG will be lost.
 
@@ -151,7 +151,7 @@ If you need to roll back to PoracleJS:
 
 ### Processor won't start
 
-- Check your Go version: `go version` — 1.25+ for 5.2.x, 1.27+ for 5.3 (`develop`)
+- Check your Go version: `go version` — 1.25+ for 5.2.x, 1.27+ for 5.4 (`develop`)
 - Check `logs/processor.log` for errors
 - Verify database credentials in `config/config.toml`
 - Confirm `config/config.toml` exists (the start script refuses to run without it)

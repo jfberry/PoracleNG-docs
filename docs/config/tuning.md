@@ -20,13 +20,18 @@ Tiles are generated asynchronously: webhook handlers submit tile requests to a q
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `tileserver_concurrency` | int | `2` | Tile worker goroutines (parallel POSTs to the tileserver). |
-| `tileserver_timeout` | int | `10000` | HTTP timeout per tile POST (ms). |
+| `tileserver_concurrency` | int | `5` | Tile worker goroutines (parallel POSTs to the tileserver). `2` in 5.4.0 and earlier. |
+| `tileserver_timeout` | int | `30000` | HTTP timeout per tile POST (ms). `10000` in 5.4.0 and earlier. |
 | `tileserver_queue_size` | int | `100` | Max pending tile requests. Overflow uses the fallback URL. |
-| `tileserver_deadline` | int | `10000` | Max time (ms) a payload waits for its tile before falling back. |
+| `tileserver_deadline` | int | `30000` | Max time (ms) a payload waits for its tile before falling back. `10000` in 5.4.0 and earlier. |
 | `tileserver_failure_threshold` | int | `5` | Consecutive failures before the tileserver circuit breaker opens. |
 | `tileserver_cooldown_ms` | int | `30000` | How long the breaker stays open before retrying. |
 | `tileserver_pregen_ttl` | int | `86400` | TTL (seconds) requested for pregenerated tiles. `-1` = send no TTL. Can be overridden per map type with [`tileserver_settings.<type>.ttl`](geocoding.md#geocodingtileserver_settingstype). |
+
+!!! info "Higher tile defaults on `develop`"
+    The new defaults (5 workers, 30 s) apply only when the keys are missing from your `config.toml`. The old example config set all three, so if you copied it, change them yourself. Rampardos copes well with 5 or more concurrent tiles; an older tileserver may need fewer.
+
+An alert that gives up on its tile is sent with the fallback image and logged at `WARN` as `gave up waiting for <type> tile after …`, or `skipped waiting for <type> tile, render queue … is over 80% full`. If you see many of these, typically at the top of the hour when the weather changes, raise `tileserver_concurrency` if the tileserver has headroom. See [Monitoring](../operation/monitoring.md#tile-problems).
 
 ## Geocoding
 
@@ -63,4 +68,4 @@ Used only when [`[validation] url`](validation.md) is set.
 
 ## Unused keys
 
-`encounter_cache_ttl`, `batch_size` and `flush_interval_millis` are still accepted, but PoracleNG doesn't use them (they are no longer in the 5.3 `config.example.toml`). `max_database_connections`, `concurrent_matched_processors` and `matched_max_queue_size` were removed with the old alerter and are ignored. All of these can be deleted from your config.
+`encounter_cache_ttl`, `batch_size` and `flush_interval_millis` are still accepted, but PoracleNG doesn't use them (they are no longer in the 5.4 `config.example.toml`). `max_database_connections`, `concurrent_matched_processors` and `matched_max_queue_size` were removed with the old alerter and are ignored. All of these can be deleted from your config.

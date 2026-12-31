@@ -4,10 +4,10 @@ This page covers what changes between PoracleNG releases and what to check when 
 
 | Branch | Version | Go (source builds) | Docker tag |
 |--------|---------|--------------------|------------|
-| `main` | 5.2.x (current: 5.2.1) | 1.25+ | `ghcr.io/jfberry/poracleng:main` / `:latest` |
-| `develop` | 5.3.0-dev | 1.27+ | `ghcr.io/jfberry/poracleng:develop` |
+| `main` | 5.4.0 (10 November 2026) | 1.27+ | `ghcr.io/jfberry/poracleng:main` / `:latest` |
+| `develop` | 5.4.0 plus the [unreleased changes](#unreleased) below | 1.27+ | `ghcr.io/jfberry/poracleng:develop` |
 
-`!version` shows the version you are running, with the branch, commit and build date.
+`!version` shows the version you are running, with the branch, commit and build date. There was no 5.3.0 release: `develop` builds reported 5.3.0 for a while, and that work shipped as 5.4.0. The full list of changes is in the [changelog](https://github.com/jfberry/PoracleNG/blob/develop/CHANGELOG.md).
 
 ## Before Every Upgrade
 
@@ -29,10 +29,34 @@ Then:
 
 ---
 
-## 5.3.0 (develop) { #530-develop }
+## Unreleased (develop) { #unreleased }
 
-!!! info "PoracleNG 5.3+"
-    Everything in this section is only on the `develop` branch / `:develop` image so far.
+!!! info "`develop` only"
+    Everything in this section is on the `develop` branch / `:develop` image and not in a release yet.
+
+### Check when upgrading
+
+- **Higher tile defaults.** `[tuning] tileserver_concurrency` now defaults to `5` (was `2`), and `tileserver_timeout` and `tileserver_deadline` to `30000` ms (were `10000`). An alert can now wait up to 30 seconds for its map. If your `config.toml` sets these keys (the old example config did), your values still apply; change them yourself to get the new defaults. See [`[tuning]`](../config/tuning.md#tileserver).
+- **Slash commands re-register once** on the first start. This is harmless.
+- **Discord library changed** from discordgo to disgo for commands, buttons, reconciliation, roles and auto-create. This fixes a crash on newer Discord component types. Alert delivery is unchanged. The bot now also requests the `GUILDS` intent, which isn't privileged, so there is nothing to enable.
+
+### New
+
+- **Deleting a registered channel or thread disables it.** Its Poracle registration is disabled at once and an admin notice is posted.
+- **`distance`, `bearing`, `bearingEmoji` and `userTrackDistance` work in every alert type with a location**, not just pokemon. See [Distance and Bearing](../configuration/dtsfields.md#distance-and-bearing).
+- **Missing maps are logged.** A `WARN` says when an alert gave up on its tile, the status line counts them, and there is a new metric. See [Tile Problems](monitoring.md#tile-problems).
+- **Renamed slash commands and options work.** Overriding a `slash.cmd.*` or `slash.opt.*` name in `custom.en.json` used to break the option. See [Multi-Language](../configuration/multilang.md#renaming-slash-commands).
+- **Telegram `/command@botname`** is understood in groups, which is what Telegram sends when a command is picked from the menu. Commands addressed to another bot are ignored.
+- **Clearer template errors.** A syntax error now says "Template compile error" and an unreadable `templateFile` says "Template could not be loaded", instead of "Template not found".
+- **Fewer missing maps** when the server is busy: tiles nobody will use are cancelled, late tiles are used if they arrived in time, and inline mode shows the fallback image if a tile fails.
+- **`monsterChanged` alerts get a map** when only that template uses one.
+- **The DTS editor writes TOML templates with `'''`**, so JSON escapes such as `\n` survive a save.
+
+---
+
+## 5.4.0 { #540 }
+
+Released 10 November 2026. If you are coming from 5.2.x, read the Breaking / Action Required list first.
 
 ### Breaking / Action Required
 
@@ -79,14 +103,25 @@ Go profiling is no longer served unauthenticated. It only exists with `[processo
 
 `!restore` now clears **every** tracking type on the target's current profile and refills it from the backup in one transaction, so types missing from the backup end up empty. Before, it only replaced the types present in the file. Table and column names in the file are validated first. See [Backup & Restore](admincommands.md#backup-restore).
 
+#### Removing rules: a bare `remove` is refused
+
+A bare `!quest remove`, `!gym remove`, `!fort remove` or `!invasion remove` used to delete **every** rule of that type. All tracking commands now need you to say what to remove, or to type `… remove everything`. Unknown words, and arguments the remove doesn't use, are refused before anything is deleted. Tell your users if they rely on the old form. See [How removing works](../userguide/commands.md#how-removing-works).
+
+#### Mixed-collation databases and migration 000009
+
+On databases that came from PoracleJS, tables can have different collations. The first builds of migration 000009 failed on them with `Illegal mix of collations`, and on MariaDB 10.5/10.6 with `BLOB/TEXT column 'id' used in key specification without a key length`. The 5.4.0 release fixes both.
+
+- A database left "dirty" at 000009 is retried on the next start. A dirty state at any other version now **stops startup** instead of being skipped.
+- If you ran an early `develop` build that failed 000009 and then started anyway, the migration is recorded as done but never ran. Stop the processor, back up, set `schema_migrations` to version `8` with `dirty = 0`, and start again. Do this only for 000009. Details are in [`migration-collations.md`](https://github.com/jfberry/PoracleNG/blob/main/docs/migration-collations.md).
+
 #### API v2 response shapes and stable rule uids
 
-API v2 clients need updating: humans and profiles now use real booleans and arrays instead of the v1 `0`/`1` flags and JSON-encoded strings, `language` is `""` when unset, location bodies and `check-location` use `latitude`/`longitude` instead of `lat`/`lon`, and the snapshot's `summaries[]` loses `id`. `PUT …/tracking/{type}/{uid}` now keeps the rule's `uid`, and editing a rule through a bot command, v1 or v2 `POST` keeps its `uid` too, so `id:N` references, rule mutes and alert buttons survive edits. v1 is unchanged. See [API v2](../api/v2/index.md#response-shapes) and [v2 tracking](../api/v2/tracking.md).
+API v2 clients need updating: humans and profiles now use real booleans and arrays instead of the v1 `0`/`1` flags and JSON-encoded strings, `language` is `""` when unset, location bodies and `check-location` use `latitude`/`longitude` instead of `lat`/`lon`, and the snapshot's `summaries[]` loses `id`. `PUT …/tracking/{type}/{uid}` now keeps the rule's `uid`, and editing a rule through a bot command, v1 or v2 `POST` keeps its `uid` too, so `id:N` references, rule mutes and alert buttons survive edits. Also new in 5.4.0: `401` responses are problem+json, a `tracking` mute needs `tracking_type`, and `PUT` refuses near-duplicates with `409`. In v1, `distance` is now limited to `[tracking] max_distance`, and `override_areas` the user may not select are refused with `400`. See [API v2](../api/v2/index.md#response-shapes) and [v2 tracking](../api/v2/tracking.md).
 
 #### Other behaviour changes
 
 - **Commands are stricter.** Arguments that used to be accepted and ignored are now reported: `!track … shiny`, an unknown `move:` on `!raid` / `!maxbattle` (it used to mean "any move"), and `gen`/type names on `!raid`. `!maxbattle` with a gen or type but no pokemon is refused. An unrecognised word on `!invasion remove` / `!incident remove` is rejected; it used to delete **every** invasion rule.
-- **`!quest` with several rewards** now creates a rule for each reward named, not just the first.
+- **`!quest` with several rewards** now creates a rule for each reward and each item named, not just the first.
 - **`user` target override** must be numeric (`user:123…`, `user-100…`). Words that merely start with "user" are no longer taken as an override.
 - **Admins bypass `[discord.command_security]`** on text commands and `POST /api/command` too, not just slash commands.
 - **Delegated admins work:** Discord category targets (and a thread's parent channel), `[[telegram.delegated_admins]]`, and Telegram community admins managing their groups and running `/userlist`. See [Discord](discord.md#delegated-admins) and [Telegram](telegram.md#delegated-admins-and-tracking-admins).
@@ -101,10 +136,17 @@ API v2 clients need updating: humans and profiles now use real booleans and arra
 
 - **Pokemon `edit`.** `!track … edit` edits the original alert in place when the pokemon changes, instead of sending a threaded follow-up. New `[tracking]` keys: `pokemon_edit` (default `true`) and `pokemon_edit_window_mins` (default `5`, `0` = no limit). Slash `/track`, `/raid`, `/egg` and `/lure` gain an `edit` option.
 - **`[tracking] default_edit`.** A list of alert types that behave as if every rule had `edit`. Supported types are `pokemon`, `raid`, `egg`, `lure` and `incident`.
+- **`[tracking] max_areas`** limits how many areas a user can select per profile and per rule. Both it and `max_distance` now apply to users only, not to admins or channels. See [`[tracking]`](../config/tracking.md).
+- **`exemptFromAreaSecurity`** on a geofence, and **`prune_user_areas`** under `[reconciliation.*]`. See [Area Security](../configuration/areasecurity.md#exempt-fences).
+- **`@everyone` as a role:** the server (guild) ID in `user_role` matches every member, as it did in PoracleJS. Without this, `remove_invalid_users = true` disabled every member of such a community.
+- **Telegram photo captions**, so a map and its text can be one message. See [Photo Captions](../configuration/dts.md#photo-captions).
+- **Raid weather forecast fields** (`weatherChange` and friends) on hatched raids.
+- **`[geocoding] local_language`** for Photon outside English, German and French areas. See [Photon](../configuration/geocoding.md#photon).
+- **Discord startup retries.** A temporary DNS or network failure at startup is retried instead of leaving Discord commands off until a restart. Webhooks, the API and Telegram start in the meantime.
 - **PVP `level_caps` mismatch warning.** If Golbat sends ranks for a level cap that isn't in `[pvp] level_caps`, a `PVP configuration mismatch` warning is logged once per cap. Those ranks were always ignored; now you are told.
 - **Unsubscribe button** now works on pokemon and fort-update alerts.
 - **PoracleJS DTS compatibility** improvements: custom maps (`{{map}}` / `{{map2}}`), evolution fields, extra string helpers, and `GET /api/dts/custommaps` for the DTS editor.
-- **API:** v2 tracking accepts `ping`, `DELETE /api/v2/humans/{id}/location` clears a location, v2 clamps distances to `[tracking] max_distance`, and there is a new `GET /api/geocode/reverse`.
+- **API:** v2 tracking accepts `ping`, `DELETE /api/v2/humans/{id}/location` clears a location, v2 clamps distances to `[tracking] max_distance`, and there is a new `GET /api/geocode/reverse`. Tracking gains `dry_run`, `previous` and a bulk `PATCH`; areas gain `DELETE` and `PATCH`.
 - `!poracle-admin config` output is now in code blocks, which fixes mangled `snake_case` keys on Telegram.
 - **`!poracle-test nest riverside`:** bundled nest test data. With `location: "current"` the nest (and its polygon) moves to the tester.
 - **`!script`** now exports `!maxbattle` and `!fort` rules.
@@ -131,7 +173,7 @@ API v2 clients need updating: humans and profiles now use real booleans and arra
 
 ---
 
-## 5.2.x (main) { #52x-main }
+## 5.2.x { #52x }
 
 ### Breaking / Action Required
 

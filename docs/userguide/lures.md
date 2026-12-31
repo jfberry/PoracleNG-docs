@@ -90,5 +90,7 @@ Legacy no-colon forms (`d500`) still work.
     /lure remove id:12
     ```
 
-!!! note "5.3+"
-    Removing a lure rule by ID (`!lure remove id:N`, `!untrack lure id:N`, or picking a rule in the Discord `/untrack lure` menu) only works from 5.3. Older builds replied "No lure type specified", so remove by lure type instead.
+!!! note "5.4+"
+    Removing a lure rule by ID (`!lure remove id:N`, `!untrack lure id:N`, or picking a rule in the Discord `/untrack lure` menu) only works from 5.4. Older builds replied "No lure type specified", so remove by lure type instead.
+
+A bare `!lure remove` is refused: name a lure type, an ID or `everything`. See [How removing works](commands.md#how-removing-works).

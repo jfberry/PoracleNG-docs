@@ -3,10 +3,10 @@
 This page lists the fields each alert template type can use. For how templates are loaded, chosen and formatted, see [Alert Templates (DTS)](dts.md). For helpers, custom maps and emoji, see [Advanced DTS](dtsadvanced.md).
 
 !!! note "Versions"
-    `main` is PoracleNG 5.2.x and `develop` is 5.3.0-dev. Fields marked **5.3+** exist only on `develop`. Everything else works on both.
+    Fields marked **5.4+** need PoracleNG 5.4.0 or later. Behaviour marked **`develop`** is not in a release yet.
 
 !!! tip "See exactly what a template gets"
-    The DTS editor endpoint `POST /api/dts/enrich` (used by PoracleWeb and the [Config UI](config-ui.md)) returns the complete variable map for a sample webhook. `GET /api/dts/fields` and `GET /api/dts/fields/{type}` return the editor's field catalogue. The catalogue is maintained by hand, so where it disagrees with this page, check the enrich output. On 5.3+ it only lists fields the code produces, under their real names; the 5.2 catalogue offers some that don't exist (for example `isNight`, `areasList`, `weatherTthh`, `totalStationedPokemon`, `cp20`, `sunriseTime`), and `distance`/`bearing` for every type.
+    The DTS editor endpoint `POST /api/dts/enrich` (used by PoracleWeb and the [Config UI](config-ui.md)) returns the complete variable map for a sample webhook. `GET /api/dts/fields` and `GET /api/dts/fields/{type}` return the editor's field catalogue. The catalogue is maintained by hand, so where it disagrees with this page, check the enrich output. On 5.4+ it only lists fields the code produces, under their real names; the 5.2 catalogue offers some that don't exist (for example `isNight`, `areasList`, `weatherTthh`, `totalStationedPokemon`, `cp20`, `sunriseTime`), and `distance`/`bearing` for every type.
 
 ## How Fields Are Resolved
 
@@ -40,7 +40,7 @@ These are available on every alert type that comes from a webhook. The address f
 
 | Field | Description |
 |---|---|
-| `latitude`, `longitude` | Alert location. For nests it's the nest centre, and for `fort-update` it's the fort (**5.3+**). |
+| `latitude`, `longitude` | Alert location. For nests it's the nest centre, and for `fort-update` it's the fort (**5.4+**). |
 | `addr` | Address built from `[locale] address_format` |
 | `formattedAddress` | The provider's full formatted address |
 | `streetName`, `streetNumber` | Street name and number |
@@ -91,14 +91,16 @@ Times are formatted using `[locale] time`. These types have no `time`/`tth*` fie
 
 | Field | Types | Description |
 |---|---|---|
-| `distance` | pokemon types | Metres from the user's location to the alert |
-| `bearing` | pokemon types | Bearing from the user, in degrees |
-| `bearingEmoji` | pokemon types | Arrow emoji for the direction |
-| `userTrackDistance` | pokemon types | The matched rule's distance in metres (`0` when the rule is area-based). If several rules match, it's the largest. |
+| `distance` | all with one location | Metres from the user's location to the alert |
+| `bearing` | all with one location | Bearing from the user, in degrees |
+| `bearingEmoji` | all with one location | Arrow emoji for the direction |
+| `userTrackDistance` | all with one location | The matched rule's distance in metres (`0` when the rule is area-based). For pokemon, if several rules match, it's the largest. |
 | `userDistanceTrack` | all alert types | `true` when the matched rule was distance-based rather than area-based |
 
 !!! note
-    The "pokemon types" are `monster`, `monsterNoIv` and `monsterChanged`. Other types work out the distance internally, but only pokemon alerts expose it to templates.
+    "All with one location" means every type except `weatherchange` and `questSummary`. In 5.4.0 and earlier only `monster`, `monsterNoIv` and `monsterChanged` had the first four fields; in other types they came out as `0` or empty.
+
+    Distance is measured from the matched rule's saved location, or else the profile's or the user's own location. Non-pokemon alerts are normally rendered once and shared by everyone with the same template. A template that uses one of these four fields, directly or in a partial, is rendered once **per user** instead, which costs more on a busy server.
 
 ### Game Weather
 
@@ -149,7 +151,7 @@ Every type that names a pokemon uses the same fields:
 | Field | Alias / raw | Description |
 |---|---|---|
 | `pokemon_id`, `pokemonId`, `id` | | Pokedex number |
-| `formId` (**5.3+**) | `form` | Form id |
+| `formId` (**5.4+**) | `form` | Form id |
 | `encounterId` | `encounter_id` | Encounter id |
 | `spawnpointId`, `pokestopId` | `spawnpoint_id`, `pokestop_id` | Spawn point and nearby pokestop ids |
 | `pokestopName` | `pokestop_name` | Nearby pokestop name, if the scanner sends it |
@@ -228,14 +230,14 @@ The fields below are filled only when the forecast for the next hour would chang
 | Field | Description |
 |---|---|
 | `hasEvolutions` | The species evolves |
-| `hasMegaEvolutions` | **5.3+:** a mega evolution exists anywhere in the evolution chain (Electrike → Mega Manectric). On 5.2 it only checks the species itself. |
+| `hasMegaEvolutions` | **5.4+:** a mega evolution exists anywhere in the evolution chain (Electrike → Mega Manectric). On 5.2 it only checks the species itself. |
 | `evolutions` | Every later evolution, found by walking the chain (Bulbasaur lists Ivysaur and Venusaur) |
 | `megaEvolutions` | Mega and primal forms available along the chain |
 | `prevEvolutions` | Pokemon that evolve into this one: `{id, form, name, formName, formNormalised, fullName, evolutionRequirement}` |
 
-Each `evolutions` entry has: `id`, `form`, the [name fields](#pokemon-names) (`name`, `formName`, `formNormalised`, `fullName`, and on **5.3+** also `nameEng`, `formNameEng`, `formNormalisedEng`, `fullNameEng`), `typeName`, `typeEmojiKeys`, `baseStats` and `evolutionRequirement`. **5.3+** adds `typeEmoji` (joined string) and `emoji` (array).
+Each `evolutions` entry has: `id`, `form`, the [name fields](#pokemon-names) (`name`, `formName`, `formNormalised`, `fullName`, and on **5.4+** also `nameEng`, `formNameEng`, `formNormalisedEng`, `fullNameEng`), `typeName`, `typeEmojiKeys`, `baseStats` and `evolutionRequirement`. **5.4+** adds `typeEmoji` (joined string) and `emoji` (array).
 
-Each `megaEvolutions` entry has: `evolution` (temp-evolution id), `fullName`, `typeName`, `typeEmojiKeys` and `baseStats`. **5.3+** adds `fullNameEng`, `typeEmoji` and `emoji`.
+Each `megaEvolutions` entry has: `evolution` (temp-evolution id), `fullName`, `typeName`, `typeEmojiKeys` and `baseStats`. **5.4+** adds `fullNameEng`, `typeEmoji` and `emoji`.
 
 Inside a loop, use `../` to reach the alert's own fields:
 
@@ -334,7 +336,7 @@ All [pokemon fields](#pokemon-monster-monsternoiv) are available and describe th
 | `rsvps` | | Upcoming RSVP slots: `{timeSlot, time, goingCount, maybeCount}` (also `timeslot`, `going_count`, `maybe_count`) |
 
 !!! note
-    On 5.3+ `{{ex}}` is true when either `ex_raid_eligible` (Golbat) or the older `is_ex_raid_eligible` is set. On 5.2 it only reads `is_ex_raid_eligible`, so with Golbat it's always empty; use `{{ex_raid_eligible}}` there.
+    On 5.4+ `{{ex}}` is true when either `ex_raid_eligible` (Golbat) or the older `is_ex_raid_eligible` is set. On 5.2 it only reads `is_ex_raid_eligible`, so with Golbat it's always empty; use `{{ex_raid_eligible}}` there.
 
 For an **egg**, `time` is the **hatch time**, `tth*` counts down to the hatch, and `disappearTime` is the raid end.
 
@@ -343,7 +345,7 @@ For an **egg**, `time` is the **hatch time**, `tth*` counts down to the hatch, a
 | Field | Alias / raw | Description |
 |---|---|---|
 | `pokemon_id`, `pokemonId`, `id` | | Boss pokedex number |
-| `formId` (**5.3+**) | `form` | Form id |
+| `formId` (**5.4+**) | `form` | Form id |
 | names | `formname` | See [Pokemon Names](#pokemon-names), including `costumeName` |
 | `megaName` | | Same as `fullName` (including mega name, form and costume) |
 | `evolution`, `evolutionName` | | Temp-evolution id and its name (`Mega`, `Primal` …) |
@@ -356,7 +358,7 @@ For an **egg**, `time` is the **hatch time**, `tth*` counts down to the hatch, a
 | `shinyPossible`, `shinyPossibleEmoji` | | Shiny |
 | `hasEvolutions`, `hasMegaEvolutions`, `evolutions`, `megaEvolutions`, `prevEvolutions` | | See [Evolutions](#evolutions) |
 
-Raids have no forecast fields: `weatherChange`, `weatherCurrentName`, `weatherNextName` and `weatherChangeTime` are never set, even though the upstream DTS.md lists them for raids. Only `weatherForecastCurrent`, `weatherForecastNext` and `nextHourTimestamp` are available.
+**Weather forecast (5.4+).** A hatched raid also gets `weatherChange`, `weatherChangeTime`, `weatherCurrentName`, `weatherCurrentEmoji`, `weatherNextName` and `weatherNextEmoji`, with the same meaning as [for pokemon](#weather-forecast), but only when the forecast could change the boss's boost before the raid ends. They are never set for eggs. `weatherForecastCurrent`, `weatherForecastNext` and `nextHourTimestamp` are always available.
 
 ### `rsvpChanges`
 
@@ -400,7 +402,7 @@ Users who track quests with `summary` get their buffered quests as grouped messa
 | `quests` | One entry per pokestop. Each has every [`quest`](#quest-quest) field plus `pokestopName`, `pokestopUrl`, `latitude`, `longitude`, `pokestop_id` and `withAR`. |
 | `areas`, `matched`, `now` | Computed fields |
 
-Pokestop names are sanitised (**5.3+**). There are no top-level address, map-link or time fields; use the ones inside `{{#each quests}}`.
+Pokestop names are sanitised (**5.4+**). There are no top-level address, map-link or time fields; use the ones inside `{{#each quests}}`.
 
 ## Invasion (`invasion`)
 
@@ -447,7 +449,7 @@ Used for Pokémon Showcase contests. They're tracked as incidents (the `showcase
 | `showcaseFocusType` | `pokemon`, `type`, `alignment`, `class`, `family`, `buddy`, `generation`, `hatched`, `mega` or `shiny` |
 | `showcaseFocusCategory` | Translated category, e.g. `Type` |
 | `showcaseFocusName` | Translated value, e.g. `Steel` or `3+`. Empty for `hatched`/`mega`/`shiny`. |
-| `showcaseFocusEmoji` | Emoji for the focus category (**5.3+**; always empty on 5.2). Defaults to 🏆; override per focus with the `showcase-focus-<type>` keys in `emoji.json` (e.g. `showcase-focus-type`). |
+| `showcaseFocusEmoji` | Emoji for the focus category (**5.4+**; always empty on 5.2). Defaults to 🏆; override per focus with the `showcase-focus-<type>` keys in `emoji.json` (e.g. `showcase-focus-type`). |
 
 Each `showcase` entry has: `rank`, `score`, `scoreFormatted`, `pokemonId`, `pokemonName`, `formId`, `formName`, `fullName` (with a Shadow/Purified prefix and mega name), `costumeId`, `costumeName`, `genderId`, `genderName`, `genderEmojiKey`, `shiny`, `shinyEmoji`, `tempEvolutionId`, `tempEvolutionName`, `alignment`, `alignmentName`, `badge`, `background` and `imgUrl`.
 
@@ -476,7 +478,7 @@ Each `showcase` entry has: `rank`, `score`, `scoreFormatted`, `pokemonId`, `poke
 | `gymId`, `gymName`, `gymUrl` | `gym_id`/`id`, `name`, `url` | Gym (the name is sanitised) |
 | `teamId`, `teamName`, `teamNameEng`, `teamEmoji`, `teamColor` | `team_id` | New team |
 | `oldTeamId`, `oldTeamName`, `oldTeamNameEng` | | Previous team |
-| `oldTeamEmoji` | | Emoji of the previous team (`oldTeamId`). **5.3+**; always empty on 5.2. |
+| `oldTeamEmoji` | | Emoji of the previous team (`oldTeamId`). **5.4+**; always empty on 5.2. |
 | `previousControlId`, `previousControlName`, `previousControlNameEng` | | The last team that held the gym: the last non-zero team Poracle saw on it, so it survives a period of being uncontested. `-1` when unknown. |
 | `previousControlTeamEmoji` | | Emoji of the previous controlling team (`previousControlId`). On 5.2 this wrongly showed the `oldTeamId` emoji. |
 | `gymColor`, `color` | | New team colour |
@@ -490,7 +492,7 @@ Each `showcase` entry has: `rank`, `score`, `scoreFormatted`, `pokemonId`, `poke
 |---|---|---|
 | `nestName`, `nestId` | `nest_name`, `nest_id` | Nest (park) name and id |
 | `pokemonId` | `pokemon_id` | Pokedex number. `{{id}}` is **not** set for nests. |
-| `formId` (**5.3+**) | `form` | Form id |
+| `formId` (**5.4+**) | `form` | Form id |
 | names | | See [Pokemon Names](#pokemon-names) (no costume) |
 | `typeName`, `typeNameEng`, `typeEmoji`, `emoji`, `types`, `color` | | Types |
 | `pokemonCount`, `pokemonSpawnAvg` | `pokemon_avg`, `pokemon_ratio` | Spawn count and average per hour |
@@ -503,9 +505,9 @@ Each `showcase` entry has: `rank`, `score`, `scoreFormatted`, `pokemonId`, `poke
 
 | Field | Alias / raw | Description |
 |---|---|---|
-| `stationName`, `stationId` | `station_name`, `station_id` | Power Spot. The name is sanitised on **5.3+**. |
+| `stationName`, `stationId` | `station_name`, `station_id` | Power Spot. The name is sanitised on **5.4+**. |
 | `pokemonId` | `battle_pokemon_id` | Boss pokedex number |
-| `id` | | Boss pokedex number, same as `pokemonId` (**5.3+**). On 5.2 `{{id}}` is the raw station id; use `pokemonId` for the boss and `stationId` for the station. |
+| `id` | | Boss pokedex number, same as `pokemonId` (**5.4+**). On 5.2 `{{id}}` is the raw station id; use `pokemonId` for the boss and `stationId` for the station. |
 | `form`, `formId`, `gender`, `costume`, `alignment` | | Boss identity |
 | names, `megaName` | `formname` | See [Pokemon Names](#pokemon-names). `megaName` equals `fullName`. |
 | `level`, `levelName`, `levelNameEng` | `battle_level` | Battle level |
@@ -530,8 +532,8 @@ Max battles have no evolution fields. The `gymName`/`gymUrl`/`gymId` aliases exi
 | `gameplay_condition`, `old_gameplay_condition` | raw | Weather ids |
 | `s2_cell_id`, `source`, `updated`, `coords` | raw | Weather cell, source (`webhook` or inferred from pokemon), update time and cell corners |
 | `weatherTth` | | Time until the next hour: `{{weatherTth.hours}}`, `{{weatherTth.minutes}}`, `{{weatherTth.seconds}}` |
-| `enrichedActivePokemons` | | The recipient's tracked pokemon that this change affects (always set) |
-| `activePokemons` | | Same list, but only when `[weather] show_altered_pokemon_static_map = true` |
+| `enrichedActivePokemons` | | The recipient's tracked pokemon that this change affects. Needs `[weather] show_altered_pokemon = true` |
+| `activePokemons` | | The same list. In 5.2 it also needed `show_altered_pokemon_static_map` |
 
 Each affected pokemon has: `pokemon_id`, `form`, `iv`, `cp`, `latitude`, `longitude`, `disappearTime` (a **unix timestamp**), `name`, `nameEng`, `formName`, `formNormalised`, `fullName`, `fullNameEng` and `imgUrl`.
 
@@ -548,7 +550,7 @@ Weather change alerts include the address, `imgUrl`, `staticMap` and time-of-day
 | `name`, `description`, `imgUrl` | Current values (the newest available) |
 | `oldName`, `oldDescription`, `oldImageUrl` (`oldImgUrl`), `oldLatitude`, `oldLongitude` | Before the change |
 | `newName`, `newDescription`, `newImageUrl` (`newImgUrl`), `newLatitude`, `newLongitude` | After the change |
-| `latitude`, `longitude` | Fort location (**5.3+**) |
+| `latitude`, `longitude` | Fort location (**5.4+**) |
 | `zoom`, `map_latitude`, `map_longitude` | Map position covering the old and new locations |
 | `change_type`, `edit_types` | Raw webhook fields |
 
@@ -563,7 +565,7 @@ These templates are shown when a user registers and when they run `!help`. They 
 | `prefix` | The bot's command prefix (`!` or `/`) |
 | `userIsAdmin` | `help` only: the user is an admin |
 
-`{{prefix}}` exists **only** in these templates. On 5.3+ helpers in them use the user's language (`!help`, the `!poracle` greeting) or `[general] locale` (greetings sent by role reconciliation); on 5.2 they always use English.
+`{{prefix}}` exists **only** in these templates. On 5.4+ helpers in them use the user's language (`!help`, the `!poracle` greeting) or `[general] locale` (greetings sent by role reconciliation); on 5.2 they always use English.
 
 ## Button Responses (`buttonResponse`)
 

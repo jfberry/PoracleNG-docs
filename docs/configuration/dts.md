@@ -83,11 +83,11 @@ So with both a German default and a language-less default, a German user gets th
 Template **ids don't carry over between languages**. If a German user asks for `template:2` and you only have an English `2`, they get the German **default** template, not your English `2`. Give every language each id you use, or give the template no language. A missing `monsterNoIv` template falls back to `monster`.
 
 !!! warning "5.2: language-less default wins"
-    In 5.2 a bug let step 4 override step 3, so a default entry with **no** language beat a default entry in the user's language and users never got their language's default. Fixed in 5.3. On 5.2, if you have both, remove `"default": true` from the one without a language.
+    In 5.2 a bug let step 4 override step 3, so a default entry with **no** language beat a default entry in the user's language and users never got their language's default. Fixed in 5.4. On 5.2, if you have both, remove `"default": true` from the one without a language.
 
 When an alert can't be rendered, the user gets a short fallback message instead, ending in `type/platform/id/language`:
 
-| Message (5.3+) | Cause | Admin channel notified |
+| Message (5.4+) | Cause | Admin channel notified |
 |---|---|---|
 | `Template not found: …` | No entry matched any step | No |
 | `Template render error: …` | The template failed while rendering (e.g. a helper error) | Yes |
@@ -125,21 +125,24 @@ platform    = "discord"
 language    = "en"
 description = "Compact monster card"
 
-template = """
+template = '''
 {
   "embed": {
     "title": "{{fullName}} {{round iv}}%",
     "color": "{{ivColor}}"
   }
 }
-"""
+'''
 ```
+
+!!! warning "Use `'''`, not `\"\"\"`"
+    TOML decodes escapes inside `"""`, so a `\n` in your JSON becomes a real line break and the template stops being valid JSON. Inside `'''` everything is literal: write JSON escapes exactly as you would in a `.json` file.
 
 A **string** template (as in this example) is used as raw Handlebars, exactly like `templateFile`. Buttons use `[[entry.buttons]]` (see [Interactive Buttons](dtsadvanced.md#interactive-buttons)).
 
 ### Config Editor Round-trip
 
-The config editor works in JSON internally and saves each file back in its original format. **Comments and your key ordering are not kept** when the editor saves, because the whole file is rewritten. Multi-line template strings (`"""..."""`) **are** kept.
+The config editor works in JSON internally and saves each file back in its original format. **Comments and your key ordering are not kept** when the editor saves, because the whole file is rewritten. Multi-line template strings are kept, and are written back with `'''`.
 
 Each save first writes a backup to `config/backups/`, so you can recover from a bad save. If you want to keep comments in a hand-written TOML file, edit it directly and reload instead of using the editor.
 
@@ -171,7 +174,7 @@ Each save first writes a backup to `config/backups/`, so you can recover from a 
 | `greeting` | Welcome message when a user registers | Fields: `{{prefix}}` only |
 | `help` | `!help` and `!help <topic>` | Fields: `{{prefix}}`, `{{userIsAdmin}}` |
 
-From 5.3, `help` and `greeting` render like alerts: language-aware helpers (`{{pokemonName}}`, `{{translate}}`, …) see `@language` and `@platform`, and a broken template is reported as an error instead of crashing the processor. `!help` and the `!poracle` greeting use the user's language. Greetings sent by role reconciliation (when a user gains access through a role) use `[general] locale`, because the user hasn't chosen a language yet. In 5.2 these helpers always rendered English in help and greeting templates.
+From 5.4, `help` and `greeting` render like alerts: language-aware helpers (`{{pokemonName}}`, `{{translate}}`, …) see `@language` and `@platform`, and a broken template is reported as an error instead of crashing the processor. `!help` and the `!poracle` greeting use the user's language. Greetings sent by role reconciliation (when a user gains access through a role) use `[general] locale`, because the user hasn't chosen a language yet. In 5.2 these helpers always rendered English in help and greeting templates.
 | `buttonResponse` | Button click reply, chosen by `response_template_id` | Same fields as the alert snapshot |
 
 ## Writing Templates
@@ -182,10 +185,10 @@ Handlebars HTML escaping is **turned off**: `{{x}}` and `{{{x}}}` print exactly 
 
 Free text that comes from the scanner or a geocoder is cleaned before it reaches your template, so it can't break the JSON: `"` becomes `''`, `\` becomes `?`, and newlines become spaces. This applies to:
 
-- pokestop, gym, nest and station names (`pokestop_name`, `pokestopName`, `gym_name`, `nest_name`, `name`, and `station_name` on **5.3+**)
+- pokestop, gym, nest and station names (`pokestop_name`, `pokestopName`, `gym_name`, `nest_name`, `name`, and `station_name` on **5.4+**)
 - fort descriptions and the old/new values in `fort-update`
 - address fields (`addr`, `formattedAddress`, `streetName`, `city` and so on)
-- on **5.3+**, each pokestop name in a `questSummary`
+- on **5.4+**, each pokestop name in a `questSummary`
 
 Other raw webhook fields are **not** cleaned.
 
@@ -193,8 +196,8 @@ Other raw webhook fields are **not** cleaned.
 
 - A field that doesn't exist prints nothing.
 - An **unknown helper** (e.g. `{{sum a b}}`) also prints nothing. No error is shown, so check spelling against the [helper reference](dtsadvanced.md#helper-reference).
-- A known helper called with **too few arguments** (e.g. `{{add 1}}`) makes the whole render fail. The user gets a fallback message (`Template render error` on 5.3+, `Template not found` on 5.2) and the admin channel is notified. `{{#pokemon id}}` without a form works on 5.3+; on 5.2 it needs the form (`{{#pokemon id 0}}`).
-- On **5.3+**, passing a missing field to a helper (e.g. `{{concat a missing}}`) treats it as empty. Older versions printed `[]`.
+- A known helper called with **too few arguments** (e.g. `{{add 1}}`) makes the whole render fail. The user gets a fallback message (`Template render error` on 5.4+, `Template not found` on 5.2) and the admin channel is notified. `{{#pokemon id}}` without a form works on 5.4+; on 5.2 it needs the form (`{{#pokemon id 0}}`).
+- On **5.4+**, passing a missing field to a helper (e.g. `{{concat a missing}}`) treats it as empty. Older versions printed `[]`.
 
 ### Partials
 
@@ -269,14 +272,35 @@ A Discord template renders to a Discord message object:
 |---|---|
 | `content` | Message text. Empty markdown links and `null`/`undefined` words are removed before sending. |
 | `sticker` | Sticker image URL (use `stickerUrl`, which is webp) |
-| `photo` | Photo URL, e.g. the static map |
+| `photo` | Photo URL, e.g. the static map, or `{"url": "...", "caption": "..."}` to send it [with a caption](#photo-captions) (5.4+) |
 | `parse_mode` | `Markdown` (default), `MarkdownV2` or `HTML`. Case doesn't matter. |
 | `webpage_preview` | `true` to show link previews (default off) |
 | `location` | `true` to also send a location pin for the alert |
 | `venue` | `{"title": "...", "address": "..."}`: sends a venue (pin with a title) at the alert location |
 | `send_order` | Order of the parts. Default `sticker, photo, text, location, venue`. Can be an array or a string separated by `,`, `|` or `;`. Parts that are empty are skipped. |
 
-Each part is a separate Telegram message. When an alert is cleaned up, all of its parts are deleted, and an edit updates the text part.
+Each part is a separate Telegram message. When an alert is cleaned up, all of its parts are deleted. An edit updates the text and a photo's caption, but doesn't replace the photo.
+
+If a sticker or photo fails to send, it is skipped with a warning and the rest of the alert still goes out (5.4+). A captioned photo that fails is sent as text.
+
+### Photo Captions
+
+From 5.4, give `photo` as an object to send the map and the text as a single message:
+
+```json
+{
+  "photo": {
+    "url": "{{{staticMap}}}",
+    "caption": "<b>{{fullName}}</b> {{iv}}% — until {{time}}"
+  },
+  "parse_mode": "HTML",
+  "send_order": ["sticker", "photo"]
+}
+```
+
+The caption uses the template's `parse_mode`, and Telegram limits it to 1024 characters, so longer captions are cut. It is separate from `content`: leave `content` empty, or `text` out of `send_order`, if you only want the captioned photo.
+
+Each alert notifies once. A captioned photo makes the notification unless there is also a text message, in which case the text does. Stickers, photos without a caption and locations are always silent.
 
 ## Discord Countdown Timers
 
@@ -330,7 +354,7 @@ Discord can show live countdowns with the `<t:UNIX:R>` format:
 }
 ```
 
-`activePokemons` is only filled when `[weather] show_altered_pokemon_static_map = true`. `enrichedActivePokemons` is always filled.
+`enrichedActivePokemons` and `activePokemons` are the same list, and both need `[weather] show_altered_pokemon = true`. `show_altered_pokemon_static_map` only controls the map.
 
 ## Testing Templates
 

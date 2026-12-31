@@ -55,14 +55,16 @@ There is a shorthand for the most common case — if the first argument isn't a 
 
 `!mute id:<N>` silences the alerts produced by a single tracking rule, leaving your other rules for the same pokemon, gym or area alone. Rule IDs are shown by `!tracked`.
 
-In 5.3+, editing a rule keeps its ID. Re-running a tracking command with new filters (`!track pikachu iv:90` and then `!track pikachu iv:90 d:500`) updates the existing rule in place, so a rule mute, a remembered `id:N`, and the mute and unsubscribe buttons on alerts already sent keep pointing at it. On older builds an edited rule got a new ID, and a rule mute set before the edit stopped working.
+IDs are numbered separately for each alert type, so `id:42` can be both a raid rule and a quest rule. If a plain `!mute id:42` matches more than one of your rules it is refused and lists the types; use `!raid mute id:42` or `!mute raid id:42` instead. `!unmute` works the same way (5.4+).
+
+In 5.4+, editing a rule keeps its ID. Re-running a tracking command with new filters (`!track pikachu iv:90` and then `!track pikachu iv:90 d:500`) updates the existing rule in place, so a rule mute, a remembered `id:N`, and the mute and unsubscribe buttons on alerts already sent keep pointing at it. On older builds an edited rule got a new ID, and a rule mute set before the edit stopped working.
 
 === "Discord"
 
     ```
     !mute id:42                                 # Silence rule 42 for 1 hour
     !mute id:42 duration:3h
-    !mute raid id:17                            # Same thing — the type word is optional
+    !mute raid id:17                            # Say which type of rule the ID belongs to
     ```
 
 === "Telegram"
@@ -117,14 +119,14 @@ Tracking commands (`!track`, `!raid`, `!egg`, `!quest`, `!invasion` / `!incident
 
 The type word doesn't narrow the mute: `!raid mute gym "Hilltop Gym"` silences every alert from that gym, not just raids. With no scope word, `!gym mute <name>` mutes a gym and `!fort mute`, `!track mute` and the other types mute a pokemon (the same shorthand as `!mute <pokemon>`).
 
-!!! note "5.3+"
-    Before 5.3 only `!<type> mute id:<N>`, `!track mute <pokemon>` and `!gym mute <gym>` worked. Other scopes after the type word (`!raid mute gym …`, `!invasion mute pokestop …`) were read as a pokemon name, and `!track mute id:N` didn't mute the rule.
+!!! note "5.4+"
+    Before 5.4 only `!<type> mute id:<N>`, `!track mute <pokemon>` and `!gym mute <gym>` worked. Other scopes after the type word (`!raid mute gym …`, `!invasion mute pokestop …`) were read as a pokemon name, and `!track mute id:N` didn't mute the rule.
 
 ## Mute Buttons
 
 Some alerts may also include a **"Mute this gym (1h)"** button (or similar) — clicking it has the same effect as running the matching `!mute` command for you. Buttons must be enabled by the operator; see [Alert Templates (DTS)](../configuration/dtsadvanced.md#interactive-buttons).
 
-Operators can also add an **Unsubscribe** button, which permanently deletes the tracking rule(s) that produced that alert rather than muting them (5.3+ for pokemon and fort alerts).
+Operators can also add an **Unsubscribe** button, which permanently deletes the tracking rule(s) that produced that alert rather than muting them (5.4+ for pokemon and fort alerts).
 
 ## Removing a Mute Early
 
@@ -146,7 +148,7 @@ Operators can also add an **Unsubscribe** button, which permanently deletes the 
     /unmute everything
     ```
 
-Area names are matched without regard to case, so `!unmute area downtown` ends a mute set with `!mute area Downtown` (5.3+; older builds needed the exact display-cased name).
+Area names are matched without regard to case, so `!unmute area downtown` ends a mute set with `!mute area Downtown` (5.4+; older builds needed the exact display-cased name).
 
 Expired mutes clean themselves up — you only need `!unmute` to end one early.
 

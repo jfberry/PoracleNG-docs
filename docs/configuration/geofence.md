@@ -7,8 +7,7 @@ Geofences define geographic areas that users can subscribe to for alerts. Poracl
 ```toml
 [geofence]
 paths = ["geofences/geofence.json"]     # Array of file paths to load
-default_name = "city"                    # Default name if fence has no name
-default_color = "#3399ff"               # Default color for map display
+default_name = "city"                    # Prefix for fences with no name (city1, city2, ...)
 ```
 
 Multiple files can be specified — all fences from all files are merged:
@@ -81,6 +80,30 @@ Standard GeoJSON FeatureCollection with Polygon or MultiPolygon geometries:
 
 The fence name is taken from `properties.name` in each feature.
 
+## Fence Properties
+
+These are read from each fence object in the Poracle format, and from each feature's `properties` in GeoJSON:
+
+| Property | Default | Meaning |
+|---|---|---|
+| `name` | `default_name` plus a number | Area name used in commands |
+| `group` | empty | Heading the area is listed under |
+| `description` | empty | Text shown to clients that list areas |
+| `color` | empty | Colour used when the area is drawn on a map |
+| `userSelectable` | `true` | `false` hides the fence from users, who can't add it with `!area add`. Admins still can. |
+| `displayInMatches` | `true` | `false` leaves the fence out of the `{{areas}}` list in alerts |
+| `exemptFromAreaSecurity` | `false` | **5.4+.** The fence is outside the community system: [area security](areasecurity.md#exempt-fences) doesn't stop users selecting it, and reconciliation never prunes it |
+
+```json
+{
+  "name": "city-park-event",
+  "group": "Events",
+  "userSelectable": true,
+  "exemptFromAreaSecurity": true,
+  "path": [[40.7128, -74.0060], [40.7138, -74.0050], [40.7148, -74.0070], [40.7128, -74.0060]]
+}
+```
+
 ## Koji Integration
 
 [Koji](https://github.com/TurtIeSocks/Koji) is a geofence management tool. PoracleNG can download geofences directly from a Koji instance:
@@ -93,11 +116,11 @@ cache_dir = ".cache/geofences"
 
 When a Koji token is configured, PoracleNG downloads geofences from Koji at startup and on every geofence reload, and caches them locally. If Koji is unreachable, the last cached copy is used.
 
-To use Koji fences, add the Koji project URL to the geofence paths:
+To use Koji fences, add the full `http://` or `https://` URL of a Koji feature collection to the geofence paths:
 
 ```toml
 [geofence]
-paths = ["koji://project-name", "geofences/local-extra.json"]
+paths = ["https://koji.example.com/api/v1/geofence/feature-collection/project-name", "geofences/local-extra.json"]
 ```
 
 You can mix Koji sources with local files.

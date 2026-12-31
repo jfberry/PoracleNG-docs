@@ -25,14 +25,16 @@ Every request under `/api/` must then carry the secret in the `X-Poracle-Secret`
 curl -H "X-Poracle-Secret: your-secret-key" http://localhost:3030/api/config/poracleWeb
 ```
 
-A missing or wrong secret returns `401`:
+A missing or wrong secret returns `401`. From 5.4 the body is RFC 9457 `application/problem+json` on every route except the frozen v1 ones (`/api/tracking`, `/api/humans`, `/api/profiles`), which keep the old shape:
 
 ```json
 {"status": "authError", "reason": "incorrect or missing api secret"}
 ```
 
+Check the status code rather than the body.
+
 !!! danger "A blank `api_secret` leaves `/api` open"
-    If `api_secret` is empty or unset, the authentication check is skipped and **every `/api/*` endpoint is reachable without a secret** — including user deletion, config rewrites, and message delivery. From 5.3 the processor logs a warning at startup when the secret is blank **and** the effective listen host isn't loopback (this includes the `PORACLE_HOST` override, so Docker's `0.0.0.0` triggers it); 5.2 gives no warning. Always set a secret on any processor reachable from outside the host, and consider restricting access with `ip_whitelist` (below) or a firewall. See [`[processor]`](../config/processor.md).
+    If `api_secret` is empty or unset, the authentication check is skipped and **every `/api/*` endpoint is reachable without a secret** — including user deletion, config rewrites, and message delivery. From 5.4 the processor logs a warning at startup when the secret is blank **and** the effective listen host isn't loopback (this includes the `PORACLE_HOST` override, so Docker's `0.0.0.0` triggers it); 5.2 gives no warning. Always set a secret on any processor reachable from outside the host, and consider restricting access with `ip_whitelist` (below) or a firewall. See [`[processor]`](../config/processor.md).
 
 !!! note "Backward compatibility"
     An `api_secret` under `[alerter]` is still read and copied into `[processor]` at load time if `[processor] api_secret` is empty. New configs should use `[processor]`.
@@ -47,8 +49,8 @@ ip_whitelist = ["127.0.0.1", "10.0.0.0/8", "2001:db8::/32"]
 trusted_proxies = ["172.16.0.0/12"]   # only if Poracle sits behind a reverse proxy
 ```
 
-- **CIDR ranges (5.3+).** Entries may be exact IPv4/IPv6 addresses or CIDR ranges. Invalid entries in any of the three lists stop startup with an error naming the entry (5.2 accepted only exact IPs and silently ignored anything else).
-- **`trusted_proxies` (5.3+).** By default no proxy is trusted, so the client IP is always the TCP peer and `X-Forwarded-For` / `X-Real-IP` are ignored. If Poracle is behind a reverse proxy (nginx, Traefik, a Docker network) and you rely on the IP lists, list the proxy's address or range here, otherwise every request appears to come from the proxy.
+- **CIDR ranges (5.4+).** Entries may be exact IPv4/IPv6 addresses or CIDR ranges. Invalid entries in any of the three lists stop startup with an error naming the entry (5.2 accepted only exact IPs and silently ignored anything else).
+- **`trusted_proxies` (5.4+).** By default no proxy is trusted, so the client IP is always the TCP peer and `X-Forwarded-For` / `X-Real-IP` are ignored. If Poracle is behind a reverse proxy (nginx, Traefik, a Docker network) and you rely on the IP lists, list the proxy's address or range here, otherwise every request appears to come from the proxy.
 
 !!! warning "5.2: forwarded headers can be spoofed"
     In 5.2 every proxy is trusted, so the IP filter believes any `X-Forwarded-For` header a client sends and the lists can be bypassed. Don't rely on `ip_whitelist` alone as access control on 5.2; set `api_secret` and firewall the port.
@@ -72,7 +74,7 @@ These do **not** require `X-Poracle-Secret`.
 | `GET` | `/docs` | Interactive API documentation (Stoplight Elements, loaded from unpkg.com) |
 
 !!! note "`/debug/pprof` (Go profiling)"
-    From 5.3, `/debug/pprof/` only exists when `[processor] enable_pprof = true` (default off), and then requires `X-Poracle-Secret` like `/api`. Startup warns if it's enabled with a blank `api_secret`. Leave it off unless you're diagnosing a performance problem.
+    From 5.4, `/debug/pprof/` only exists when `[processor] enable_pprof = true` (default off), and then requires `X-Poracle-Secret` like `/api`. Startup warns if it's enabled with a blank `api_secret`. Leave it off unless you're diagnosing a performance problem.
 
     In 5.2, `/debug/pprof/` is always mounted and **not** behind the secret. Don't expose a 5.2 processor port directly to the internet; put it behind a reverse proxy that only forwards what you need, or use `ip_whitelist`.
 
@@ -85,7 +87,7 @@ curl http://localhost:3030/health
 ```json
 {
   "status": "healthy",
-  "version": "5.3.0",
+  "version": "5.4.0",
   "capabilities": {
     "buttons": true,
     "snapshots": true,
@@ -109,8 +111,8 @@ curl http://localhost:3030/health
 | `tomlDts` | `config/dts/*.toml` files are loaded and saved back in TOML |
 | `buttonResponseObject` | Button `response_template_inline` accepts a JSON object |
 | `derivedDtsTypes` | `/api/dts/testdata` and `/api/dts/enrich` understand DTS type names (`monsterChanged`, `incident`, `questSummary`, …) |
-| `costume` | Pokemon and raid tracking rules accept a `costume` filter (5.3+) |
-| `customMaps` | `GET /api/dts/custommaps` exists and `{{map}}` follows PoracleJS semantics (5.3+) |
+| `costume` | Pokemon and raid tracking rules accept a `costume` filter (5.4+) |
+| `customMaps` | `GET /api/dts/custommaps` exists and `{{map}}` follows PoracleJS semantics (5.4+) |
 
 ## Errors
 
@@ -129,7 +131,7 @@ Most of the API is served through [huma](https://huma.rocks), and errors from th
 
 - `422` means the request failed schema validation (wrong type, missing required field, unknown field on a strict endpoint).
 - `400` is used for handler-level validation on some older endpoints.
-- `401` authentication failures keep the legacy `{"status":"authError"}` body shown above, because they're rejected before huma runs.
+- `401` authentication failures are problem+json too (5.4+). Only the frozen v1 endpoints keep the `{"status":"authError"}` body.
 - The frozen **v1** endpoints (`/api/tracking/*`, `/api/humans/*`, `/api/profiles/*`) still return the old `{"status":"error","message":"…"}` shape. See [Legacy v1 API](humans.md).
 
 Successful responses fall into three shapes:
@@ -187,4 +189,4 @@ Tracking and human changes made through the API trigger a debounced reload autom
 The PoracleNG repository also has [`API.md`](https://github.com/jfberry/PoracleNG/blob/main/API.md) and the [v1 → v2 migration guide](https://github.com/jfberry/PoracleNG/blob/main/docs/v1-to-v2-migration-guide.md). Where those disagree with `/openapi.json` from your running processor, the OpenAPI spec is correct.
 
 !!! info "Version notes"
-    The OpenAPI spec, `/api/v2` and v2 mutes are in 5.2. Items marked **5.3+** on these pages are on the `develop` branch and will ship in the next release.
+    The OpenAPI spec, `/api/v2` and v2 mutes are in 5.2. Items marked **5.4+** need 5.4.0 or later. Items marked **`develop`** are not in a release yet.

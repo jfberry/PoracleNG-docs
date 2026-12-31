@@ -6,10 +6,10 @@ A **human** is any alert destination: a Discord user, channel or thread, a Teleg
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/v2/humans` | List humans (5.3+) |
+| `GET` | `/api/v2/humans` | List humans (5.4+) |
 | `POST` | `/api/v2/humans` | Create a human |
 | `GET` | `/api/v2/humans/{id}` | Fetch one human |
-| `DELETE` | `/api/v2/humans/{id}` | Delete a human and all their data (5.3+) |
+| `DELETE` | `/api/v2/humans/{id}` | Delete a human and all their data (5.4+) |
 | `POST` | `/api/v2/humans/{id}/enable` | Turn alerts on (`!start`) |
 | `POST` | `/api/v2/humans/{id}/disable` | Turn alerts off (`!stop`) |
 | `POST` | `/api/v2/humans/{id}/admin-disable` | Set or clear the admin-disable flag |
@@ -17,14 +17,14 @@ A **human** is any alert destination: a Discord user, channel or thread, a Teleg
 | `GET` | `/api/v2/humans/{id}/areas` | Areas this human may select |
 | `POST` | `/api/v2/humans/{id}/areas` | Set selected areas |
 | `POST` | `/api/v2/humans/{id}/location` | Set location |
-| `DELETE` | `/api/v2/humans/{id}/location` | Clear location (5.3+) |
+| `DELETE` | `/api/v2/humans/{id}/location` | Clear location (5.4+) |
 | `GET` | `/api/v2/humans/{id}/check-location?latitude=&longitude=` | Would this location be allowed? |
 | `GET` / `POST` | `/api/v2/humans/{id}/locations` | List / create saved locations |
 | `GET` / `PUT` / `DELETE` | `/api/v2/humans/{id}/locations/{label}` | Fetch / move / delete a saved location |
 
 Profiles, roles and mutes are on [Profiles, roles & mutes](profiles.md).
 
-## List humans (5.3+)
+## List humans (5.4+)
 
 ```sh
 curl -H "X-Poracle-Secret: your-secret" \
@@ -74,7 +74,7 @@ curl -X POST -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/js
 | `enabled` | Default `true` |
 | `admin_disable` | Default `false` |
 | `language` | Default: the server's `[general] locale` |
-| `area` | Initial areas as an array of area names, e.g. `["downtown"]` (5.3+; earlier builds took a JSON-encoded string) |
+| `area` | Initial areas as an array of area names, e.g. `["downtown"]` (5.4+; earlier builds took a JSON-encoded string) |
 | `latitude`, `longitude` | Initial location |
 | `community` | Community names; with area security on, sets the human's area restriction |
 | `profile_name` | Name of the default profile (default `Default`) |
@@ -123,10 +123,10 @@ curl -H "X-Poracle-Secret: your-secret" http://localhost:3030/api/v2/humans/1234
 
 `blocked_alerts` is derived from `command_security` during reconciliation and can't be set through the API.
 
-!!! warning "Changed in 5.3"
+!!! warning "Changed in 5.4"
     Earlier v2 builds returned the v1 encodings here: `enabled`/`admin_disable` as `0`/`1`, the array fields as JSON-encoded strings (`blocked_alerts` could be `null`), and `language` as `null` when unset. The same typed shape is now used by `POST /api/v2/humans` and the snapshot's `human`.
 
-## Delete a human (5.3+)
+## Delete a human (5.4+)
 
 ```sh
 curl -X DELETE -H "X-Poracle-Secret: your-secret" http://localhost:3030/api/v2/humans/123456789012345678
@@ -173,7 +173,7 @@ curl -H "X-Poracle-Secret: your-secret" http://localhost:3030/api/v2/humans/1234
 }
 ```
 
-Filtered by community membership when [area security](../../configuration/areasecurity.md) is on.
+Filtered by community membership when [area security](../../configuration/areasecurity.md) is on. From 5.4 each area also has `exemptFromAreaSecurity`; [exempt fences](../../configuration/areasecurity.md#exempt-fences) are listed whatever the human's communities.
 
 ### Set areas
 
@@ -183,16 +183,36 @@ curl -X POST -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/js
   http://localhost:3030/api/v2/humans/123456789012345678/areas
 ```
 
-5.3+ response:
+5.4+ response:
 
 ```json
 {"areas": ["canterbury", "dover"], "rejected": ["atlantis"]}
 ```
 
 - Names are matched case-insensitively against fences this human may select (`userSelectable` fences for non-admins, filtered by community under area security), then stored lowercased and de-duplicated.
-- Anything not stored is returned in `rejected` (5.3+). In 5.2 the endpoint returns `{"status":"ok"}` and silently drops unknown names.
-- Body field `"trusted": true` (5.3+) also allows non-`userSelectable` fences, for a server-side client that has already authorised the user (e.g. they drew the fence themselves). Unknown fences are still rejected.
-- Writes the active profile by default. `?profile=N` targets another profile; `?all_profiles=true` writes every profile (useful when a fence has been deleted). The two are mutually exclusive. (5.3+)
+- Anything not stored is returned in `rejected` (5.4+). In 5.2 the endpoint returns `{"status":"ok"}` and silently drops unknown names.
+- Body field `"trusted": true` (5.4+) also allows non-`userSelectable` fences, for a server-side client that has already authorised the user (e.g. they drew the fence themselves). Unknown fences are still rejected.
+- Writes the active profile by default. `?profile=N` targets another profile; `?all_profiles=true` writes every profile (replacing the whole list on each). The two are mutually exclusive. (5.4+)
+- More than `[tracking] max_areas` areas is refused with `422`, unless the human is an admin or not a user. A list already over the limit may be kept or shortened. (5.4+)
+
+### Remove or rename one area (5.4+)
+
+To change one area name without rewriting the whole list, for example after a fence was deleted or renamed:
+
+```sh
+# remove "dover" everywhere
+curl -X DELETE -H "X-Poracle-Secret: your-secret" \
+  "http://localhost:3030/api/v2/humans/123456789012345678/areas?name=dover&all_profiles=true"
+
+# rename "dover" to "dover_port" everywhere
+curl -X PATCH -H "X-Poracle-Secret: your-secret" \
+  "http://localhost:3030/api/v2/humans/123456789012345678/areas?from=dover&to=dover_port&all_profiles=true"
+```
+
+Both also change `override_areas` on the human's rules, and accept `?profile=`, `?all_profiles=` and `?dry_run=`.
+
+- `DELETE` returns `{name, removed_from, broadened, dry_run}`. `broadened` lists, by type, the rules whose only override area was removed: they now match in **all** of the human's areas, so you may want to warn the user.
+- `PATCH` returns `{from, to, renamed_in, dry_run}`. `to` must be an area the human may select, otherwise `422` and nothing changes; `?trusted=true` also allows non-`userSelectable` fences.
 
 ## Location
 
@@ -204,9 +224,9 @@ curl -X POST -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/js
   http://localhost:3030/api/v2/humans/123456789012345678/location
 ```
 
-Coordinates go in the body (v1 put them in the path). With area security on and an area restriction set, the point must lie inside an allowed fence, otherwise `403`. `?profile=N` writes another profile's location; in 5.3+ that no longer overwrites the human's live location unless N is the active profile.
+Coordinates go in the body (v1 put them in the path). With area security on and an area restriction set, the point must lie inside an allowed fence, otherwise `403`. `?profile=N` writes another profile's location; in 5.4+ that no longer overwrites the human's live location unless N is the active profile.
 
-### Clear (5.3+)
+### Clear (5.4+)
 
 ```sh
 curl -X DELETE -H "X-Poracle-Secret: your-secret" \
@@ -233,7 +253,7 @@ Always `true` when area security is off.
 Saved (named) locations let a tracking rule measure distance from somewhere other than the profile location, via `override_location_label` (see [Tracking](tracking.md#fields-common-to-every-type) and the [`!location` command](../../userguide/commands.md)). Labels are unique per human and matched case-insensitively.
 
 !!! note "Field names"
-    Requests and responses both use `latitude`/`longitude` (5.3+). Earlier v2 builds took `lat`/`lon` in request bodies and the `check-location` query.
+    Requests and responses both use `latitude`/`longitude` (5.4+). Earlier v2 builds took `lat`/`lon` in request bodies and the `check-location` query.
 
 ```sh
 # list

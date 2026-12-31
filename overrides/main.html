@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{# Pages that have no translation yet are served in English under /<locale>/.
+   Say so, and point at the user guide, which is translated. #}
+{% set untranslated = page and page.file.locale_alternate_of and page.file.locale != page.file.locale_alternate_of %}
+{% set notices = {
+  "fr": ("Cette page n’est disponible qu’en anglais. Le", "guide utilisateur", "est traduit."),
+  "de": ("Diese Seite gibt es nur auf Englisch. Das", "Benutzerhandbuch", "ist übersetzt."),
+  "es": ("Esta página solo está disponible en inglés. La", "guía de usuario", "está traducida."),
+} %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if untranslated %}<meta name="robots" content="noindex">{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if untranslated and page.file.locale_alternate_of in notices %}
+    {% set n = notices[page.file.locale_alternate_of] %}
+    <div class="admonition info">
+      <p class="admonition-title">{{ n[0] }} <a href="{{ (page.file.locale_alternate_of ~ '/userguide/') | url }}">{{ n[1] }}</a> {{ n[2] }}</p>
+    </div>
+    <div lang="en">{{ super() }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

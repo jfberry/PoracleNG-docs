@@ -45,7 +45,7 @@ channels = ["your-registration-group-id"]
 ```
 
 !!! warning "Set `enabled = true`"
-    `config.example.toml` ships `[telegram] enabled = false`. If you copied it, change that line to `true` (or delete it). With `enabled = false` Telegram commands don't work, and from 5.3 no Telegram alerts are sent either.
+    `config.example.toml` ships `[telegram] enabled = false`. If you copied it, change that line to `true` (or delete it). With `enabled = false` Telegram commands don't work, and from 5.4 no Telegram alerts are sent either.
 
 ## Step 5: Start the Bot
 

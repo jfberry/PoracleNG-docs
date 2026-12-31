@@ -55,5 +55,5 @@ When `smart_forecast = true`, the processor will fetch weather data on demand wh
 
 There is no user command for weather tracking. Weather change alerts are sent automatically as described in [Weather Change Alerts](#weather-change-alerts).
 
-!!! info "PoracleNG 5.3+"
+!!! info "PoracleNG 5.4+"
     The placeholder `!weather` command (`/weather` on Telegram) has been removed. On 5.2.x it still exists but only replies that weather tracking is not yet available.

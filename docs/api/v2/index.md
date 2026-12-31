@@ -12,13 +12,13 @@ Everything belongs to a human, so everything lives under one prefix:
 /api/v2/humans                                   list, create
 /api/v2/humans/{id}                              fetch, delete
 /api/v2/humans/{id}/tracking                     full snapshot
-/api/v2/humans/{id}/tracking/{type}              list, create, bulk delete
+/api/v2/humans/{id}/tracking/{type}              list, create, bulk update, bulk delete
 /api/v2/humans/{id}/tracking/{type}/{uid}        fetch, replace, delete one rule
 /api/v2/humans/{id}/profiles[/{profile_no}]      profiles
 /api/v2/humans/{id}/locations[/{label}]          saved locations
 /api/v2/humans/{id}/roles[/{roleId}]             Discord subscription roles
 /api/v2/humans/{id}/mutes                        alert mutes
-/api/v2/activity                                 recently-seen game data (5.3+)
+/api/v2/activity                                 recently-seen game data (5.4+)
 ```
 
 `{id}` is the Discord user/channel id, Telegram chat id, or webhook name. Every operation is scoped to that human; you can't read or modify a rule uid that belongs to someone else (you get `404`).
@@ -30,14 +30,21 @@ Everything belongs to a human, so everything lives under one prefix:
 | [Profiles, roles & mutes](profiles.md) | Profiles and `active_hours`, profile switching and copying, Discord roles, mutes |
 | [Migrating from v1](migration.md) | v1 → v2 endpoint and field mapping |
 
-!!! warning "Changes in 5.3 (breaking for v2 clients)"
-    In 5.3 v2 stopped reusing v1's wire format for humans and profiles. If you wrote a client against an earlier v2 build:
+!!! warning "Changes in 5.4 (breaking for v2 clients)"
+    In 5.4 v2 stopped reusing v1's wire format for humans and profiles. If you wrote a client against an earlier v2 build:
 
     - **Human** (`GET /api/v2/humans/{id}`, `POST /api/v2/humans`, snapshot `human`): `enabled` and `admin_disable` are booleans (were `1`/`0`). `area`, `community_membership` and `blocked_alerts` are arrays, `[]` when empty (were JSON-encoded strings, and `blocked_alerts` could be `null`). `area_restriction` is an array or `null` (`null` = unrestricted, `[]` = no areas allowed). `language` is `""` when unset (was `null`).
     - **Profiles** (`GET …/profiles` and snapshot `profiles`): `area` is an array. The snapshot's profiles now return `active_hours` as a typed array too, like `GET …/profiles`.
     - **Snapshot `summaries`**: each entry is `{alert_type, active_hours}` with typed ISO-weekday entries; the `id` field is gone.
     - **Coordinates are `latitude`/`longitude` everywhere**: the bodies of `POST …/location`, `POST …/locations` and `PUT …/locations/{label}`, and the `check-location` query, no longer accept `lat`/`lon`.
     - **`POST /api/v2/humans`**: `area` is an array of area names (was a JSON-encoded string).
+    - **Mutes:** `tracking_type` is required when `scope` is `tracking` (`422` without it).
+    - **`401` responses** are `application/problem+json`.
+    - **`PUT` returns `409`** when the edit would nearly duplicate another rule (one display field apart), not just for exact duplicates.
+    - **`override_areas`** come back as lowercase fence names, with underscores kept.
+    - **Invasion rules** are read as `grunt_type` and `gender` only; `type_id`, `everything` and `boss` are write-only.
+    - **Out-of-range numbers** in tracking fields are rejected with `422`, naming the field.
+    - **Maxbattle:** re-posting a rule with a different `clean`, `distance` or `template` updates it instead of adding a copy.
     - **Edited rules keep their `uid`**: `PUT …/tracking/{type}/{uid}` and a `POST` that updates an existing rule return the rule under its existing uid (they used to return a new one). The same applies to v1 `POST /api/tracking/*` and bot commands.
 
     v1 endpoints are unchanged.
@@ -77,6 +84,7 @@ By default a tracking mutation sends the user the same "added/updated/removed" c
 |---|---|
 | Reads | The resource directly, e.g. `{"rules": [...]}`, `{"human": {...}}`, `{"profiles": [...]}` |
 | Tracking create / replace | `{"created": [...], "updated": [...], "unchanged": [...]}` |
+| Tracking bulk settings update | `{"updated": [...], "unchanged": [...], "refused": [...]}` |
 | Tracking delete | `{"deleted": [...]}` |
 | Pure actions (enable, language, location, profile switch, …) | `{"status": "ok"}` |
 
@@ -99,12 +107,16 @@ Errors are RFC 9457 `application/problem+json`:
 
 | Status | Typical cause |
 |---|---|
-| `401` | Missing/wrong `X-Poracle-Secret` (legacy `{"status":"authError"}` body) |
+| `401` | Missing/wrong `X-Poracle-Secret` |
 | `403` | Location outside the human's permitted area (`POST …/location`) |
 | `404` | Human, rule, profile, saved location or mute doesn't exist (or isn't this human's) |
-| `409` | Duplicate (human already exists, location label taken, PUT would duplicate another rule) or a saved location still referenced by a rule |
+| `409` | Duplicate (human already exists, location label taken, PUT would duplicate or nearly duplicate another rule) or a saved location still referenced by a rule |
 | `422` | Schema validation, unknown field/parameter, or a business rule (e.g. `edit: true` on a type that doesn't support it) |
 | `503` | A dependency isn't running (e.g. Discord bot for role endpoints) |
+
+### Dry runs
+
+From 5.4, tracking mutations and the area `DELETE` / `PATCH` accept `?dry_run=true`: everything is checked and the response shows what would happen, but nothing is saved.
 
 ### Changes take effect immediately
 

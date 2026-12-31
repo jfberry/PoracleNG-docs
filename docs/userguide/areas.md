@@ -59,6 +59,8 @@ Lists every area configured by the admin that you're allowed to use.
 
 Area names with spaces can be typed with underscores (`!area add city_centre`) or quotes (`!area add "city centre"`). Bare `!area <names>` with no subcommand also adds areas, so `!area downtown uptown` is the same as `!area add downtown uptown`.
 
+Your admin may limit how many areas you can select (5.4+). If an add would take you over the limit, none of the new areas are added; remove some first with `!area remove`. The same limit applies to the number of names in `area:` on a tracking rule.
+
 ### View Your Areas
 
 === "Discord"
@@ -228,7 +230,7 @@ Restrict this rule to one or more specific areas, overriding your default `!area
 
 ### Mutual-exclusion Rules
 
-The four override params interact with strict rules:
+The override options interact with strict rules:
 
 | Combination | OK? |
 |---|---|
@@ -259,10 +261,10 @@ Without any overrides, the matcher picks one of three modes per rule:
 
 | Rule | Mode |
 |---|---|
-| Has `d:<n>` → distance from your **default location** |
-| Has no `d:` and no `area:` → matches in any area you've added with `!area add` |
-| Has `area:<name>` → matches only in that area (ignores your default areas) |
-| Has `d:<n> location:<name>` → distance from the **named location** instead of the default |
+| Has `d:<n>` | Distance from your **default location** |
+| Has no `d:` and no `area:` | Matches in any area you've added with `!area add` |
+| Has `area:<name>` | Matches only in that area (ignores your default areas) |
+| Has `d:<n> location:<name>` | Distance from the **named location** instead of the default |
 
 You can mix modes across rules: have one set of distance-from-home rules, another set restricted to a specific area, all on the same profile.
 

@@ -16,7 +16,7 @@ These endpoints let an editor — such as the [Poracle Config UI](../configurati
 | `GET` | `/api/dts/fields/{type}` | Fields, block scopes and snippets for one type |
 | `GET` | `/api/dts/partials` | Handlebars partials |
 | `GET` | `/api/dts/emoji` | Emoji lookup map |
-| `GET` | `/api/dts/custommaps` | Custom maps for `{{map}}` (5.3+) |
+| `GET` | `/api/dts/custommaps` | Custom maps for `{{map}}` (5.4+) |
 | `GET` | `/api/dts/testdata` | Sample webhook scenarios |
 | `POST` | `/api/dts/enrich` | Run a webhook through enrichment and return the template variables |
 | `POST` | `/api/dts/render` | Render a stored template with given variables |
@@ -129,7 +129,7 @@ For reproducing server rendering in the browser:
 
 - **partials** → `{"status": "ok", "partials": {"name": "handlebars source", …}}`
 - **emoji** → with `?platform=discord`: `{"status", "platform", "emoji": {key: value}}`, the merged map the renderer uses. Without `platform`: `{"status", "defaults", "platforms": {"discord": {…}, "telegram": {…}}}` so a UI can show which keys are customised.
-- **custommaps** (5.3+) → `{"status": "ok", "maps": {"name": {…}, "name.de": {…}}}` from `config/customMaps/`. `{{map}}`/`{{map2}}` try `name.<user language>` then `name`. Maps load at startup.
+- **custommaps** (5.4+) → `{"status": "ok", "maps": {"name": {…}, "name.de": {…}}}` from `config/customMaps/`. `{{map}}`/`{{map2}}` try `name.<user language>` then `name`. Maps load at startup.
 
 ### `GET /api/dts/testdata`
 
