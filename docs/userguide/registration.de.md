@@ -72,7 +72,7 @@ Oder setze einen bestimmten Standort:
 Falls dein Admin die automatische Registrierung eingerichtet hat:
 
 - **Discord**: Nutzer mit bestimmten Rollen werden automatisch registriert, sobald sie die Rolle erhalten
-- **Telegram**: Wenn `register_on_start = true` gesetzt ist, wirst du automatisch registriert, sobald du `/start` an den Bot sendest
+- **Telegram**: Auf manchen Servern wirst du automatisch registriert, sobald du `/start` an den Bot sendest
 
 ## Status prüfen { #checking-your-status }
 

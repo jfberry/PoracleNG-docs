@@ -88,7 +88,7 @@ PokéStop-Ereignisse ohne Rüpel — goldene PokéStops, Kecleon, Showcases. Ben
     ```
 
 !!! note "Updates der Showcase-Rangliste"
-    Ein Showcase löst beim Start aus und danach jedes Mal, wenn sich der erste Platz ändert. Ist für die Regel das Bearbeiten aktiviert, ändern diese Updates eine einzige Nachricht direkt, statt neue zu senden. `!incident` akzeptiert das Schlüsselwort `edit` nicht; ab 5.4 kann der Admin das direkte Bearbeiten mit `default_edit = ["incident"]` in `[tracking]` für alle Ereignis-Regeln einschalten. Mit `disable_showcase` lassen sich Showcase-Benachrichtigungen ganz abschalten.
+    Ein Showcase löst beim Start aus und danach jedes Mal, wenn sich der erste Platz ändert. `!incident` akzeptiert das Schlüsselwort `edit` nicht, aber auf manchen Servern ändern diese Updates eine einzige Nachricht direkt, statt neue zu senden. Dein Admin kann Showcase-Benachrichtigungen auch ganz abschalten.
 
 ## Nach Geschlecht tracken { #track-by-gender }
 

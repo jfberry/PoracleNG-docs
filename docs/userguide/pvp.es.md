@@ -127,7 +127,7 @@ Indica un tope de nivel PVP para los cálculos:
     ```
 
 !!! note
-    Los topes de nivel disponibles dependen de la configuración de tu administrador (`[pvp] level_caps`). Usa `cap:0` para aceptar cualquiera de los topes configurados. Si pides un tope que no está configurado, se rechaza y se muestra la lista de topes válidos.
+    Los topes de nivel disponibles dependen de tu servidor. Usa `cap:0` para aceptar cualquiera de ellos. Si pides un tope que tu servidor no usa, se rechaza y se muestra la lista de topes válidos.
 
 ## Puestos de megaevoluciones { #mega-evolution-ranks }
 
@@ -150,21 +150,21 @@ Los puestos PVP se pueden calcular tanto para la forma base de un Pokémon como 
 
 | Regla | Coincide con |
 |------|---------|
-| sin `mega` | Solo puestos de la forma base, salvo que tu administrador haya activado `[pvp] include_mega_evolution`; en ese caso también cuentan los puestos de megaevoluciones |
+| sin `mega` | Solo puestos de la forma base, salvo que tu servidor incluya las megaevoluciones de forma predeterminada; en ese caso también cuentan los puestos de megaevoluciones |
 | `mega` | Solo puestos de megaevoluciones / evoluciones temporales (cualquier variante) |
 | `mega:x` / `mega:y` | Solo esa variante concreta de megaevolución |
 
-Las palabras clave `mega` siempre tienen prioridad sobre el valor predeterminado `include_mega_evolution` del servidor.
+Las palabras clave `mega` siempre tienen prioridad sobre el valor predeterminado del servidor.
 
 !!! note
     `mega` solo tiene efecto junto con un filtro de liga (`great:`, `ultra:`, `little:` …); en una regla que no sea de PVP se ignora. Si pides `mega:x` / `mega:y` para una especie que no tiene esa megaevolución, la regla se guarda igualmente, pero la respuesta te avisa de que nunca podrá coincidir.
 
 ## Límites del servidor { #server-limits }
 
-Los ajustes `[pvp]` de tu administrador limitan lo que puedes rastrear:
+Tu administrador puede poner límites a lo que rastreas:
 
-- **Peor puesto**: el puesto que pides no puede pasar de `filter_max_rank` (10 en la configuración de ejemplo). Con ese ajuste, `great:100` se guarda como `great:10`.
-- **PC mínimos**: a las reglas de liga se les asignan unos PC mínimos de al menos `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp` (1400 / 2350 / 450 en la configuración de ejemplo), aunque indiques un valor más bajo en `greatcp:`, etc.
+- **Peor puesto**: si pides un puesto peor de lo que permite tu servidor, la regla usa el límite del servidor. Con un límite de 10, `great:100` se guarda como `great:10`.
+- **PC mínimos**: tu servidor puede fijar unos PC mínimos para cada liga, que se aplican aunque indiques un valor más bajo en `greatcp:`, etc.
 - **Permisos**: tu administrador puede restringir el seguimiento PVP a determinados usuarios o roles.
 
 ## Combinar PVP con otros filtros { #combining-pvp-with-other-filters }

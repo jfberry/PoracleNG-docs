@@ -3,7 +3,7 @@
 `!mute` schaltet Benachrichtigungen für eine bestimmte Arena, ein Pokémon, ein Gebiet, einen PokéStop, eine Kraftquelle oder alle auf einmal stumm — für einen begrenzten Zeitraum. Anders als `!stop` (das alles pausiert) und anders als das Entfernen einer Tracking-Regel ist eine Stummschaltung **vorübergehend** und **gezielt**.
 
 !!! note "Stummschaltungen überstehen keinen Neustart"
-    `!mute` ist immer verfügbar — der Betreiber muss nichts einschalten. Stummschaltungen werden nur im Arbeitsspeicher gehalten und gehen verloren, wenn Poracle neu startet; führe den Befehl in dem Fall einfach noch einmal aus.
+    Stummschaltungen werden nur im Arbeitsspeicher gehalten und gehen verloren, wenn Poracle neu startet; führe den Befehl in dem Fall einfach noch einmal aus.
 
 ## Grundlegende Verwendung { #basic-usage }
 
@@ -124,9 +124,9 @@ Das Wort für den Typ grenzt die Stummschaltung nicht ein: `!raid mute gym "Hill
 
 ## Buttons zum Stummschalten { #mute-buttons }
 
-Manche Benachrichtigungen haben auch einen Button **„Mute this gym (1h)“** (oder ähnlich) — ein Klick darauf bewirkt dasselbe, als würdest du den passenden `!mute`-Befehl ausführen. Buttons müssen vom Betreiber aktiviert werden; siehe [Benachrichtigungsvorlagen (DTS)](../configuration/dtsadvanced.md#interactive-buttons).
+Manche Benachrichtigungen haben auch einen Button **„Mute this gym (1h)“** (oder ähnlich) — ein Klick darauf bewirkt dasselbe, als würdest du den passenden `!mute`-Befehl ausführen. Nicht jeder Server hat Buttons.
 
-Betreiber können außerdem einen Button **Unsubscribe** (Abbestellen) hinzufügen. Er löscht die Tracking-Regel(n), die diese Benachrichtigung ausgelöst haben, dauerhaft, statt sie stummzuschalten (5.4+ bei Benachrichtigungen zu Pokémon und Orten).
+Manchmal gibt es auch einen Button **Unsubscribe** (Abbestellen). Er löscht die Tracking-Regel(n), die diese Benachrichtigung ausgelöst haben, dauerhaft, statt sie stummzuschalten (5.4+ bei Benachrichtigungen zu Pokémon und Orten).
 
 ## Stummschaltung vorzeitig aufheben { #removing-a-mute-early }
 
@@ -181,4 +181,3 @@ Abgelaufene Stummschaltungen verschwinden von selbst — `!unmute` brauchst du n
 
 - [`!stop` / `!start`](commands.md#registration-status) — pausiert alle Benachrichtigungen auf unbestimmte Zeit.
 - [`!tracked`](commands.md#registration-status) — Tracking-Regeln und aktive Stummschaltungen ansehen.
-- [Benachrichtigungsvorlagen (DTS) — Interaktive Buttons](../configuration/dtsadvanced.md#interactive-buttons) — Betreiber können Benachrichtigungen mit Buttons versehen, die mit einem Klick stummschalten.

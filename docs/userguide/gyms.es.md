@@ -63,7 +63,7 @@ De forma predeterminada, una regla de gimnasio solo se activa cuando el gimnasio
     ```
 
 !!! note
-    `battle_changes` requiere que el administrador configure `enable_gym_battle = true` en la sección `[tracking]` de la configuración; si no, el bot responde "El seguimiento de cambios de batalla no está habilitado".
+    `battle_changes` no está disponible en todos los servidores. Si tu administrador no lo ha activado, el bot responde "El seguimiento de cambios de batalla no está habilitado".
 
 ### Rastrear por distancia / áreas { #track-with-distance-areas }
 
@@ -97,7 +97,7 @@ De forma predeterminada, una regla de gimnasio solo se activa cuando el gimnasio
     /gym valor gym:central_park_fountain
     ```
 
-Si el nombre coincide con varios gimnasios, el bot los lista (hasta 10) con sus ID. Los administradores pueden restringir esta opción con la clave `specificgym` en `command_security`; sin esa clave, cualquiera puede usarla.
+Si el nombre coincide con varios gimnasios, el bot los lista (hasta 10) con sus ID. Tu administrador puede limitar quién usa esta opción.
 
 !!! note
     `!gym` no tiene opción `ex`: ser apto para EX es un filtro de incursiones/huevos (`!raid level:5 ex`).
@@ -109,7 +109,7 @@ Si el nombre coincide con varios gimnasios, el bot los lista (hasta 10) con sus 
 | `instinct` / `valor` / `mystic` / `harmony` (o `yellow` / `red` / `blue` / `gray`) | Filtro por equipo (el nuevo); omítelo para cualquier equipo | `valor` |
 | `everything` | Una regla para cada uno de los cuatro equipos | `everything` |
 | `slot_changes` | Avisa también de cambios en los huecos de defensores | `slot_changes` |
-| `battle_changes` | Avisa también cuando hay un combate en el gimnasio (necesita `enable_gym_battle`) | `battle_changes` |
+| `battle_changes` | Avisa también cuando hay un combate en el gimnasio (no en todos los servidores) | `battle_changes` |
 | `gym:<id\|name>` | Gimnasio concreto (guiones bajos o comillas para nombres de varias palabras) | `gym:hilltop_gym` |
 | `d:<n>` | Distancia en metros | `d:500` |
 | `location:<name>` | Distancia desde una ubicación guardada (requiere `d:`) | `location:Home` |
@@ -156,7 +156,7 @@ Rastrea las modificaciones de Poképaradas, gimnasios y estaciones: forts nuevos
     ```
 
 !!! note
-    El seguimiento de forts está activado, salvo que el administrador lo desactive con `disable_fort_update = true` en la sección `[general]` de la configuración.
+    Tu administrador puede desactivar el seguimiento de forts en todo el servidor.
 
 ### Tipo de fort { #fort-type }
 

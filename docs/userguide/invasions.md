@@ -88,7 +88,7 @@ Non-grunt pokestop events — Gold Pokéstops, Kecleon, Showcases. Gold-Stop and
     ```
 
 !!! note "Showcase leaderboard updates"
-    A Showcase fires when it starts and again as the top entry changes. If the rule has the edit bit, those updates edit one message in place instead of sending new ones. `!incident` does not accept the `edit` keyword; in 5.4+ the admin can turn edit-in-place on for every incident rule with `default_edit = ["incident"]` in `[tracking]`. Showcase alerts can be switched off entirely with `disable_showcase`.
+    A Showcase fires when it starts and again as the top entry changes. `!incident` does not accept the `edit` keyword, but on some servers those updates edit one message in place instead of sending new ones. Your admin can also turn Showcase alerts off.
 
 ## Track by Gender
 

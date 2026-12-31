@@ -163,7 +163,7 @@ Englische Präfixe werden immer akzeptiert; übersetzte Präfixe für deine Spra
 
 ### Zeitzone { #timezone }
 
-Zeitpläne werden in der Zeitzone deines **Standorts** (`!location`) ausgewertet. Hast du keinen Standort festgelegt, gilt die `default_timezone` des Betreibers und ersatzweise die lokale Zeit des Servers. `!profile list` zeigt, welche Zeitzone gilt und wie spät es dort gerade ist.
+Zeitpläne werden in der Zeitzone deines **Standorts** (`!location`) ausgewertet. Hast du keinen Standort festgelegt, gilt die Standardzeitzone des Servers. `!profile list` zeigt, welche Zeitzone gilt und wie spät es dort gerade ist.
 
 !!! tip
     Dieselbe Syntax für Zeitangaben verwendet auch `!summary quest settime` für [geplante Zusammenfassungen](summaries.md#setting-a-delivery-schedule).

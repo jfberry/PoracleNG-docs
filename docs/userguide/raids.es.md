@@ -151,7 +151,7 @@ Nombres de los equipos: `instinct`/`yellow` (Instinto), `valor`/`red` (Valor), `
     /raid level:5 gym:central_park_fountain
     ```
 
-Si el nombre coincide con varios gimnasios, el bot los lista (hasta 10) con sus ID para que puedas repetir el comando con el ID exacto. Para buscar gimnasios, la base de datos del escáner tiene que estar configurada.
+Si el nombre coincide con varios gimnasios, el bot los lista (hasta 10) con sus ID para que puedas repetir el comando con el ID exacto. La búsqueda de gimnasios por nombre no está disponible en todos los servidores.
 
 ### Rastrear por movimiento { #track-by-move }
 

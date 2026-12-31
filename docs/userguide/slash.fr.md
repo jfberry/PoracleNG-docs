@@ -6,12 +6,7 @@ Si les commandes slash sont activées sur votre serveur, tapez `/` dans n'import
 
 ## Sont-elles activées ? { #is-it-enabled }
 
-Tapez `/` dans votre conversation privée avec Poracle (ou dans un salon où le bot est autorisé). Si des commandes Poracle apparaissent dans les suggestions de Discord, c'est activé. Sinon, demandez à votre admin d'ajouter ceci à `config.toml` :
-
-```toml
-[discord.slash_commands]
-enabled = true
-```
+Tapez `/` dans votre conversation privée avec Poracle (ou dans un salon où le bot est autorisé). Si des commandes Poracle apparaissent dans les suggestions de Discord, c'est activé. Sinon, demandez à votre admin s'il est possible de les activer.
 
 Dans tous les cas, les commandes texte avec `!` continuent de fonctionner : les commandes slash sont une interface parallèle, pas un remplacement.
 
@@ -22,7 +17,6 @@ Dans tous les cas, les commandes texte avec `!` continuent de fonctionner : les
 | Où l'utiliser | Salon ou message privé, visible dans les deux cas | Salon ou message privé ; les réponses sont **éphémères** (vous seul les voyez, même dans un salon) |
 | Prise en main | Retenir la syntaxe / utiliser `!help` | L'interface de Discord affiche les options et leur description |
 | Saisie semi-automatique | Aucune | Pokémon, formes, costumes, zones, modèles, profils et rubriques d'aide sont tous suggérés |
-| Actions d'admin pour autrui | `user:` / `name:` pour gérer d'autres utilisateurs | Non prises en charge : une commande slash s'applique toujours à vous-même |
 | Syntaxe des filtres | `iv:90-100 d:500 great:1-10` | Une option par filtre (par exemple `iv: 90-100`, `distance: 500`, `great_rank: 10`) |
 
 Les commandes slash et texte passent par le **même système**. Une règle créée avec `/track` apparaît dans `!tracked`, se supprime avec `!untrack` et utilise les mêmes modèles et les mêmes zones que tout ce que vous configurez avec `!track`.
@@ -139,17 +133,16 @@ L'option `times` accepte un ou plusieurs horaires séparés par des virgules (ou
 
 ## Limites { #limitations }
 
-- **Pas de `user:` / `name:`.** Une commande slash s'applique toujours à vous personnellement : un admin ne peut pas agir au nom de quelqu'un d'autre. Les admins qui en ont besoin continuent d'utiliser la forme texte.
 - **Les réponses sont éphémères.** Dans un salon comme en message privé, la réponse n'est visible que par vous. L'utilisation des commandes slash est consignée dans le salon de journalisation des messages privés de l'opérateur, s'il en a configuré un.
-- **Mêmes restrictions qu'en texte.** `disabled_commands` et `command_security` s'appliquent aux commandes slash exactement comme aux commandes `!`, et vous devez être inscrit (sauf pour `/version`).
+- **Mêmes restrictions qu'en texte.** Si votre admin a désactivé une commande ou l'a réservée à certaines personnes, cela vaut aussi pour la version slash, et vous devez être inscrit (sauf pour `/version`).
 - **Discord limite chaque commande à 25 options.** Les filtres texte moins courants (attaques, plages de stats individuelles, PC/niveau, Méga-Évolutions en PVP, …) n'existent pas sous forme d'options slash ; utilisez la forme texte dans ces cas-là.
-- **L'opérateur peut limiter les commandes proposées.** Les admins peuvent n'en choisir qu'une partie avec `enable = [...]` dans `[discord.slash_commands]`. Si une commande précise n'apparaît pas, c'est pour cette raison.
+- **Toutes les commandes ne sont pas forcément proposées.** Votre admin choisit celles qui sont disponibles. Si une commande précise n'apparaît pas, c'est pour cette raison.
 
 ## Commandes disponibles uniquement en texte { #text-only-commands }
 
-Ces commandes n'existent qu'en texte, soit parce qu'elles relèvent de l'administration, soit parce qu'elles se prêtent mal au format slash :
+Ces commandes n'ont pas de version slash :
 
-`!poracle`, `!poracle-test`, `!poracle-admin`, `!poracle-clean`, `!poracle-id`, `!poracle-emoji`, `!broadcast`, `!apply`, `!enable`, `!disable`, `!unregister`, `!channel`, `!webhook`, `!autocreate`, `!community`, `!role`, `!ask`, `!script`, `!userlist`, `!backup`, `!restore`, `!mute`, `!unmute`.
+`!poracle`, `!unregister`, `!mute`, `!unmute`, `!ask`, `!role`, `!script`.
 
 ## Pages associées { #related }
 

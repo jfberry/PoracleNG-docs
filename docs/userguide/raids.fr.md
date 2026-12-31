@@ -151,7 +151,7 @@ Noms des équipes : `instinct`/`yellow` (Intuition), `valor`/`red` (Bravoure), 
     /raid level:5 gym:central_park_fountain
     ```
 
-Si le nom correspond à plusieurs arènes, le bot les énumère (10 au maximum) avec leur ID pour que vous puissiez relancer la commande avec le bon ID. La recherche d'arène nécessite que la base de données du scanner soit configurée.
+Si le nom correspond à plusieurs arènes, le bot les énumère (10 au maximum) avec leur ID pour que vous puissiez relancer la commande avec le bon ID. La recherche d'arène par nom n'est pas disponible sur tous les serveurs.
 
 ### Suivre selon l'attaque { #track-by-move }
 

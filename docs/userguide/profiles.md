@@ -163,7 +163,7 @@ English prefixes are always accepted; translated prefixes for your language work
 
 ### Timezone
 
-Schedules are evaluated in the timezone of your **location** (`!location`). If you have no location set, the operator's `default_timezone` is used, falling back to the server's local time. `!profile list` shows which timezone applies and the current time there.
+Schedules are evaluated in the timezone of your **location** (`!location`). If you have no location set, the server's default timezone is used. `!profile list` shows which timezone applies and the current time there.
 
 !!! tip
     The same time-spec syntax is used by `!summary quest settime` for [scheduled alert summaries](summaries.md#setting-a-delivery-schedule).

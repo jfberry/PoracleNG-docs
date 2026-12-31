@@ -72,7 +72,7 @@ O establece una ubicación concreta:
 Si tu administrador ha configurado el registro automático:
 
 - **Discord**: los usuarios con determinados roles quedan registrados automáticamente al recibir el rol
-- **Telegram**: si `register_on_start = true`, basta con enviar `/start` al bot para quedar registrado
+- **Telegram**: en algunos servidores basta con enviar `/start` al bot para quedar registrado
 
 ## Comprobar tu estado { #checking-your-status }
 

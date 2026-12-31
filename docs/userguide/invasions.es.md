@@ -88,7 +88,7 @@ Eventos de Poképaradas que no son reclutas: Poképaradas doradas, Kecleon y con
     ```
 
 !!! note "Actualizaciones de la clasificación de los concursos"
-    La alerta de un concurso se envía cuando empieza y de nuevo cada vez que cambia el primer puesto. Si la regla tiene activada la edición, esas actualizaciones editan un único mensaje en lugar de enviar otros nuevos. `!incident` no acepta la palabra clave `edit`; en 5.4+ el administrador puede activar la edición del mensaje original para todas las reglas de incidentes con `default_edit = ["incident"]` en `[tracking]`. Las alertas de concursos se pueden desactivar por completo con `disable_showcase`.
+    La alerta de un concurso se envía cuando empieza y de nuevo cada vez que cambia el primer puesto. `!incident` no acepta la palabra clave `edit`, pero en algunos servidores esas actualizaciones editan un único mensaje en lugar de enviar otros nuevos. Tu administrador también puede desactivar las alertas de concursos.
 
 ## Rastrear por género { #track-by-gender }
 

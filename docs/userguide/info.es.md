@@ -153,17 +153,6 @@ Muestra qué especies hay en cada categoría de rareza. Combínalo con los filtr
 
 Se basan en una muestra y son propias de cada servidor: las tasas reflejan lo que ha observado el escáner de *tu* servidor, no las tasas base del juego.
 
-## Consultas de administrador { #admin-lookups }
-
-Los administradores también tienen:
-
-| Comando | Descripción |
-|---------|-------------|
-| `!info dts` | Resumen de las plantillas DTS cargadas por tipo y plataforma |
-| `!info translate <word>` | Depura una traducción: búsqueda directa/inversa de la clave de una palabra |
-
-`!info poracle` e `!info config` han pasado a ser `!poracle-admin status` y `!poracle-admin config`; los formatos antiguos solo muestran una indicación hacia el comando nuevo.
-
 ## Relacionado { #related }
 
 - [Seguimiento de Pokémon](pokemon.md): `!track` usa todo lo que devuelve `!info`.

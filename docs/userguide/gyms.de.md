@@ -63,7 +63,7 @@ Standardmäßig löst eine Arena-Regel nur aus, wenn die Arena das Team wechselt
     ```
 
 !!! note
-    Für `battle_changes` muss der Admin `enable_gym_battle = true` im Konfigurationsabschnitt `[tracking]` setzen; andernfalls antwortet der Bot „Teamänderungs Tracking ist nicht aktiviert“.
+    `battle_changes` gibt es nicht auf jedem Server. Hat dein Admin es nicht eingeschaltet, antwortet der Bot „Teamänderungs Tracking ist nicht aktiviert“.
 
 ### Nach Entfernung / Gebieten tracken { #track-with-distance-areas }
 
@@ -97,7 +97,7 @@ Standardmäßig löst eine Arena-Regel nur aus, wenn die Arena das Team wechselt
     /gym valor gym:central_park_fountain
     ```
 
-Passt der Name auf mehrere Arenen, listet der Bot sie (bis zu 10) mit ihren IDs auf. Admins können diese Option mit dem Schlüssel `specificgym` in `command_security` einschränken; ohne diesen Schlüssel kann sie jeder verwenden.
+Passt der Name auf mehrere Arenen, listet der Bot sie (bis zu 10) mit ihren IDs auf. Dein Admin kann einschränken, wer diese Option verwenden darf.
 
 !!! note
     Bei `!gym` gibt es keine Option `ex` — die EX-Eignung ist ein Filter für Raids und Eier (`!raid level:5 ex`).
@@ -109,7 +109,7 @@ Passt der Name auf mehrere Arenen, listet der Bot sie (bis zu 10) mit ihren IDs 
 | `instinct` / `valor` / `mystic` / `harmony` (oder `yellow` / `red` / `blue` / `gray`) | Teamfilter (neues Team); weglassen für jedes Team | `valor` |
 | `everything` | Je eine Regel für alle vier Teams | `everything` |
 | `slot_changes` | Auch bei Änderungen der Verteidigerplätze benachrichtigen | `slot_changes` |
-| `battle_changes` | Auch benachrichtigen, wenn in der Arena gekämpft wird (benötigt `enable_gym_battle`) | `battle_changes` |
+| `battle_changes` | Auch benachrichtigen, wenn in der Arena gekämpft wird (nicht auf jedem Server) | `battle_changes` |
 | `gym:<id\|name>` | Bestimmte Arena (Unterstriche oder Anführungszeichen bei mehrteiligen Namen) | `gym:hilltop_gym` |
 | `d:<n>` | Entfernung in Metern | `d:500` |
 | `location:<name>` | Entfernung von einem benannten Standort (erfordert `d:`) | `location:Home` |
@@ -156,7 +156,7 @@ Tracke Änderungen an PokéStops, Arenen und Kraftquellen — neue Orte, entfern
     ```
 
 !!! note
-    Das Orte-Tracking ist aktiv, sofern der Admin es nicht mit `disable_fort_update = true` im Konfigurationsabschnitt `[general]` abschaltet.
+    Dein Admin kann das Orte-Tracking für den ganzen Server abschalten.
 
 ### Art des Ortes { #fort-type }
 

@@ -3,7 +3,7 @@
 `!mute` fait taire les alertes d'une arène, d'un Pokémon, d'une zone, d'un PokéStop ou d'une station en particulier, ou toutes les alertes d'un coup, pendant une durée limitée. Contrairement à `!stop` (qui suspend tout) et à la suppression d'une règle de suivi, une sourdine est **temporaire** et **ciblée**.
 
 !!! note "Les sourdines ne survivent pas à un redémarrage"
-    `!mute` est toujours disponible : l'opérateur n'a rien à activer. Les sourdines sont gardées uniquement en mémoire et sont donc perdues si Poracle redémarre ; dans ce cas, relancez simplement la commande.
+    Les sourdines sont gardées uniquement en mémoire et sont donc perdues si Poracle redémarre ; dans ce cas, relancez simplement la commande.
 
 ## Utilisation de base { #basic-usage }
 
@@ -124,9 +124,9 @@ Le mot indiquant le type ne restreint pas la sourdine : `!raid mute gym "Hillto
 
 ## Boutons de sourdine { #mute-buttons }
 
-Certaines alertes peuvent aussi comporter un bouton **« Mute this gym (1h) »** (mettre cette arène en sourdine) ou similaire ; cliquer dessus a le même effet que lancer vous-même la commande `!mute` correspondante. Les boutons doivent être activés par l'opérateur : voir [Modèles d'alerte (DTS)](../configuration/dtsadvanced.md#interactive-buttons).
+Certaines alertes peuvent aussi comporter un bouton **« Mute this gym (1h) »** (mettre cette arène en sourdine) ou similaire ; cliquer dessus a le même effet que lancer vous-même la commande `!mute` correspondante. Tous les serveurs ne proposent pas de boutons.
 
-Les opérateurs peuvent aussi ajouter un bouton **Unsubscribe** (se désabonner), qui supprime définitivement la ou les règles de suivi à l'origine de l'alerte au lieu de les mettre en sourdine (5.4+ pour les alertes de Pokémon et de forts).
+Il peut aussi y avoir un bouton **Unsubscribe** (se désabonner), qui supprime définitivement la ou les règles de suivi à l'origine de l'alerte au lieu de les mettre en sourdine (5.4+ pour les alertes de Pokémon et de forts).
 
 ## Lever une sourdine avant son terme { #removing-a-mute-early }
 
@@ -181,4 +181,3 @@ Les sourdines expirées disparaissent d'elles-mêmes ; `!unmute` ne sert qu'à 
 
 - [`!stop` / `!start`](commands.md#registration-status) : suspendre toutes les alertes sans limite de durée.
 - [`!tracked`](commands.md#registration-status) : consulter les règles de suivi et les sourdines actives.
-- [Modèles d'alerte (DTS) : boutons interactifs](../configuration/dtsadvanced.md#interactive-buttons) : les opérateurs peuvent ajouter aux alertes des boutons de sourdine en un clic.

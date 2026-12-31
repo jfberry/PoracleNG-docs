@@ -81,7 +81,7 @@ Es posible que tu administrador limite cuántas áreas puedes elegir (5.4+). Si 
 
 ### Mostrar áreas en un mapa { #show-areas-on-a-map }
 
-Si el administrador ha configurado un proveedor de mapas estáticos, Poracle puede dibujar tus áreas:
+Si tu servidor tiene mapas activados, Poracle puede dibujar tus áreas:
 
 === "Discord"
 
@@ -114,7 +114,7 @@ Tu **ubicación predeterminada** es un único punto (latitud/longitud) que usan 
     ```
     !location 40.7128,-74.0060          # Por coordenadas
     !location 40.7128, -74.0060         # Puede haber espacios junto a la coma (copiar y pegar de Google Maps)
-    !location 10 Downing Street, London # Por dirección (el administrador debe tener configurado un geocodificador)
+    !location 10 Downing Street, London # Por dirección (si tu servidor permite buscar direcciones)
     ```
 
 === "Telegram"
@@ -241,7 +241,7 @@ Estas opciones se combinan siguiendo normas estrictas:
 | `area:` + `location:` | **se rechaza**: o una u otra |
 | `location:` solo (sin `d:`) | **se rechaza**: `location:` requiere `d:` |
 
-Si el administrador ha configurado `default_distance`, se aplica a las reglas que no tienen `d:`, pero nunca a las que tienen `area:`, así que la incompatibilidad entre distancia y área no hace que se rechacen las reglas con `area:`.
+Si tu servidor tiene una distancia predeterminada, se aplica a las reglas que no tienen `d:`, pero nunca a las que tienen `area:`, así que la incompatibilidad entre distancia y área no hace que se rechacen las reglas con `area:`.
 
 ### Ver los ajustes en `!tracked` { #seeing-the-overrides-on-tracked }
 

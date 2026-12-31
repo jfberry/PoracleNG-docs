@@ -203,12 +203,7 @@ Si tu administrador los ha activado, todos los comandos anteriores (salvo los qu
 |---------|-------------|
 | `!ask <question>` | Describe en inglés corriente lo que quieres rastrear; el bot te sugiere el comando de seguimiento equivalente |
 
-`!ask` solo está disponible si el administrador lo ha activado en `config.toml`:
-
-```toml
-[ai]
-enabled = true
-```
+`!ask` no está disponible en todos los servidores: tiene que activarlo tu administrador.
 
 Ejemplo:
 
@@ -216,7 +211,7 @@ Ejemplo:
 !ask track any shiny pokemon within 2km of me
 ```
 
-El bot responde con una sugerencia de comando `!track` que puedes copiar, editar y enviar; no lo ejecuta por ti. Los administradores también pueden activar `suggest_on_dm` en `[ai]` para que los mensajes directos no reconocidos se interpreten discretamente como consultas de `!ask`.
+El bot responde con una sugerencia de comando `!track` que puedes copiar, editar y enviar; no lo ejecuta por ti. En algunos servidores, el bot también lo hace, sin `!ask`, con los mensajes directos que no reconoce.
 
 ## Opciones comunes { #common-options }
 
@@ -247,13 +242,6 @@ Desde la 5.4, todos los comandos de seguimiento eliminan reglas de la misma form
 
 !!! note "5.4+"
     Las versiones anteriores interpretaban un `!quest remove`, `!gym remove`, `!fort remove` o `!invasion remove` a secas como «eliminar todo».
-
-!!! note "Palabras que empiezan por `name` o `user`"
-    Los administradores pueden ejecutar un comando en nombre de otra persona con `user<ID>` / `user:<ID>` o `name<webhook>` / `name:<webhook>`. Cualquier argumento que empiece por `name` se sigue interpretando así, de modo que un comando que contenga, por ejemplo, un área llamada `Namesake` falla con un error "webhook … not found", salvo que exista un webhook con ese nombre. En 5.4+, `user` solo cuenta si le sigue un ID numérico (`user:123456`), así que palabras como `Userton` no se ven afectadas. Las versiones anteriores también trataban así cualquier palabra que empezara por `user`.
-
-## Pruebas { #testing }
-
-`!poracle-test` (en Telegram, `/poracle-test`) es un comando **solo para administradores** que envía alertas de ejemplo; consulta [Comandos de administrador](../operation/admincommands.md).
 
 ## Solo en Discord { #discord-specific }
 

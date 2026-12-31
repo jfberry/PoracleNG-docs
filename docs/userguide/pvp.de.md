@@ -127,7 +127,7 @@ Lege eine PvP-Levelobergrenze für die Berechnung fest:
     ```
 
 !!! note
-    Welche Levelobergrenzen verfügbar sind, hängt von der Konfiguration deines Admins ab (`[pvp] level_caps`). Mit `cap:0` passt jede eingerichtete Obergrenze. Eine nicht eingerichtete Obergrenze wird abgelehnt, zusammen mit einer Liste der gültigen Werte.
+    Welche Levelobergrenzen verfügbar sind, hängt von deinem Server ab. Mit `cap:0` passt jede davon. Eine Obergrenze, die dein Server nicht verwendet, wird abgelehnt, zusammen mit einer Liste der gültigen Werte.
 
 ## Ränge von Mega-Entwicklungen { #mega-evolution-ranks }
 
@@ -150,21 +150,21 @@ PvP-Ränge können nicht nur für die Grundform eines Pokémon berechnet werden,
 
 | Regel | Trifft zu auf |
 |------|---------|
-| ohne `mega` | Nur Ränge der Grundform — außer dein Admin hat `[pvp] include_mega_evolution` eingeschaltet, dann passen auch Mega-Ränge |
+| ohne `mega` | Nur Ränge der Grundform — außer dein Server bezieht Mega-Entwicklungen standardmäßig ein, dann passen auch Mega-Ränge |
 | `mega` | Nur Ränge von Mega-/temporären Entwicklungen (jede Variante) |
 | `mega:x` / `mega:y` | Nur diese bestimmte Mega-Variante |
 
-Die `mega`-Schlüsselwörter haben immer Vorrang vor der Servervorgabe `include_mega_evolution`.
+Die `mega`-Schlüsselwörter haben immer Vorrang vor der Servervorgabe.
 
 !!! note
     `mega` wirkt nur zusammen mit einem Ligafilter (`great:`, `ultra:`, `little:` …); bei einer Regel ohne PvP wird es ignoriert. Verlangst du `mega:x` / `mega:y` bei einer Art, die keine solche Mega-Form hat, wird die Regel trotzdem gespeichert, aber die Antwort warnt dich, dass sie nie zutreffen kann.
 
 ## Servergrenzen { #server-limits }
 
-Die `[pvp]`-Einstellungen deines Admins begrenzen, was du tracken kannst:
+Dein Admin kann begrenzen, was du tracken kannst:
 
-- **Schlechtester Rang** — der von dir angegebene Rang ist auf `filter_max_rank` gedeckelt (10 in der Beispielkonfiguration). Mit dieser Einstellung wird `great:100` als `great:10` gespeichert.
-- **Mindest-WP** — Ligaregeln erhalten Mindest-WP von wenigstens `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp` (1400 / 2350 / 450 in der Beispielkonfiguration), auch wenn du bei `greatcp:` usw. einen niedrigeren Wert angibst.
+- **Schlechtester Rang** — gibst du einen schlechteren Rang an, als dein Server erlaubt, gilt für die Regel das Limit des Servers. Bei einem Limit von 10 wird `great:100` als `great:10` gespeichert.
+- **Mindest-WP** — dein Server kann für jede Liga Mindest-WP vorgeben; sie gelten auch wenn du bei `greatcp:` usw. einen niedrigeren Wert angibst.
 - **Berechtigung** — dein Admin kann das PvP-Tracking auf bestimmte Nutzer oder Rollen beschränken.
 
 ## PvP mit anderen Filtern kombinieren { #combining-pvp-with-other-filters }

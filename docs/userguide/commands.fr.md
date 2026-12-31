@@ -203,12 +203,7 @@ Si votre opérateur les a activées, toutes les commandes ci-dessus (sauf celles
 |---------|-------------|
 | `!ask <question>` | Décrivez en anglais courant ce que vous voulez suivre ; le bot propose la commande de suivi équivalente |
 
-`!ask` n'est disponible que si l'opérateur l'a activé dans `config.toml` :
-
-```toml
-[ai]
-enabled = true
-```
+`!ask` n'est pas disponible sur tous les serveurs : c'est votre admin qui l'active.
 
 Exemple :
 
@@ -216,7 +211,7 @@ Exemple :
 !ask track any shiny pokemon within 2km of me
 ```
 
-Le bot répond en proposant une commande `!track` que vous pouvez copier, modifier et envoyer ; il ne l'exécute pas à votre place. Les opérateurs peuvent aussi activer `suggest_on_dm` dans `[ai]` pour que les messages privés non reconnus soient automatiquement traités comme des demandes `!ask`.
+Le bot répond en proposant une commande `!track` que vous pouvez copier, modifier et envoyer ; il ne l'exécute pas à votre place. Sur certains serveurs, le bot le fait aussi pour les messages privés qu'il ne reconnaît pas, sans `!ask`.
 
 ## Options communes { #common-options }
 
@@ -247,13 +242,6 @@ Ces options sont disponibles dans la plupart des commandes de suivi :
 
 !!! note "5.4+"
     Les anciennes versions interprétaient un `!quest remove`, `!gym remove`, `!fort remove` ou `!invasion remove` tout seul comme « tout supprimer ».
-
-!!! note "Mots commençant par `name` ou `user`"
-    Les admins peuvent lancer une commande pour quelqu'un d'autre avec `user<ID>` / `user:<ID>` ou `name<webhook>` / `name:<webhook>`. Tout argument commençant par `name` est encore interprété ainsi : une commande contenant un tel mot, par exemple une zone appelée `Namesake`, échoue donc avec une erreur « webhook … not found », sauf si un webhook porte ce nom. En 5.4+, `user` n'est pris en compte que s'il est suivi d'un ID numérique (`user:123456`), si bien que des mots comme `Userton` ne posent pas de problème. Les anciennes versions interprétaient aussi de cette façon tout mot commençant par `user`.
-
-## Test { #testing }
-
-`!poracle-test` (Telegram `/poracle-test`) est une commande **réservée aux admins** qui envoie des exemples d'alertes : voir [Commandes d'administration](../operation/admincommands.md).
 
 ## Spécifique à Discord { #discord-specific }
 

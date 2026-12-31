@@ -361,7 +361,7 @@ Sur Discord, si vous @mentionnez un utilisateur ou un rôle dans une commande `!
 | Non | Une nouvelle alerte, publiée en **réponse** à l'originale |
 | Oui | L'alerte d'origine est **modifiée sur place** |
 
-Si le Pokémon change au point de **ne plus correspondre** à votre règle (par exemple un Métamorph qui se révèle, un changement de forme ou de sexe, ou un changement de météo qui fait perdre le boost), vous recevez un message de suivi `monsterChanged`, là encore sous forme de réponse, ou de modification sur place avec `edit`. Vous savez ainsi que l'alerte d'origine n'est plus exacte. Votre admin peut désactiver ce suivi des changements (`pokemon_change_tracking`), auquel cas les mises à jour arrivent comme de nouvelles alertes ordinaires.
+Si le Pokémon change au point de **ne plus correspondre** à votre règle (par exemple un Métamorph qui se révèle, un changement de forme ou de sexe, ou un changement de météo qui fait perdre le boost), vous recevez un message de suivi `monsterChanged`, là encore sous forme de réponse, ou de modification sur place avec `edit`. Vous savez ainsi que l'alerte d'origine n'est plus exacte. Votre admin peut désactiver ce suivi des changements, auquel cas les mises à jour arrivent comme de nouvelles alertes ordinaires.
 
 === "Discord"
 
@@ -377,7 +377,7 @@ Si le Pokémon change au point de **ne plus correspondre** à votre règle (par 
     ```
 
 !!! note "5.4+"
-    En 5.2.x, `edit` est accepté dans `!track`, mais les alertes Pokémon ne sont pas modifiées. À partir de la 5.4, la modification n'a lieu que si l'alerte d'origine est récente (5 minutes par défaut, `pokemon_edit_window_mins`) ; les alertes plus anciennes reçoivent une réponse à la place, afin que la mise à jour ne se perde pas loin dans l'historique d'un salon actif. Les admins peuvent aussi activer la modification par défaut pour un type d'alerte (`[tracking] default_edit`) ; `!tracked` indique alors que ces règles modifient l'alerte, même sans le mot-clé `edit`.
+    En 5.2.x, `edit` est accepté dans `!track`, mais les alertes Pokémon ne sont pas modifiées. À partir de la 5.4, la modification n'a lieu que si l'alerte d'origine est récente (5 minutes sur la plupart des serveurs) ; les alertes plus anciennes reçoivent une réponse à la place, afin que la mise à jour ne se perde pas loin dans l'historique d'un salon actif. Les admins peuvent aussi activer la modification par défaut pour un type d'alerte ; `!tracked` indique alors que ces règles modifient l'alerte, même sans le mot-clé `edit`.
 
 ## Toutes les options { #all-options }
 
@@ -422,7 +422,7 @@ Si le Pokémon change au point de **ne plus correspondre** à votre règle (par 
 
 Les anciennes formes sans deux-points (`iv90`, `cp2000`, `d500`, `maxiv50`) sont toujours acceptées, mais les deux-points et les plages sont recommandés.
 
-Les rangs PVP sont limités par la configuration de votre admin : le plus mauvais rang que vous pouvez demander est plafonné à `[pvp] filter_max_rank`, et les PC minimum de la ligue sont relevés au moins à `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp`. Voir [Suivi PVP](pvp.md).
+Votre serveur peut limiter les filtres PVP : il peut y avoir un plus mauvais rang autorisé et des PC minimum pour chaque ligue. Voir [Suivi PVP](pvp.md).
 
 ## Supprimer des règles { #removing-tracks }
 

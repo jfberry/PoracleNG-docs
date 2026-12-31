@@ -361,7 +361,7 @@ On Discord, @mentioning a user or role in a `!track` command stores the mention 
 | No | A new alert posted as a **threaded reply** to the original |
 | Yes | The original alert is **edited in place** |
 
-If the pokemon changes so that it **no longer matches** your rule (for example a Ditto reveal, a form/gender change, or a weather change that drops the boost), you receive a `monsterChanged` follow-up — again as a threaded reply, or an in-place edit with `edit` — so you know the original alert is no longer accurate. Your admin can turn change tracking off (`pokemon_change_tracking`), in which case updates arrive as ordinary new alerts.
+If the pokemon changes so that it **no longer matches** your rule (for example a Ditto reveal, a form/gender change, or a weather change that drops the boost), you receive a `monsterChanged` follow-up — again as a threaded reply, or an in-place edit with `edit` — so you know the original alert is no longer accurate. Your admin can turn change tracking off, in which case updates arrive as ordinary new alerts.
 
 === "Discord"
 
@@ -377,7 +377,7 @@ If the pokemon changes so that it **no longer matches** your rule (for example a
     ```
 
 !!! note "5.4+"
-    On 5.2.x `edit` is accepted on `!track` but pokemon alerts are not edited. From 5.4, pokemon edits happen only while the original alert is recent (default 5 minutes, `pokemon_edit_window_mins`) — older alerts get a threaded reply instead so the update isn't lost up a busy channel. Admins can also make editing the default for an alert type (`[tracking] default_edit`); `!tracked` then shows those rules as editing even without the `edit` keyword.
+    On 5.2.x `edit` is accepted on `!track` but pokemon alerts are not edited. From 5.4, pokemon edits happen only while the original alert is recent (5 minutes on most servers) — older alerts get a threaded reply instead so the update isn't lost up a busy channel. Admins can also make editing the default for an alert type; `!tracked` then shows those rules as editing even without the `edit` keyword.
 
 ## All Options
 
@@ -422,7 +422,7 @@ If the pokemon changes so that it **no longer matches** your rule (for example a
 
 Legacy no-colon forms (`iv90`, `cp2000`, `d500`, `maxiv50`) are still accepted, but the colon and range forms are recommended.
 
-PVP ranks are limited by your admin's configuration: the worst rank you can ask for is capped at `[pvp] filter_max_rank`, and the minimum league CP is raised to at least `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp`. See [PVP Tracking](pvp.md).
+Your server may limit PVP filters: there can be a worst rank you can ask for and a minimum CP for each league. See [PVP Tracking](pvp.md).
 
 ## Removing Tracks
 

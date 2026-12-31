@@ -361,7 +361,7 @@ En Discord, si haces una @mención a un usuario o rol en un comando `!track`, la
 | No | Una alerta nueva publicada como **respuesta** a la original |
 | Sí | Se **edita la alerta original** |
 
-Si el Pokémon cambia y **deja de coincidir** con tu regla (por ejemplo, resulta ser un Ditto, cambia de forma o de género, o un cambio de clima le quita la potenciación), recibes un aviso `monsterChanged`, también como respuesta, o como edición del mensaje original si usas `edit`, para que sepas que la alerta original ya no es correcta. Tu administrador puede desactivar el seguimiento de cambios (`pokemon_change_tracking`); en ese caso, las actualizaciones llegan como alertas nuevas normales.
+Si el Pokémon cambia y **deja de coincidir** con tu regla (por ejemplo, resulta ser un Ditto, cambia de forma o de género, o un cambio de clima le quita la potenciación), recibes un aviso `monsterChanged`, también como respuesta, o como edición del mensaje original si usas `edit`, para que sepas que la alerta original ya no es correcta. Tu administrador puede desactivar el seguimiento de cambios; en ese caso, las actualizaciones llegan como alertas nuevas normales.
 
 === "Discord"
 
@@ -377,7 +377,7 @@ Si el Pokémon cambia y **deja de coincidir** con tu regla (por ejemplo, resulta
     ```
 
 !!! note "5.4+"
-    En 5.2.x, `!track` acepta `edit`, pero las alertas de Pokémon no se editan. Desde la 5.4, las alertas de Pokémon solo se editan mientras la original es reciente (5 minutos de forma predeterminada, `pokemon_edit_window_mins`); las más antiguas reciben una respuesta, para que la actualización no se pierda en un canal con mucho movimiento. Los administradores también pueden hacer que la edición sea lo predeterminado para un tipo de alerta (`[tracking] default_edit`); en ese caso, `!tracked` muestra que esas reglas editan aunque no lleven la palabra clave `edit`.
+    En 5.2.x, `!track` acepta `edit`, pero las alertas de Pokémon no se editan. Desde la 5.4, las alertas de Pokémon solo se editan mientras la original es reciente (5 minutos en la mayoría de los servidores); las más antiguas reciben una respuesta, para que la actualización no se pierda en un canal con mucho movimiento. Los administradores también pueden hacer que la edición sea lo predeterminado para un tipo de alerta; en ese caso, `!tracked` muestra que esas reglas editan aunque no lleven la palabra clave `edit`.
 
 ## Todas las opciones { #all-options }
 
@@ -422,7 +422,7 @@ Si el Pokémon cambia y **deja de coincidir** con tu regla (por ejemplo, resulta
 
 Los formatos antiguos sin dos puntos (`iv90`, `cp2000`, `d500`, `maxiv50`) se siguen aceptando, pero se recomiendan los formatos con dos puntos y rangos.
 
-Los puestos PVP están limitados por la configuración de tu administrador: el peor puesto que puedes pedir no pasa de `[pvp] filter_max_rank`, y los PC mínimos de la liga se suben al menos hasta `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp`. Consulta [Seguimiento PVP](pvp.md).
+Tu servidor puede limitar los filtros PVP: puede haber un peor puesto permitido y unos PC mínimos para cada liga. Consulta [Seguimiento PVP](pvp.md).
 
 ## Eliminar seguimientos { #removing-tracks }
 

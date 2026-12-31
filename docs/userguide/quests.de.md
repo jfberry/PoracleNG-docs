@@ -39,7 +39,7 @@ Tracke Feldforschungen nach ihren Belohnungen — Pokémon-Begegnungen, Items, S
     /quest shiny spinda
     ```
 
-`all_pokemon` (und `all_items`, siehe unten) muss mit Unterstrich geschrieben werden. Zusammen mit `everything` sind das Sammeloptionen: Setzt der Admin `everything_flag_permissions = "deny"`, können nur Admins sie verwenden.
+`all_pokemon` (und `all_items`, siehe unten) muss mit Unterstrich geschrieben werden. Zusammen mit `everything` sind das Sammeloptionen: Auf manchen Servern können nur Admins sie verwenden.
 
 ## Sternenstaub als Belohnung { #stardust-rewards }
 

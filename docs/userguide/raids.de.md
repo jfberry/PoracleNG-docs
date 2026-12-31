@@ -151,7 +151,7 @@ Teamnamen: `instinct`/`yellow` (Intuition), `valor`/`red` (Wagemut), `mystic`/`b
     /raid level:5 gym:central_park_fountain
     ```
 
-Passt der Name auf mehrere Arenen, listet der Bot sie (bis zu 10) mit ihren IDs auf, damit du den Befehl mit der genauen ID wiederholen kannst. Für die Arenasuche muss die Scanner-Datenbank eingerichtet sein.
+Passt der Name auf mehrere Arenen, listet der Bot sie (bis zu 10) mit ihren IDs auf, damit du den Befehl mit der genauen ID wiederholen kannst. Die Suche nach Arenanamen gibt es nicht auf jedem Server.
 
 ### Nach Attacke tracken { #track-by-move }
 

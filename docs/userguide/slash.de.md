@@ -6,12 +6,7 @@ Sind Slash-Befehle auf deinem Server aktiviert, gib in einem beliebigen Kanal, i
 
 ## Sind sie aktiviert? { #is-it-enabled }
 
-Gib in der Direktnachricht mit Poracle (oder in einem Kanal, in dem der Bot erlaubt ist) `/` ein. Tauchen in der Autovervollständigung von Discord Poracle-Befehle auf, sind sie aktiviert. Falls nicht, bitte deinen Admin, Folgendes in `config.toml` einzufügen:
-
-```toml
-[discord.slash_commands]
-enabled = true
-```
+Gib in der Direktnachricht mit Poracle (oder in einem Kanal, in dem der Bot erlaubt ist) `/` ein. Tauchen in der Autovervollständigung von Discord Poracle-Befehle auf, sind sie aktiviert. Falls nicht, frag deinen Admin, ob sie eingeschaltet werden können.
 
 Die bestehenden `!`-Textbefehle funktionieren in jedem Fall weiter — Slash-Befehle sind eine zusätzliche Oberfläche, kein Ersatz.
 
@@ -22,7 +17,6 @@ Die bestehenden `!`-Textbefehle funktionieren in jedem Fall weiter — Slash-Bef
 | Wo du sie verwenden kannst | Kanal oder Direktnachricht, beides sichtbar | Kanal oder Direktnachricht — Antworten sind **nur für dich sichtbar** (auch in einem Kanal) |
 | Auffindbarkeit | Syntax merken / `!help` verwenden | Discord zeigt Optionen + Beschreibungen an |
 | Autovervollständigung | Keine | Für Pokémon-Namen, Formen, Kostüme, Gebiete, Vorlagen, Profile und Hilfethemen |
-| Admin-Angaben für andere | `user:` / `name:`, um andere Nutzer zu verwalten | Nicht unterstützt — Slash-Befehle gelten immer für dich selbst |
 | Filtersyntax | `iv:90-100 d:500 great:1-10` | Eine Option pro Filter (z. B. `iv: 90-100`, `distance: 500`, `great_rank: 10`) |
 
 Slash- und Textbefehle nutzen **dasselbe Backend**. Eine mit `/track` angelegte Regel erscheint in `!tracked`, lässt sich mit `!untrack` entfernen und verwendet dieselben Vorlagen und Gebiete wie alles, was du mit `!track` einrichtest.
@@ -144,17 +138,16 @@ Die Option `times` nimmt eine oder mehrere Angaben entgegen, getrennt durch Komm
 
 ## Einschränkungen { #limitations }
 
-- **Kein `user:` / `name:`.** Slash-Befehle gelten immer für dich persönlich — Admins können damit nicht im Namen anderer handeln. Wer das als Admin braucht, nutzt weiterhin die Textform.
 - **Antworten sind nur für dich sichtbar.** Ob im Kanal oder in einer Direktnachricht, die Antwort siehst nur du. Aufrufe von Slash-Befehlen werden im DM-Log-Kanal des Betreibers aufgezeichnet, falls einer eingerichtet ist.
-- **Dieselben Beschränkungen wie bei Text.** `disabled_commands` und `command_security` gelten für Slash-Befehle genauso wie für `!`-Befehle, und du musst registriert sein (außer für `/version`).
+- **Dieselben Beschränkungen wie bei Text.** Hat dein Admin einen Befehl abgeschaltet oder eingeschränkt, gilt das auch für die Slash-Version, und du musst registriert sein (außer für `/version`).
 - **Discord erlaubt höchstens 25 Optionen pro Befehl.** Seltener genutzte Textfilter (Attacken, Bereiche für einzelne Werte, WP/Level, PvP-Mega, …) gibt es nicht als Slash-Option — verwende dafür die Textform.
-- **Der Betreiber kann die Auswahl einschränken.** Admins können mit `enable = [...]` in `[discord.slash_commands]` nur einen Teil der Befehle freigeben. Wird ein bestimmter Befehl nicht angezeigt, liegt es daran.
+- **Vielleicht gibt es nicht jeden Befehl.** Dein Admin wählt aus, welche Slash-Befehle angeboten werden. Wird ein bestimmter Befehl nicht angezeigt, liegt es daran.
 
 ## Reine Textbefehle { #text-only-commands }
 
-Diese Befehle gibt es weiterhin nur als Text — entweder sind es Admin-Aktionen oder sie passen nicht zum Slash-Modell:
+Für diese Befehle gibt es keine Slash-Version:
 
-`!poracle`, `!poracle-test`, `!poracle-admin`, `!poracle-clean`, `!poracle-id`, `!poracle-emoji`, `!broadcast`, `!apply`, `!enable`, `!disable`, `!unregister`, `!channel`, `!webhook`, `!autocreate`, `!community`, `!role`, `!ask`, `!script`, `!userlist`, `!backup`, `!restore`, `!mute`, `!unmute`.
+`!poracle`, `!unregister`, `!mute`, `!unmute`, `!ask`, `!role`, `!script`.
 
 ## Siehe auch { #related }
 

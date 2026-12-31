@@ -88,7 +88,7 @@ Il s'agit des événements aux PokéStops sans sbire : PokéStops dorés, Kecle
     ```
 
 !!! note "Mises à jour du classement des concours"
-    Un concours déclenche une alerte à son lancement, puis à chaque changement de tête du classement. Si la règle a l'option de modification, ces mises à jour modifient un seul message sur place au lieu d'en envoyer de nouveaux. `!incident` n'accepte pas le mot-clé `edit` ; en 5.4+, l'admin peut activer la modification sur place pour toutes les règles d'incident avec `default_edit = ["incident"]` dans `[tracking]`. Les alertes de concours peuvent être entièrement désactivées avec `disable_showcase`.
+    Un concours déclenche une alerte à son lancement, puis à chaque changement de tête du classement. `!incident` n'accepte pas le mot-clé `edit`, mais sur certains serveurs ces mises à jour modifient un seul message sur place au lieu d'en envoyer de nouveaux. Votre admin peut aussi désactiver les alertes de concours.
 
 ## Suivre selon le sexe { #track-by-gender }
 

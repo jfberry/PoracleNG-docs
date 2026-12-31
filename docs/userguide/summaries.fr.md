@@ -85,7 +85,7 @@ Indiquez autant d'horaires que vous voulez dans une même commande ; ensemble, 
 
 ### Fuseau horaire { #timezone }
 
-Les horaires suivent le fuseau horaire de votre **position** (`!location`). Si vous n'avez pas défini de position, c'est le `default_timezone` de l'opérateur qui est utilisé ou, à défaut, l'heure locale du serveur. `!summary quest` indique le fuseau horaire appliqué et l'heure qu'il y est.
+Les horaires suivent le fuseau horaire de votre **position** (`!location`). Si vous n'avez pas défini de position, c'est le fuseau horaire par défaut du serveur qui est utilisé. `!summary quest` indique le fuseau horaire appliqué et l'heure qu'il y est.
 
 ## Vérifier votre programmation { #checking-your-schedule }
 

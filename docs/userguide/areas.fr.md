@@ -81,7 +81,7 @@ Votre admin peut limiter le nombre de zones que vous pouvez choisir (5.4+). Si u
 
 ### Afficher les zones sur une carte { #show-areas-on-a-map }
 
-Si l'opérateur a configuré un fournisseur de cartes statiques, Poracle peut dessiner vos zones :
+Si les cartes sont activées sur votre serveur, Poracle peut dessiner vos zones :
 
 === "Discord"
 
@@ -114,7 +114,7 @@ Votre **position par défaut** est un point unique (latitude/longitude) utilisé
     ```
     !location 40.7128,-74.0060          # Par coordonnées
     !location 40.7128, -74.0060         # Les espaces autour de la virgule sont acceptés (copier-coller depuis Google Maps)
-    !location 10 Downing Street, London # Par adresse (l'opérateur doit avoir configuré un géocodeur)
+    !location 10 Downing Street, London # Par adresse (si votre serveur permet la recherche d'adresses)
     ```
 
 === "Telegram"
@@ -241,7 +241,7 @@ Ces paramètres obéissent à des règles de combinaison strictes :
 | `area:` + `location:` | **rejetée** : c'est l'un ou l'autre |
 | `location:` seul (sans `d:`) | **rejetée** : `location:` nécessite `d:` |
 
-Si l'opérateur a défini une `default_distance`, elle s'applique aux règles qui n'ont pas de `d:`, mais jamais aux règles avec `area:` : les règles `area:` ne sont donc pas rejetées à cause de l'incompatibilité distance/zone ci-dessus.
+Si votre serveur a une distance par défaut, elle s'applique aux règles qui n'ont pas de `d:`, mais jamais aux règles avec `area:` : les règles `area:` ne sont donc pas rejetées à cause de l'incompatibilité distance/zone ci-dessus.
 
 ### Voir les exceptions dans `!tracked` { #seeing-the-overrides-on-tracked }
 

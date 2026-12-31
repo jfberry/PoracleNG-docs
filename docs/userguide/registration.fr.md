@@ -72,7 +72,7 @@ Ou définissez une position précise :
 Si votre admin a configuré l'inscription automatique :
 
 - **Discord** : les utilisateurs ayant certains rôles sont inscrits automatiquement dès qu'ils reçoivent le rôle
-- **Telegram** : si `register_on_start = true`, envoyer `/start` au bot vous inscrit automatiquement
+- **Telegram** : sur certains serveurs, envoyer `/start` au bot vous inscrit automatiquement
 
 ## Vérifier votre statut { #checking-your-status }
 

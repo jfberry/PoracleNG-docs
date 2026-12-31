@@ -127,7 +127,7 @@ Précisez le niveau maximum à utiliser pour les calculs PVP :
     ```
 
 !!! note
-    Les niveaux maximum disponibles dépendent de la configuration de votre admin (`[pvp] level_caps`). Utilisez `cap:0` pour accepter n'importe quel niveau maximum configuré. Si vous demandez un niveau maximum non configuré, la commande est rejetée avec la liste des valeurs valides.
+    Les niveaux maximum disponibles dépendent de votre serveur. Utilisez `cap:0` pour les accepter tous. Si vous demandez un niveau maximum que votre serveur n'utilise pas, la commande est rejetée avec la liste des valeurs valides.
 
 ## Rangs des Méga-Évolutions { #mega-evolution-ranks }
 
@@ -150,21 +150,21 @@ Les rangs PVP peuvent être calculés pour la Méga-Évolution d'un Pokémon aus
 
 | Règle | Correspond à |
 |------|---------|
-| sans `mega` | Rangs de la forme de base uniquement, sauf si votre admin a activé `[pvp] include_mega_evolution`, auquel cas les rangs des Méga-Évolutions comptent aussi |
+| sans `mega` | Rangs de la forme de base uniquement, sauf si votre serveur inclut les Méga-Évolutions par défaut, auquel cas les rangs des Méga-Évolutions comptent aussi |
 | `mega` | Rangs des Méga-Évolutions / évolutions temporaires uniquement (toutes variantes) |
 | `mega:x` / `mega:y` | Uniquement cette variante de Méga-Évolution |
 
-Les mots-clés `mega` l'emportent toujours sur le réglage par défaut `include_mega_evolution` du serveur.
+Les mots-clés `mega` l'emportent toujours sur le réglage par défaut du serveur.
 
 !!! note
     `mega` n'a d'effet qu'avec un filtre de ligue (`great:`, `ultra:`, `little:` …) ; il est ignoré dans une règle sans PVP. Si vous demandez `mega:x` / `mega:y` pour une espèce qui n'a pas cette Méga-Évolution, la règle est quand même enregistrée, mais la réponse vous avertit qu'elle ne pourra jamais se déclencher.
 
 ## Limites du serveur { #server-limits }
 
-Les réglages `[pvp]` de votre admin limitent ce que vous pouvez suivre :
+Votre admin peut fixer des limites à ce que vous pouvez suivre :
 
-- **Plus mauvais rang** : le rang demandé est plafonné à `filter_max_rank` (10 dans la configuration d'exemple). Avec ce réglage, `great:100` est enregistré comme `great:10`.
-- **PC minimum** : les règles de ligue reçoivent des PC minimum au moins égaux à `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp` (1400 / 2350 / 450 dans la configuration d'exemple), même si vous indiquez un `greatcp:` etc. plus bas.
+- **Plus mauvais rang** : si vous demandez un rang plus mauvais que ce que permet votre serveur, la règle utilise la limite du serveur. Avec une limite de 10, `great:100` est enregistré comme `great:10`.
+- **PC minimum** : votre serveur peut imposer des PC minimum pour chaque ligue, même si vous indiquez un `greatcp:` etc. plus bas.
 - **Autorisation** : votre admin peut réserver le suivi PVP à certains utilisateurs ou rôles.
 
 ## Combiner le PVP avec d'autres filtres { #combining-pvp-with-other-filters }

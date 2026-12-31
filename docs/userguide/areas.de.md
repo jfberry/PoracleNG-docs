@@ -81,7 +81,7 @@ Dein Admin kann begrenzen, wie viele Gebiete du auswählen darfst (5.4+). Würde
 
 ### Gebiete auf einer Karte anzeigen { #show-areas-on-a-map }
 
-Wenn der Betreiber einen Anbieter für statische Karten eingerichtet hat, kann Poracle deine Gebiete zeichnen:
+Wenn auf deinem Server Karten eingerichtet sind, kann Poracle deine Gebiete zeichnen:
 
 === "Discord"
 
@@ -114,7 +114,7 @@ Dein **Standardstandort** ist ein einzelner Punkt aus Breiten- und Längengrad. 
     ```
     !location 40.7128,-74.0060          # Über Koordinaten
     !location 40.7128, -74.0060         # Leerzeichen beim Komma sind okay (Kopieren aus Google Maps)
-    !location 10 Downing Street, London # Über eine Adresse (der Betreiber muss einen Geocoder eingerichtet haben)
+    !location 10 Downing Street, London # Über eine Adresse (wenn dein Server die Adresssuche unterstützt)
     ```
 
 === "Telegram"
@@ -241,7 +241,7 @@ Für das Zusammenspiel der Anpassungsparameter gelten strenge Regeln:
 | `area:` + `location:` | **abgelehnt** — nur eines von beiden |
 | `location:` allein (ohne `d:`) | **abgelehnt** — `location:` erfordert `d:` |
 
-Hat der Betreiber eine `default_distance` festgelegt, gilt sie für Regeln ohne `d:` — aber nie für Regeln mit `area:`. Regeln mit `area:` werden also nicht wegen des oben genannten Konflikts zwischen Entfernung und Gebiet abgelehnt.
+Hat dein Server eine Standardentfernung, gilt sie für Regeln ohne `d:` — aber nie für Regeln mit `area:`. Regeln mit `area:` werden also nicht wegen des oben genannten Konflikts zwischen Entfernung und Gebiet abgelehnt.
 
 ### Anpassungen in `!tracked` sehen { #seeing-the-overrides-on-tracked }
 

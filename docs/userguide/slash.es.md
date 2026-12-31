@@ -6,12 +6,7 @@ Si tu servidor tiene activados los comandos de barra, escribe `/` en cualquier c
 
 ## ¿Están activados? { #is-it-enabled }
 
-Escribe `/` en el mensaje directo con Poracle (o en cualquier canal donde el bot tenga permiso). Si ves comandos de Poracle en la lista de autocompletado de Discord, están activados. Si no, pide a tu administrador que añada esto a `config.toml`:
-
-```toml
-[discord.slash_commands]
-enabled = true
-```
+Escribe `/` en el mensaje directo con Poracle (o en cualquier canal donde el bot tenga permiso). Si ves comandos de Poracle en la lista de autocompletado de Discord, están activados. Si no, pregunta a tu administrador si se pueden activar.
 
 Los comandos de texto con `!` siguen funcionando en cualquier caso: los comandos de barra son una interfaz paralela, no un reemplazo.
 
@@ -22,7 +17,6 @@ Los comandos de texto con `!` siguen funcionando en cualquier caso: los comandos
 | Dónde puedes usarlos | Canal o MD, visibles en ambos | Canal o MD; las respuestas son **efímeras** (solo las ves tú, incluso en un canal) |
 | Facilidad para descubrirlos | Memorizas la sintaxis / usas `!help` | Discord muestra las opciones y sus descripciones |
 | Autocompletado | Ninguno | Se autocompletan nombres de Pokémon, formas, disfraces, áreas, plantillas, perfiles y temas de ayuda |
-| Actuar por otros (administradores) | `user:` / `name:` para gestionar a otros usuarios | No disponible: los comandos de barra siempre se aplican a ti |
 | Sintaxis de los filtros | `iv:90-100 d:500 great:1-10` | Una opción por filtro (por ejemplo, `iv: 90-100`, `distance: 500`, `great_rank: 10`) |
 
 Los comandos de barra y los de texto usan **el mismo sistema por debajo**. Una regla creada con `/track` aparece en `!tracked`, se puede eliminar con `!untrack` y usa las mismas plantillas y áreas que cualquier cosa que configures con `!track`.
@@ -139,17 +133,16 @@ La opción `times` admite una o más horas separadas por comas (o espacios), con
 
 ## Limitaciones { #limitations }
 
-- **No se puede actuar por otros con `user:` / `name:`.** Los comandos de barra siempre se aplican a ti; no hay forma de que un administrador los use en nombre de otra persona. Los administradores que lo necesiten deben seguir usando los comandos de texto.
 - **Las respuestas son efímeras.** Tanto en un canal como en un MD, solo tú ves la respuesta. El uso de comandos de barra queda registrado en el canal de registro de MD del administrador, si hay uno configurado.
-- **Las mismas restricciones que en texto.** `disabled_commands` y `command_security` se aplican a los comandos de barra exactamente igual que a los comandos con `!`, y tienes que estar registrado (excepto para `/version`).
+- **Las mismas restricciones que en texto.** Si tu administrador ha desactivado un comando o ha limitado quién puede usarlo, eso también vale para la versión de barra, y tienes que estar registrado (excepto para `/version`).
 - **Discord limita las opciones a 25 por comando.** Los filtros de texto menos habituales (movimientos, rangos de estadísticas individuales, PC/nivel, mega de PVP, …) no están disponibles como opciones de los comandos de barra; usa los comandos de texto.
-- **El administrador puede limitar los comandos disponibles.** Puede elegir solo algunos con `enable = [...]` en `[discord.slash_commands]`. Si no te aparece un comando concreto, es por eso.
+- **Puede que no estén todos los comandos.** Tu administrador elige qué comandos de barra se ofrecen. Si no te aparece un comando concreto, es por eso.
 
 ## Comandos solo de texto { #text-only-commands }
 
-Estos comandos siguen siendo solo de texto, porque son operaciones de administración o no encajan en el modelo de los comandos de barra:
+Estos comandos no tienen versión de barra:
 
-`!poracle`, `!poracle-test`, `!poracle-admin`, `!poracle-clean`, `!poracle-id`, `!poracle-emoji`, `!broadcast`, `!apply`, `!enable`, `!disable`, `!unregister`, `!channel`, `!webhook`, `!autocreate`, `!community`, `!role`, `!ask`, `!script`, `!userlist`, `!backup`, `!restore`, `!mute`, `!unmute`.
+`!poracle`, `!unregister`, `!mute`, `!unmute`, `!ask`, `!role`, `!script`.
 
 ## Relacionado { #related }
 

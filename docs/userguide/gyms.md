@@ -63,7 +63,7 @@ By default a gym rule only fires when the gym changes team. Add these keywords (
     ```
 
 !!! note
-    `battle_changes` requires the admin to set `enable_gym_battle = true` in the `[tracking]` config section; otherwise the bot replies "Battle changes tracking is not enabled".
+    `battle_changes` isn't available on every server. If your admin hasn't turned it on, the bot replies "Battle changes tracking is not enabled".
 
 ### Track with Distance / Areas
 
@@ -97,7 +97,7 @@ By default a gym rule only fires when the gym changes team. Add these keywords (
     /gym valor gym:central_park_fountain
     ```
 
-If the name matches several gyms the bot lists them (up to 10) with their IDs. Admins can restrict this option with the `specificgym` key in `command_security`; without that key everyone can use it.
+If the name matches several gyms the bot lists them (up to 10) with their IDs. Your admin may limit who can use this option.
 
 !!! note
     There is no `ex` option on `!gym` — EX-eligibility is a raid/egg filter (`!raid level:5 ex`).
@@ -109,7 +109,7 @@ If the name matches several gyms the bot lists them (up to 10) with their IDs. A
 | `instinct` / `valor` / `mystic` / `harmony` (or `yellow` / `red` / `blue` / `gray`) | Team filter (new team); omit for any team | `valor` |
 | `everything` | One rule for each of the four teams | `everything` |
 | `slot_changes` | Also alert on defender slot changes | `slot_changes` |
-| `battle_changes` | Also alert when the gym is in battle (needs `enable_gym_battle`) | `battle_changes` |
+| `battle_changes` | Also alert when the gym is in battle (not on every server) | `battle_changes` |
 | `gym:<id\|name>` | Specific gym (underscores or quotes for multi-word names) | `gym:hilltop_gym` |
 | `d:<n>` | Distance in metres | `d:500` |
 | `location:<name>` | Distance from a named location (requires `d:`) | `location:Home` |
@@ -156,7 +156,7 @@ Track pokestop, gym and station edits — new forts, removals, moves, and name /
     ```
 
 !!! note
-    Fort tracking is on unless the admin disables it with `disable_fort_update = true` in the `[general]` config section.
+    Your admin can turn fort tracking off for the whole server.
 
 ### Fort Type
 
