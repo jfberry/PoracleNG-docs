@@ -25,9 +25,10 @@ Tracking rules are sub-resources of a human. Read [Overview & conventions](index
 | `GET` | `/api/v2/humans/{id}/tracking` | Full snapshot: human, every type's rules, profiles, locations, summaries, mutes | see below |
 | `GET` | `/api/v2/humans/{id}/tracking/{type}` | List one type | `{"rules": [...]}` |
 | `POST` | `/api/v2/humans/{id}/tracking/{type}` | Create (or update) rules; body is an **array** | `{"created", "updated", "unchanged"}` |
+| `PATCH` | `/api/v2/humans/{id}/tracking/{type}` | Change delivery settings on several rules (5.4+) | `{"updated", "unchanged", "refused"}` |
 | `DELETE` | `/api/v2/humans/{id}/tracking/{type}?uid=1,2,3` | Bulk delete | `{"deleted": [...]}` |
 | `GET` | `/api/v2/humans/{id}/tracking/{type}/{uid}` | Fetch one rule | `{"rules": [<one>]}` |
-| `PUT` | `/api/v2/humans/{id}/tracking/{type}/{uid}` | Full replace; body is **one** rule object | `{"updated": [<rule>]}` |
+| `PUT` | `/api/v2/humans/{id}/tracking/{type}/{uid}` | Full replace; body is **one** rule object | `{"created", "updated", "unchanged"}` |
 | `DELETE` | `/api/v2/humans/{id}/tracking/{type}/{uid}` | Delete one rule | `{"deleted": [<rule>]}` |
 
 ### Query parameters
@@ -37,8 +38,9 @@ Tracking rules are sub-resources of a human. Read [Overview & conventions](index
 | `profile` | all | Profile number to act on. Defaults to the human's active profile. |
 | `include_descriptions` | all | Add a human-readable `description` (in the human's language) to every returned rule. |
 | `silent` | mutations | `true` = don't send the user a confirmation message. |
-| `trusted` | `POST`, `PUT` (5.3+) | Allow `override_areas` to name fences that aren't `userSelectable`, for a client that has already authorised the user. Unknown fences and area-security community limits still apply. |
-| `all_profiles` | snapshot only | Return rules from every profile; each rule then carries `profile_no`. |
+| `dry_run` | mutations (5.4+) | `true` = run the same validation and comparison but write nothing. Created rules have `uid` `0` and the response has `"dry_run": true`. |
+| `trusted` | `POST`, `PUT`, `PATCH` (5.4+) | Allow `override_areas` to name fences that aren't `userSelectable`, for a client that has already authorised the user. Unknown fences and area-security community limits still apply. |
+| `all_profiles` | snapshot only | Return rules from every profile the human has rules on; each rule then carries `profile_no`. That can include a number with no entry in `profiles`. |
 
 Unknown query parameters are rejected with `422`.
 
@@ -72,7 +74,7 @@ curl -X POST -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/js
 POST keeps the bot's de-duplication behaviour. Each incoming rule is compared with the human's existing rules of that type on the same profile:
 
 - **identical** → reported in `unchanged`, nothing written;
-- **differs only in one "display" field** (`distance`, `template`, `clean`/`edit`/`summary`, or `ping`) → the existing rule is updated and reported in `updated`, keeping its `uid` (5.3+; earlier builds returned a new uid);
+- **differs only in one "display" field** (`distance`, `template`, `clean`/`edit`/`summary`, or `ping`) → the existing rule is updated and reported in `updated`, keeping its `uid` (5.4+; earlier builds returned a new uid). It also carries `previous`, the rule as it was stored before the edit (5.4+);
 - **anything else** → a new rule is inserted and reported in `created`.
 
 An empty array is rejected with `422`.
@@ -87,9 +89,33 @@ curl -X PUT -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/jso
   -d '{"pokemon_id": 150, "team": "mystic", "distance": 2000}'
 ```
 
-The rule comes back in `updated` and **keeps its `uid`** (5.3+), so mutes on that rule (`!mute id:N`, mute buttons, the [mutes API](profiles.md#mutes)), `id:N` commands and buttons on earlier alerts keep working. Earlier builds gave the replaced rule a new uid. If moving the rule back onto its old uid fails, the request still succeeds, the response carries the new uid, and the failure is logged, so always take the uid from the response.
+The rule comes back in `updated` and **keeps its `uid`** (5.4+), so mutes on that rule (`!mute id:N`, mute buttons, the [mutes API](profiles.md#mutes)), `id:N` commands and buttons on earlier alerts keep working. Earlier builds gave the replaced rule a new uid. If moving the rule back onto its old uid fails, the request still succeeds, the response carries the new uid, and the failure is logged, so always take the uid from the response.
 
-If the replacement would be identical to a *different* existing rule, the PUT is refused with `409` and nothing is changed.
+If the body matches the stored rule (for example a GET followed by a PUT), the rule comes back under `unchanged` and nothing is written (5.4+). Otherwise the rule in `updated` carries `previous`, as for POST.
+
+If the replacement would be identical to a *different* existing rule, or differ from it in only one display field, the PUT is refused with `409` ("would duplicate rule N") and nothing is changed. Before 5.4 only exact duplicates were refused.
+
+## Change delivery settings — `PATCH …/tracking/{type}` { #bulk-patch }
+
+New in 5.4. Sets `distance`, `clean`, `edit`, `summary` (quest only), `template` or `ping` on a list of rules, without touching their filters or uids:
+
+```sh
+curl -X PATCH -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/json" \
+  http://localhost:3030/api/v2/humans/123456789012345678/tracking/raid \
+  -d '{"uids": [80921, 80922], "set": {"clean": true, "distance": 1500}}'
+```
+
+Each rule gets its own outcome, so some can succeed while others don't:
+
+```json
+{
+  "updated": [{"uid": 80921, "clean": true, "distance": 1500, "previous": {"uid": 80921, "clean": false, "...": "..."}, "...": "..."}],
+  "unchanged": [],
+  "refused": [{"uid": 80922, "reason": "conflict", "detail": "…", "conflicts_with": 80921}]
+}
+```
+
+`reason` is `invalid`, `conflict` or `not_found`. An empty `set`, or a setting the type doesn't support (such as `edit` on `gym`), fails the whole request with `422`.
 
 ## Delete
 
@@ -103,7 +129,7 @@ curl -X DELETE -H "X-Poracle-Secret: your-secret" \
   "http://localhost:3030/api/v2/humans/123456789012345678/tracking/pokemon?uid=9012,9013,9014"
 ```
 
-Both return `{"deleted": [...]}` with the removed rules. A single delete of a uid that isn't this human's is `404`; bulk delete skips uids that don't belong to the human.
+Both return `{"deleted": [...]}` with the removed rules. A single delete of a uid that isn't this human's is `404`; bulk delete skips uids that don't belong to the human. For a list too long for a URL, send the uids in the body instead: `{"uids": [9012, 9013]}` (5.4+). Use one or the other, not both.
 
 ## Full snapshot — `GET …/tracking`
 
@@ -139,22 +165,22 @@ curl -H "X-Poracle-Secret: your-secret" \
 
 `human` has the same typed shape as [`GET /api/v2/humans/{id}`](humans.md#fetch-a-human), `profiles` the same as [`GET …/profiles`](profiles.md#list), and each `summaries` entry is `{alert_type, active_hours}` with ISO-weekday `active_hours` entries (1 = Monday … 7 = Sunday).
 
-!!! warning "Changed in 5.3"
-    Before 5.3 the snapshot's `human` and `profiles` used the v1 encodings (`enabled` as `0`/`1`, `area` and profile `active_hours` as JSON-encoded strings), and each `summaries` entry also carried the human's `id`.
+!!! warning "Changed in 5.4"
+    Before 5.4 the snapshot's `human` and `profiles` used the v1 encodings (`enabled` as `0`/`1`, `area` and profile `active_hours` as JSON-encoded strings), and each `summaries` entry also carried the human's `id`.
 
 ## Fields common to every type
 
 | Field | Type | Notes |
 |---|---|---|
 | `uid` | int | Rule id. Present in every response; never sent in a body. |
-| `distance` | int | Metres from the anchor location. Omit/`0` = match by the profile's **areas** instead. Values above `[tracking] max_distance` are clamped to it (5.3+); read the limit from [`/api/config/poracleWeb`](../config.md) `maxDistance`. |
+| `distance` | int | Metres from the anchor location. Omit/`0` = match by the profile's **areas** instead. Values above `[tracking] max_distance` are clamped to it (5.4+), except for admins, channels, webhooks, groups and threads, and `trusted` requests; read the limit from [`/api/config/poracleWeb`](../config.md) `maxDistance`. |
 | `template` | string | DTS template name; omit for the server default. |
 | `clean` | bool | Delete the alert when it expires. Not on `fort`. |
-| `edit` | bool | Edit the original alert in place when the same event is re-sent. Supported on `pokemon`, `raid`, `egg`, `lure`, `incident`; `true` is rejected with `422` on `gym`, `invasion`, `nest`, `maxbattle`, `quest` (5.3+). Not on `fort`. |
+| `edit` | bool | Edit the original alert in place when the same event is re-sent. Supported on `pokemon`, `raid`, `egg`, `lure`, `incident`; `true` is rejected with `422` on `gym`, `invasion`, `nest`, `maxbattle`, `quest` (5.4+). Not on `fort`. |
 | `summary` | bool | Buffer into the [summary digest](../summaries.md) instead of sending immediately. Only quest summaries are delivered today. Not on `fort`. |
-| `ping` | string | Text appended to the alert, usually role/user mentions (5.3+; earlier versions ignored it and a PUT erased pings set by the bot). Stored verbatim — `@everyone` in a channel rule will ping. |
+| `ping` | string | Text appended to the alert, usually role/user mentions (5.4+; earlier versions ignored it and a PUT erased pings set by the bot). Stored verbatim — `@everyone` in a channel rule will ping. |
 | `override_location_label` | string | Use one of the human's [saved locations](humans.md#saved-locations) as the distance anchor. Requires `distance > 0`. |
-| `override_areas` | string[] | Restrict this rule to these areas. Mutually exclusive with `distance > 0` and with `override_location_label`. Areas must be ones the human may select (or use `?trusted=true`). |
+| `override_areas` | string[] | Restrict this rule to these areas. Mutually exclusive with `distance > 0` and with `override_location_label`. Areas must be ones the human may select (or use `?trusted=true`), and no more than `[tracking] max_areas` of them (5.4+). Spaces and underscores are interchangeable; names are returned as the lowercase fence name. |
 
 `clean`, `edit` and `summary` are three booleans in v2; they're stored as v1's `clean` bitmask (1, 2 and 4).
 
@@ -166,7 +192,7 @@ curl -H "X-Poracle-Secret: your-secret" \
 
 | Field | Type | Notes |
 |---|---|---|
-| `pokemon_id` | int | Pokédex id. Omit for every pokemon (5.3+; required in 5.2). |
+| `pokemon_id` | int | Pokédex id. Omit for every pokemon (5.4+; required in 5.2). |
 | `form` | int | Form id |
 | `costume` | int | Omit = any costume; `0` = no costume; `N` = that costume. Names from [`/api/masterdata/costumes`](../config.md#game-data). |
 | `min_iv` / `max_iv` | int | 0–100 |
@@ -221,11 +247,11 @@ Choose the grunt with **one** of these fields:
 |---|---|---|
 | `type_id` | int | Pokemon type 1–18 (e.g. `11` = water). May be combined with `gender` (`any`, `male`, `female`). |
 | `grunt_id` | int | A specific grunt character from [`/api/masterdata/grunts`](../config.md#game-data); implies its gender. |
-| `grunt_type` | string | (5.3+) The stored name directly: a type (`"water"`), a leader or named grunt (`"giovanni"`, `"cliff"`, `"mixed"`), or `"everything"` / `"boss"`. |
+| `grunt_type` | string | (5.4+) The stored name directly: a type (`"water"`), a leader or named grunt (`"giovanni"`, `"cliff"`, `"mixed"`), or `"everything"` / `"boss"`. |
 | `everything` | bool | Every invasion |
 | `boss` | bool | Leaders / Giovanni only |
 
-In 5.3+, omitting all of them also means "every invasion", and **reads always return `grunt_type`** (with `gender` where relevant) rather than echoing `type_id`/`grunt_id`. In 5.2 exactly one of `type_id` / `grunt_id` / `everything` / `boss` is required and reads echo the mode you used. Pokestop events are not invasions — use `incident`.
+In 5.4+, omitting all of them also means "every invasion", and **reads always return `grunt_type`** (with `gender` where relevant) rather than echoing `type_id`/`grunt_id`. In 5.2 exactly one of `type_id` / `grunt_id` / `everything` / `boss` is required and reads echo the mode you used. Pokestop events are not invasions — use `incident`.
 
 ### incident
 
@@ -260,7 +286,7 @@ In 5.3+, omitting all of them also means "every invasion", and **reads always re
 
 | Field | Type | Notes |
 |---|---|---|
-| `fort_type` | string | `pokestop`, `gym` or `everything` (default) |
+| `fort_type` | string | `pokestop`, `gym` or `everything` (default). `station`, which `!fort` accepts, is not available here. |
 | `change_types` | string[] | Any of `location`, `new`, `removal`, `image_url`, `name`, `description`. Omit for all. |
 | `include_empty` | bool | Include forts with no name/description. **Defaults to `true`** (v1 defaulted to `false`). |
 

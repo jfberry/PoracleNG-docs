@@ -88,7 +88,7 @@ Non-grunt pokestop events — Gold Pokéstops, Kecleon, Showcases. Gold-Stop and
     ```
 
 !!! note "Showcase leaderboard updates"
-    A Showcase fires when it starts and again as the top entry changes. If the rule has the edit bit, those updates edit one message in place instead of sending new ones. `!incident` does not accept the `edit` keyword; in 5.3+ the admin can turn edit-in-place on for every incident rule with `default_edit = ["incident"]` in `[tracking]`. Showcase alerts can be switched off entirely with `disable_showcase`.
+    A Showcase fires when it starts and again as the top entry changes. If the rule has the edit bit, those updates edit one message in place instead of sending new ones. `!incident` does not accept the `edit` keyword; in 5.4+ the admin can turn edit-in-place on for every incident rule with `default_edit = ["incident"]` in `[tracking]`. Showcase alerts can be switched off entirely with `disable_showcase`.
 
 ## Track by Gender
 
@@ -149,9 +149,8 @@ Legacy no-colon forms (`d500`) still work. `edit` is not accepted on `!incident`
     ```
     !incident remove dragon             # Stop tracking dragon grunts
     !incident remove dragon female      # Only the female dragon rule
-    !incident remove female             # Every female-only rule
+    !incident remove everything female  # Every female-only rule
     !incident remove everything         # Remove all invasion tracking
-    !incident remove                    # Same as remove everything
     !incident remove id:12              # One rule by ID (see !tracked)
     !untrack incident id:12             # Same as !incident remove id:12
     ```
@@ -163,9 +162,9 @@ Legacy no-colon forms (`d500`) still work. `edit` is not accepted on `!incident`
     /incident remove everything
     ```
 
-`!incident remove` (or `!invasion remove`) with nothing after it removes **all** your incident rules. A gender narrows the removal to rules with that gender.
+A bare `!incident remove` (or `!invasion remove`) is refused: name a type, an ID or `everything`. A gender narrows the removal to rules with that gender, but needs a type or `everything` beside it. See [How removing works](commands.md#how-removing-works).
 
-Any word that isn't a known type, leader or event is rejected, on add and on remove alike: `!incident remove dragn` replies "No valid invasion types found" and removes nothing, and `!incident dragon watr` replies "Unrecognized: watr" and saves nothing.
+Any word that isn't a known type, leader or event is rejected, on add and on remove alike: `!incident remove dragn` replies "Unrecognized: dragn" and removes nothing, and `!incident dragon watr` replies "Unrecognized: watr" and saves nothing.
 
-!!! note "5.3+"
-    On older builds a typo after `remove` was treated as "everything" and **deleted every incident rule**, a typo next to a valid type was silently dropped, and a gender on remove was ignored.
+!!! note "5.4+"
+    On older builds a typo after `remove` was treated as "everything" and **deleted every incident rule**, a typo next to a valid type was silently dropped, a gender on remove was ignored, and a bare `!incident remove` removed everything.

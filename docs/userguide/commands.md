@@ -86,7 +86,7 @@ See [Pokemon Tracking](pokemon.md).
 | `male`, `female`, `genderless` | Gender filter | `male` |
 | `template:<n>` | Template number | `template:2` |
 | `clean` | Auto-delete expired | `clean` |
-| `edit` | Edit the alert in place when the pokemon changes (5.3+) | `edit` |
+| `edit` | Edit the alert in place when the pokemon changes (5.4+) | `edit` |
 | `everything` | All pokemon | `everything` |
 | `<type>` | Pokemon type — only narrows `everything` or named pokemon | `everything dragon` |
 | `individually` | Track as individual rows | `individually` |
@@ -102,7 +102,7 @@ See [Raids & Eggs](raids.md).
 | `!egg level:<n> [options]` | Track eggs |
 | `!egg remove <level>` | Remove egg tracking |
 
-Common options: `level:<n>`, level names (`legendary`, `mega`, `mega_legendary`, `elite`, `primal`, `shadow`, `shadow_legendary`, …), `ex`, `d:<n>`, team (`instinct`/`valor`/`mystic`/`harmony` or `yellow`/`red`/`blue`/`gray` — bare words, no `team:` prefix), `gym:<name>`, `move:<name>`, `form:<name>`, `costume:<name>`, `area:<name>`, `location:<name>`, `template:<n>`, `clean`, `edit`, `rsvp`, `rsvp_only`, `no_rsvp`, `everything`, `remove`. Pokemon types and `gen:` are not raid filters and are rejected as unrecognised (5.3+). An unknown `move:` is rejected (5.3+).
+Common options: `level:<n>`, level names (`legendary`, `mega`, `mega_legendary`, `elite`, `primal`, `shadow`, `shadow_legendary`, …), `ex`, `d:<n>`, team (`instinct`/`valor`/`mystic`/`harmony` or `yellow`/`red`/`blue`/`gray` — bare words, no `team:` prefix), `gym:<name>`, `move:<name>`, `form:<name>`, `costume:<name>`, `area:<name>`, `location:<name>`, `template:<n>`, `clean`, `edit`, `rsvp`, `rsvp_only`, `no_rsvp`, `everything`, `remove`. Pokemon types and `gen:` are not raid filters and are rejected as unrecognised (5.4+). An unknown `move:` is rejected (5.4+).
 
 ## MAX Battle Tracking
 
@@ -110,12 +110,12 @@ See [MAX Battle Tracking](maxbattle.md).
 
 | Command | Description |
 |---------|-------------|
-| `!maxbattle level:<n> [options]` | Track MAX Battles by level (1-5) |
+| `!maxbattle level:<n> [options]` | Track MAX Battles by level (1–5, 7, 8) |
 | `!maxbattle <pokemon> [options]` | Track MAX Battles for a specific pokemon |
 | `!maxbattle everything [options]` | Track all MAX Battle levels |
 | `!maxbattle remove <target>` | Remove MAX Battle tracking |
 
-Common options: `level:<n>`, `gmax`, `d:<n>`, `move:<name>`, `form:<name>`, `area:<name>`, `location:<name>`, `template:<n>`, `clean`. `gen:<n>` and pokemon types only narrow a list of named pokemon; without one they are rejected (5.3+). An unknown `move:` is rejected (5.3+).
+Common options: `level:<n>`, `gmax`, `d:<n>`, `move:<name>`, `form:<name>`, `area:<name>`, `location:<name>`, `template:<n>`, `clean`. `gen:<n>` and pokemon types only narrow a list of named pokemon; without one they are rejected (5.4+). An unknown `move:` is rejected (5.4+).
 
 ## Other Tracking
 
@@ -140,7 +140,7 @@ See [Profiles](profiles.md).
 | `!profile add <name>` | Create a new profile |
 | `!profile <n\|name>` (or `switch <n\|name>`) | Switch profile (must already exist) |
 | `!profile remove <n\|name>` (or `delete`) | Delete a profile (not profile 1) |
-| `!profile copyto <name\|n...\|all>` | Replace the tracking on other profiles with a copy of the current one (by number as well as name in 5.3+) |
+| `!profile copyto <name\|n...\|all>` | Replace the tracking on other profiles with a copy of the current one (by number as well as name in 5.4+) |
 | `!profile settime <times>` (or `hours`) | Set auto-switch schedule (e.g. `weekday09:00 weekend10:00`, `weekday:9-17/2`) |
 | `!profile cleartime` | Remove the current profile's schedule |
 
@@ -157,7 +157,7 @@ See [Muting Alerts](mute.md).
 | `!unmute <scope> <value>` | End a mute early |
 | `!unmute everything` (or `all`) | Clear all active mutes |
 
-Default duration is 1h if omitted; durations look like `30m`, `1h30m` or `2d`. Mutes are lost on restart. Every tracking command also accepts `mute` / `unmute` followed by any of the forms above (`!raid mute gym "Hilltop Gym"`, `!track mute id:45`); before 5.3 only `!<type> mute id:<N>`, `!track mute <pokemon>` and `!gym mute <gym>` worked — see [Muting Alerts](mute.md#per-type-aliases).
+Default duration is 1h if omitted; durations look like `30m`, `1h30m` or `2d`. Mutes are lost on restart. Every tracking command also accepts `mute` / `unmute` followed by any of the forms above (`!raid mute gym "Hilltop Gym"`, `!track mute id:45`); before 5.4 only `!<type> mute id:<N>`, `!track mute <pokemon>` and `!gym mute <gym>` worked — see [Muting Alerts](mute.md#per-type-aliases).
 
 ## Alert Summaries
 
@@ -179,7 +179,7 @@ See [Info & Lookups](info.md).
 |---------|-------------|
 | `!info <pokemon>` | Pokemon details (types, stats, evolutions, 100% CP) |
 | `!info <pokemon> forms` / `costumes` | Forms or costumes for one pokemon |
-| `!info costumes` | Recently seen costumes |
+| `!info costumes` | Every known costume, with its ID |
 | `!info moves` | List moves + IDs |
 | `!info items` | List items the bot recognises (canonical `!quest` tokens) |
 | `!info weather [<lat>,<lon>]` | In-game weather at your location (or the given coordinates) + boosted types |
@@ -230,13 +230,26 @@ These options are available across most tracking commands:
 | `template:<n>` | Alert template number (see `!info templates`) |
 | `clean` | Auto-delete expired alerts (not `!fort`) |
 | `edit` | Edit the alert in place on updates (`!track`, `!raid`, `!egg`, `!lure` only) |
-| `remove` | Remove (instead of add) tracking |
+| `remove` | Remove (instead of add) tracking; see [How Removing Works](#how-removing-works) |
 | `everything` | All items of that type |
 
 `d:` and `area:` are mutually exclusive. `location:` requires `d:`. See [Areas & Locations](areas.md#per-rule-overrides) for the full rules.
 
+### How Removing Works
+
+From 5.4 every tracking command removes rules in the same way:
+
+- **Say what to remove.** `!raid remove level:5`, `!quest remove stardust`. A bare `!raid remove` is refused. To delete every rule of a type, use `!raid remove everything`.
+- **Unknown words stop the whole command.** A typo is reported and nothing is removed.
+- **`id:<N>` stands alone.** `!raid remove id:12` removes that one rule. Any other option beside it is refused.
+- **Options that don't apply are refused**, with "Not used when removing: …", so you can't remove more than you meant to.
+- **Some options narrow a removal**: `costume:` (`!untrack`, `!raid`), a gender (`!incident`), `gen:` and pokemon types (`!untrack`, `!nest`, `!maxbattle`) and `summary` (`!quest`). For example `!incident remove everything female`.
+
+!!! note "5.4+"
+    Older builds treated a bare `!quest remove`, `!gym remove`, `!fort remove` or `!invasion remove` as "remove everything".
+
 !!! note "Words starting with `name` or `user`"
-    Admins can run a command for someone else with `user<ID>` / `user:<ID>` or `name<webhook>` / `name:<webhook>`. Any argument starting with `name` is still read that way, so a command containing a word such as an area called `Namesake` fails with a "webhook … not found" error unless a webhook has that name. In 5.3+ `user` only counts when a numeric ID follows (`user:123456`), so words like `Userton` are left alone. Older builds treated any word starting with `user` as an override too.
+    Admins can run a command for someone else with `user<ID>` / `user:<ID>` or `name<webhook>` / `name:<webhook>`. Any argument starting with `name` is still read that way, so a command containing a word such as an area called `Namesake` fails with a "webhook … not found" error unless a webhook has that name. In 5.4+ `user` only counts when a numeric ID follows (`user:123456`), so words like `Userton` are left alone. Older builds treated any word starting with `user` as an override too.
 
 ## Testing
 

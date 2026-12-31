@@ -6,7 +6,7 @@ Full Telegram configuration reference. For initial bot setup, see [Telegram Bot 
 
 ```toml
 [telegram]
-enabled = true                           # false stops Telegram commands and (5.3+) all Telegram alerts
+enabled = true                           # false stops Telegram commands and (5.4+) all Telegram alerts
 token = ""                               # Bot token from BotFather
 admins = ["user-id"]                     # Admin user IDs
 channels = ["group-id"]                  # Registration group IDs
@@ -34,8 +34,8 @@ target = "group_or_channel_id"           # chat ID, or <chatId>:<topicId> for on
 admins = ["user_id_1", "user_id_2"]
 ```
 
-!!! info "PoracleNG 5.3+"
-    Delegated admins work from 5.3: the listed users can run tracking commands in that chat to change its tracking. In 5.2.x the setting was only read and logged, and gave nobody any permissions. See [Telegram Admin Operations](../operation/telegram.md#delegated-admins-and-tracking-admins).
+!!! info "PoracleNG 5.4+"
+    Delegated admins work from 5.4: the listed users can run tracking commands in that chat to change its tracking. In 5.2.x the setting was only read and logged, and gave nobody any permissions. See [Telegram Admin Operations](../operation/telegram.md#delegated-admins-and-tracking-admins).
 
 ## User Tracking Admins
 

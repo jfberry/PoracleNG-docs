@@ -81,7 +81,7 @@ An unknown form name is rejected with an error. Use `!info <pokemon> forms` to s
 !maxbattle charizard move:blast_burn
 ```
 
-A move name the bot doesn't recognise is rejected with "Unknown move: …" (5.3+); older builds treated it as "any move".
+A move name the bot doesn't recognise is rejected with "Unknown move: …" (5.4+); older builds treated it as "any move".
 
 ### Type and Generation
 
@@ -92,7 +92,7 @@ Type names and `gen:` only **narrow a list of pokemon you have named** — they 
 !maxbattle bulbasaur+ machop+ gen:1      # Both families are gen 1, so both are kept
 ```
 
-Without a named pokemon there is nothing for them to narrow, so in 5.3+ `!maxbattle fire`, `!maxbattle everything gen:1` and `!maxbattle level:5 fire` are rejected with "Generation and type filters only narrow named pokemon for max battles…" and nothing is saved. (Older builds ignored the filter alongside `everything` or `level:` and tracked every MAX Battle.)
+Without a named pokemon there is nothing for them to narrow, so in 5.4+ `!maxbattle fire`, `!maxbattle everything gen:1` and `!maxbattle level:5 fire` are rejected with "Generation and type filters only narrow named pokemon for max battles…" and nothing is saved. (Older builds ignored the filter alongside `everything` or `level:` and tracked every MAX Battle.)
 
 ## All MAX Battle Options
 
@@ -128,9 +128,9 @@ Remove tracking for a pokemon, a level, a single rule, or everything:
 !untrack maxbattle id:12             # Same as !maxbattle remove id:12
 ```
 
-`remove level:` only removes by-level rules; pokemon rules are removed by naming the pokemon. `form:` is not accepted on remove (removal is species-wide); remove a single form's rule by its ID.
+`remove level:` only removes by-level rules; pokemon rules are removed by naming the pokemon. `form:` is not accepted on remove (removal is species-wide); remove a single form's rule by its ID. `gen:` and a type narrow the pokemon you name, or `everything`. A bare `!maxbattle remove` is refused. See [How removing works](commands.md#how-removing-works).
 
-!!! note "5.3+"
+!!! note "5.4+"
     On older builds `!maxbattle remove level:5` replied 👌 but removed nothing; level rules could only be removed by ID or with `everything`.
 
 ## Examples

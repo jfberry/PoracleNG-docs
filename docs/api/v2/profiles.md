@@ -31,7 +31,7 @@ curl -H "X-Poracle-Secret: your-secret" http://localhost:3030/api/v2/humans/1234
 }
 ```
 
-`active_hours` is a typed array (`[]` when unscheduled) and `area` is an array of area names (`[]` when the profile has none). Before 5.3, `area` was a JSON-encoded string.
+`active_hours` is a typed array (`[]` when unscheduled) and `area` is an array of area names (`[]` when the profile has none). Before 5.4, `area` was a JSON-encoded string.
 
 ### `active_hours`
 
@@ -57,7 +57,7 @@ curl -X POST -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/js
   http://localhost:3030/api/v2/humans/123456789012345678/profiles
 ```
 
-The server picks the **lowest free** profile number. In 5.3+ the response tells you which:
+The server picks the **lowest free** profile number. In 5.4+ the response tells you which:
 
 ```json
 {"profile_no": 2, "profile": {"uid": 42, "profile_no": 2, "name": "Work", "...": "..."}}
@@ -73,7 +73,7 @@ curl -X PATCH -H "X-Poracle-Secret: your-secret" -H "Content-Type: application/j
   http://localhost:3030/api/v2/humans/123456789012345678/profiles/2
 ```
 
-Send `active_hours`, `name` (5.3+), or both; omitted fields are unchanged. `[]` clears the schedule.
+Send `active_hours`, `name` (5.4+), or both; omitted fields are unchanged. `[]` clears the schedule.
 
 ### Switch, copy, delete
 
@@ -92,7 +92,7 @@ curl -X DELETE -H "X-Poracle-Secret: your-secret" http://localhost:3030/api/v2/h
 
 All three return `{"status":"ok"}`. Deleting the active profile makes another profile active.
 
-!!! info "Profile 0 (5.3+)"
+!!! info "Profile 0 (5.4+)"
     Older builds registered some humans (via `!poracle`, role reconciliation, `!channel add`, `!webhook add`) on a non-existent profile 0, so rules saved by API clients to profile 1 never matched. Database migration 000009 moves those humans and their rules onto profile 1, and new humans always start on profile 1.
 
 ## Discord subscription roles
@@ -143,8 +143,16 @@ Mutes temporarily silence a human's alerts — the same mutes created by `!mute`
 | `pokestop` | Pokestop id |
 | `station` | Power-spot station id |
 | `area` | Geofence name (case-insensitive; must exist) |
-| `tracking` | A tracking rule uid, as a string |
+| `tracking` | A tracking rule uid, as a string. Also needs `tracking_type` (5.4+), see below |
 | `everything` | Must be omitted |
+
+Rule uids are numbered per type, so a `tracking` mute must name the type of the rule in `tracking_type` (any of the [11 tracking types](tracking.md)); without it the request is `422`. The uid must be one of the human's rules of that type. `tracking_type` isn't allowed with other scopes.
+
+```json
+{"scope": "tracking", "tracking_type": "raid", "value": "80921", "duration_min": 60}
+```
+
+To remove it: `DELETE …/mutes?scope=tracking&tracking_type=raid&value=80921`.
 
 ### Create
 

@@ -52,6 +52,11 @@ When configured, users can switch with:
     /language de
     ```
 
+!!! note "Replies aren't fully translated in every language"
+    How much of the bot's own text is translated varies by language. German is the most complete. Anything without a translation is shown in English. English command words always work alongside the translated ones. Translated option words (such as `niveau:` for `level:`) are only understood from users whose own language is set to that language.
+
+The [User Guide](../userguide/index.md) is also available in French, German and Spanish, from the language menu at the top of the page.
+
 ## Custom Translations
 
 Override or add translations by placing a `custom.<lang>.json` file in `config/`:
@@ -62,6 +67,18 @@ config/custom.de.json
 ```
 
 These are merged with the built-in translations from `resources/`.
+
+### Renaming Slash Commands
+
+Slash command and option names come from the `slash.cmd.*` and `slash.opt.*` keys, so you can rename them in `custom.en.json`:
+
+```json
+{
+  "slash.opt.raid.boss": "pokemon"
+}
+```
+
+This works fully only on `develop`. In 5.4.0 and earlier the new name was registered with Discord, but the option was then ignored. Names must be valid for Discord: up to 32 lowercase letters, digits, `_` or `-`.
 
 ## Locale Formatting
 

@@ -29,7 +29,7 @@ Slash and text commands hit the **same backend**. A `/track` rule shows up in `!
 
 ## Available Commands
 
-The full list of slash commands surfaced on this branch:
+The full list of slash commands PoracleNG offers:
 
 | Group | Commands |
 |---|---|
@@ -57,7 +57,7 @@ For example, to save a named location, you'd run `/location add` and fill in the
 
 | Command | Options |
 |---|---|
-| `/track` | `pokemon` (required, or `everything`), `iv` (e.g. `100`, `90-100`), `distance`, `great_rank`, `ultra_rank`, `little_rank`, `clean`, `edit` (5.3+), `template`, `form`, `costume`, `size`, `location`, `areas` |
+| `/track` | `pokemon` (required, or `everything`), `iv` (e.g. `100`, `90-100`), `distance`, `great_rank`, `ultra_rank`, `little_rank`, `clean`, `edit` (5.4+), `template`, `form`, `costume`, `size`, `location`, `areas` |
 | `/raid` | `boss`, `level`, `team`, `distance`, `clean`, `edit`, `template`, `form`, `costume`, `location`, `areas` |
 | `/egg` | `level` (required), `team`, `distance`, `clean`, `edit`, `template`, `location`, `areas` |
 | `/quest` | `pokemon`, `item`, `stardust`, `pokecoins`, `candy`, `mega_energy`, `min_amount`, `distance`, `clean`, `summary`, `template`, `location`, `areas` |
@@ -69,8 +69,8 @@ For example, to save a named location, you'd run `/location add` and fill in the
 | `/gym` | `team`, `slot_changes`, `battle_changes`, `distance`, `clean`, `template`, `location`, `areas` |
 | `/fort` | `fort_type` (required: Pokestop, Gym, Station or Everything), `include_empty`, `distance`, `template`, `location`, `areas` |
 
-!!! note "5.3+"
-    Before 5.3, `/fort` offered only Pokestop and Gym, and it also showed a `clean` option that made the command fail when set (fort rules have no `clean`). The `clean` option is gone.
+!!! note "5.4+"
+    Before 5.4, `/fort` offered only Pokestop and Gym, and it also showed a `clean` option that made the command fail when set (fort rules have no `clean`). The `clean` option is gone.
 
 Anything not listed (individual-stat ranges, CP, level, `move:`, `gen:`, PVP `mega`, rarity, `ex`, `rsvp`, …) is text-only.
 
@@ -84,7 +84,7 @@ Several options have live autocomplete suggestions:
 | **Area** (on `/area add`, `/area remove`, and the `areas` option on tracking commands) | Areas your account is allowed to use. Pick several — each pick is added to a comma-separated list |
 | **Template** (on `/track template:…` and others) | Templates currently loaded on this server (same as `!info templates`) |
 | **Profile** (on `/profile change`, `/profile delete`, `/profile copyto`) | Your existing profiles, shown as `name [#number]`; picking one sends the profile number |
-| **Times** (on `/profile settime`, `/summary quest settime`) (5.3+) | Ready-made time specs such as `weekday07:30`, `weekend07:00-18:00` or `08:00-20:00/2`, each with a short description. Type a day prefix (`mon`, `w`…) to narrow them, or a digit to complete a time; whatever you've typed is always offered first so you can keep a custom spec |
+| **Times** (on `/profile settime`, `/summary quest settime`) (5.4+) | Ready-made time specs such as `weekday07:30`, `weekend07:00-18:00` or `08:00-20:00/2`, each with a short description. Type a day prefix (`mon`, `w`…) to narrow them, or a digit to complete a time; whatever you've typed is always offered first so you can keep a custom spec |
 | **Form / costume** (on `/track`, `/raid`) | Forms/costumes for the chosen pokemon, with recently-seen ones listed first |
 | **Help topic** (on `/help`) | Available help topics (admin topics hidden for non-admins) |
 | **Tracking rule** (on `/untrack …`) | Your existing rules of that type, plus "Remove ALL" |
@@ -135,7 +135,7 @@ Slash: `/summary quest settime` then:
 
 - `times: weekday07:30,weekend10:00`
 
-The `times` option takes one or more specs separated by commas (or spaces), using the same [time-spec grammar](profiles.md#time-spec-grammar) as the text command. Its autocomplete (5.3+) suggests one spec at a time, so it's most useful for a single spec; for several, type them out.
+The `times` option takes one or more specs separated by commas (or spaces), using the same [time-spec grammar](profiles.md#time-spec-grammar) as the text command. Its autocomplete (5.4+) suggests one spec at a time, so it's most useful for a single spec; for several, type them out.
 
 ## Limitations
 

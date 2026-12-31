@@ -28,7 +28,7 @@ scrape_configs:
 The repository ships a starting point at `monitoring/prometheus.yml.example`.
 
 !!! note
-    In 5.2.x, `monitoring/prometheus.yml.example` also contains a `poracle_alerter` job scraping port 3031. That component no longer exists — delete the job, or Prometheus will report the target as down. The 5.3 example has only the processor job.
+    In 5.2.x, `monitoring/prometheus.yml.example` also contains a `poracle_alerter` job scraping port 3031. That component no longer exists — delete the job, or Prometheus will report the target as down. The 5.4 example has only the processor job.
 
 ### Key Metrics
 
@@ -63,8 +63,8 @@ Each destination (user, channel, webhook, Telegram chat) gets its own delivery l
 
 Shed messages are also counted in `poracle_delivery_total{status="shed_lane_full"}`.
 
-!!! info "PoracleNG 5.3+"
-    Shedding (and so `poracle_delivery_lane_shed_total` and `status="shed_lane_full"`) is new in 5.3. In 5.2.x a full lane makes the producer wait instead of dropping anything.
+!!! info "PoracleNG 5.4+"
+    Shedding (and so `poracle_delivery_lane_shed_total` and `status="shed_lane_full"`) is new in 5.4. In 5.2.x a full lane makes the producer wait instead of dropping anything.
 
 A reasonable alert rule:
 
@@ -76,6 +76,17 @@ A reasonable alert rule:
   annotations:
     summary: "PoracleNG is dropping queued alerts because a destination lane is full"
 ```
+
+### Tile Problems
+
+| Metric | Type | Meaning |
+|--------|------|---------|
+| `poracle_processor_tile_total{result}` | counter | Tile outcomes: `success`, `error`, `deadline`, `abandoned` (nobody was waiting for it any more; new on `develop`), `queue_full`, `circuit_break` |
+| `poracle_render_tile_timeout_total` | counter | Alerts sent with the fallback image because the tile wasn't ready by `tileserver_deadline` (new on `develop`) |
+| `poracle_render_tile_skipped_total` | counter | Alerts that didn't wait for their tile because the render queue was over 80% full |
+| `poracle_processor_tile_queue_depth` | gauge | Tiles waiting for a worker |
+
+A rising timeout count, usually at the top of the hour when the weather changes, means the tile workers or the tileserver can't keep up. Raise [`[tuning] tileserver_concurrency`](../config/tuning.md#tileserver) if the tileserver has headroom.
 
 ### Grafana Dashboards
 
@@ -106,13 +117,13 @@ Each line looks like:
 INFO 2026-10-17 14:02:11 [9876543210123456789] -> Pikachu Hunters 123456789012345678 CHANNEL Sending discord message
 ```
 
-The level comes first (`TRCE` (5.3+), `DEBG`, `INFO`, `WARN`, `ERRO`). The bracketed reference, when present, is the event's own ID (encounter ID, gym ID, pokestop ID, …), so `grep` for it to follow one webhook through matching, rendering and delivery.
+The level comes first (`TRCE` (5.4+), `DEBG`, `INFO`, `WARN`, `ERRO`). The bracketed reference, when present, is the event's own ID (encounter ID, gym ID, pokestop ID, …), so `grep` for it to follow one webhook through matching, rendering and delivery.
 
 ### Log Levels
 
 | Level | Use |
 |-------|-----|
-| `trace` | Most verbose. PoracleNG logs nothing extra at this level today, so it matches `debug`. Prefer `debug` on 5.2.x, where a trace-level line could crash the processor (fixed in 5.3) |
+| `trace` | Most verbose. PoracleNG logs nothing extra at this level today, so it matches `debug`. Prefer `debug` on 5.2.x, where a trace-level line could crash the processor (fixed in 5.4) |
 | `debug` | Per-message detail — matching decisions, shed messages, snapshot writes. Large volume on a busy server |
 | `info` | **Default.** Startup, deliveries, `[Status]` lines, commands |
 | `warn` | Warnings and errors only |
@@ -158,7 +169,7 @@ INFO 2026-10-17 14:03:00 [Status] Webhooks: 5120/min | Matched: 340/min | Tiles:
 | Field | Meaning |
 |-------|---------|
 | `Webhooks` / `Matched` | Webhooks received and users matched per minute over the interval |
-| `Tiles` | Static map tile requests (count, average latency, errors) — only if static maps are configured |
+| `Tiles` | Static map tile requests (count, average latency, errors) — only if static maps are configured. On `develop`, any of these that aren't zero are added: `gaveup` (missed the deadline), `skipped` (render queue too full to wait), `expired`, `abandoned`, `queuefull`, `circuitopen` |
 | `Geo` | Geocoder calls, average latency, cache hits, errors |
 | `RenderQ` | Render queue depth / capacity (`[tuning] render_queue_size`) |
 | `Summary` | Entries buffered for scheduled [alert summaries](../userguide/summaries.md) |
@@ -168,7 +179,7 @@ INFO 2026-10-17 14:03:00 [Status] Webhooks: 5120/min | Matched: 340/min | Tiles:
 Two extra lines are logged at `warn` when something is wrong:
 
 - `[Status] No webhooks have been received — check your scanner or networking configuration` — nothing arrived during the interval.
-- `[Status] delivery backing up: …` / `[Status] delivery shedding messages: …` — a lane reached 80% of `delivery_queue_size` or filled up since the last sample. "Shedding messages" means alerts have been discarded since startup (5.3+). See [Rate Limits → Delivery Lanes](ratelimits.md#delivery-lanes).
+- `[Status] delivery backing up: …` / `[Status] delivery shedding messages: …` — a lane reached 80% of `delivery_queue_size` or filled up since the last sample. "Shedding messages" means alerts have been discarded since startup (5.4+). See [Rate Limits → Delivery Lanes](ratelimits.md#delivery-lanes).
 
 A full lane also logs `delivery: lane full for <target> — shedding oldest queued messages (total shed: N)`, at most once every 5 seconds.
 

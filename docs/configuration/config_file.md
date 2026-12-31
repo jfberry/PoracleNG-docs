@@ -16,15 +16,15 @@ HTTP listener for scanner webhooks and the API. PoracleNG is a single Go binary,
 [processor]
 host = "127.0.0.1"                       # 127.0.0.1 = this machine only; 0.0.0.0 = all interfaces (Docker sets 0.0.0.0 via PORACLE_HOST)
 port = 3030                              # Receives webhooks and serves the API
-ip_whitelist = []                        # IPs/CIDRs allowed on ALL routes (empty = allow all; CIDR 5.3+)
+ip_whitelist = []                        # IPs/CIDRs allowed on ALL routes (empty = allow all; CIDR 5.4+)
 ip_blacklist = []                        # IPs/CIDRs refused on all routes
-trusted_proxies = []                     # 5.3+: reverse proxies whose X-Forwarded-For is believed
+trusted_proxies = []                     # 5.4+: reverse proxies whose X-Forwarded-For is believed
 api_secret = ""                          # X-Poracle-Secret for /api/* — blank = NO AUTHENTICATION
-enable_pprof = false                     # 5.3+: serve /debug/pprof behind api_secret
+enable_pprof = false                     # 5.4+: serve /debug/pprof behind api_secret
 ```
 
 !!! danger "Blank `api_secret` means an open API"
-    If `api_secret` is empty, `/api/*` accepts requests **without any authentication**. Anyone who can reach the port can read and change users, tracking rules, config and templates. Always set a long random secret, which PoracleWeb and the Config UI also need. `POST /`, `GET /health` and `GET /metrics` are never authenticated. In 5.2.x `/debug/pprof` is also always open; from 5.3 it only exists with `enable_pprof = true` and sits behind `api_secret`. From 5.3, startup warns when the secret is blank and the listen host isn't loopback (including Docker's `0.0.0.0`). Older configs that set `api_secret` under `[alerter]` are still read as a fallback; move it to `[processor]`.
+    If `api_secret` is empty, `/api/*` accepts requests **without any authentication**. Anyone who can reach the port can read and change users, tracking rules, config and templates. Always set a long random secret, which PoracleWeb and the Config UI also need. `POST /`, `GET /health` and `GET /metrics` are never authenticated. In 5.2.x `/debug/pprof` is also always open; from 5.4 it only exists with `enable_pprof = true` and sits behind `api_secret`. From 5.4, startup warns when the secret is blank and the listen host isn't loopback (including Docker's `0.0.0.0`). Older configs that set `api_secret` under `[alerter]` are still read as a fallback; move it to `[processor]`.
 
 ## Database
 
@@ -198,13 +198,13 @@ See [Telegram](telegram.md) and [`[telegram]`](../config/telegram.md).
 
 ```toml
 [telegram]
-enabled = false                          # Built-in default true. 5.3+: false also stops all Telegram alerts
+enabled = false                          # Built-in default true. 5.4+: false also stops all Telegram alerts
 token = ""
 admins = []
 channels = []
 ```
 
-!!! info "PoracleNG 5.3+: `enabled = false` really disables a platform"
+!!! info "PoracleNG 5.4+: `enabled = false` really disables a platform"
     `[discord] enabled = false` or `[telegram] enabled = false` now stops that platform's alerts as well as its commands (Discord webhooks count as Discord). In 5.2.x it only stopped the gateway. `config.example.toml` ships `[telegram] enabled = false`, so if you added a Telegram token and left that line, set it to `true`. Startup warns when a platform has a token but is disabled.
 
 ## Geocoding
@@ -238,10 +238,10 @@ reload_interval_secs = 60
 worker_pool_size = 4
 render_pool_size = 8
 render_queue_size = 100
-tileserver_concurrency = 2
-tileserver_timeout = 10000
+tileserver_concurrency = 5               # 2 in 5.4.0 and earlier
+tileserver_timeout = 30000               # 10000 in 5.4.0 and earlier
 tileserver_queue_size = 100
-tileserver_deadline = 10000
+tileserver_deadline = 30000              # 10000 in 5.4.0 and earlier
 tileserver_failure_threshold = 5
 tileserver_cooldown_ms = 30000
 tileserver_pregen_ttl = 86400
@@ -279,13 +279,14 @@ Full reference: [`[tracking]`](../config/tracking.md).
 [tracking]
 everything_flag_permissions = "allow-any"
 default_distance = 0
-max_distance = 0
+max_distance = 0                         # Metres; users only, 0 = no limit
+max_areas = 0                            # 5.4+: areas per profile and per rule; users only, 0 = no limit
 enable_gym_battle = false
 default_user_tracking_level_cap = 0
 pokemon_change_tracking = true
-pokemon_edit = true                      # 5.3+
-pokemon_edit_window_mins = 5             # 5.3+
-default_edit = []                        # 5.3+
+pokemon_edit = true                      # 5.4+
+pokemon_edit_window_mins = 5             # 5.4+
+default_edit = []                        # 5.4+
 quest_summary_enabled = true
 quest_summary_buffer_ttl_hours = 24
 ```

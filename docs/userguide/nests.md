@@ -62,7 +62,7 @@ Track nest pokemon changes in your areas.
 Legacy no-colon forms (`d2000`, `minspawn10`) still work.
 
 !!! note "Type and generation"
-    Type names and `gen:` **narrow `everything` or a list of pokemon you have named** (handy with the `+` evolution suffix, e.g. `!nest bulbasaur+ charmander+ fire`). On their own (`!nest dragon`) they reply "no pokemon". With `everything` (`!nest everything gen:1`, `!nest everything fire`) they work as on `!track`: one rule is stored for every matching species rather than a single catch-all rule (5.3+; older builds ignored the filter and tracked every nest).
+    Type names and `gen:` **narrow `everything` or a list of pokemon you have named** (handy with the `+` evolution suffix, e.g. `!nest bulbasaur+ charmander+ fire`). On their own (`!nest dragon`) they reply "no pokemon". With `everything` (`!nest everything gen:1`, `!nest everything fire`) they work as on `!track`: one rule is stored for every matching species rather than a single catch-all rule (5.4+; older builds ignored the filter and tracked every nest).
 
 ## Removing Tracks
 
@@ -71,7 +71,8 @@ Legacy no-colon forms (`d2000`, `minspawn10`) still work.
     ```
     !nest remove pikachu                # All Pikachu nest rules (every form)
     !nest remove id:12                  # One rule by ID (see !tracked)
-    !nest remove everything
+    !nest remove everything             # Remove all nest tracking
+    !nest remove everything gen:1       # Only rules for gen 1 species
     ```
 
 === "Telegram"
@@ -81,4 +82,4 @@ Legacy no-colon forms (`d2000`, `minspawn10`) still work.
     /nest remove everything
     ```
 
-`form:` is not accepted on remove — removal is species-wide. Remove a single form's rule by its ID.
+`form:` is not accepted on remove — removal is species-wide. Remove a single form's rule by its ID. A bare `!nest remove` is refused. See [How removing works](commands.md#how-removing-works).

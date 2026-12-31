@@ -16,7 +16,7 @@ Database migrations are applied automatically on startup. Read [Upgrading & Rele
 
 ### Which version am I running?
 
-Send `!version` to the bot. It shows the version (e.g. `5.3.0-develop`), commit and build date. `main` is 5.2.x; `develop` is 5.3.0-dev.
+Send `!version` to the bot. It shows the version (e.g. `5.4.0-develop`), commit and build date. `main` is the 5.4.0 release; `develop` is 5.4.0 plus unreleased changes.
 
 ### Can I run PoracleNG and PoracleJS side by side?
 
@@ -30,7 +30,7 @@ Yes. Pre-built images are `ghcr.io/jfberry/poracleng:main` (stable, also `:lates
 
 ### Processor won't start
 
-- Building from source? Check `go version`: 1.25+ for 5.2.x, 1.27+ for `develop`/5.3. The required version is the `go` line in `processor/go.mod`.
+- Building from source? Check `go version`: 1.27+ for 5.4 and later. The required version is the `go` line in `processor/go.mod`.
 - `make build` and `start.sh` need `bash` (they run `scripts/goldflags.sh`)
 - Check `logs/processor.log`, or the console output, for the error
 - Verify database credentials in `config/config.toml`
@@ -61,7 +61,7 @@ PoracleNG uses only this one port. If you have an `[alerter]` section with a `po
 4. **Check user has areas/location** — tracking needs at least one area, or a location with a distance
 5. **Check bot permissions** — the Discord bot needs Send Messages permission in DMs or channels
 6. **Check rate limits** — the destination may be limited or banned: `!poracle-admin ratelimit list` / `show <id>`. Stopped users re-enable with `!start`; admin-disabled ones need `!enable <id>`
-7. **Check the platform is enabled** — from 5.3, `[discord] enabled = false` or `[telegram] enabled = false` stops that platform's alerts, not just its commands
+7. **Check the platform is enabled** — from 5.4, `[discord] enabled = false` or `[telegram] enabled = false` stops that platform's alerts, not just its commands
 
 ### Alerts are delayed
 
@@ -72,7 +72,7 @@ PoracleNG uses only this one port. If you have an `[alerter]` section with a `po
 
 ### What does "delivery shedding messages" / "lane full … shedding oldest queued messages" mean?
 
-A single destination (a user, channel, webhook or Telegram chat) has `delivery_queue_size` alerts queued, nearly always because Discord or Telegram is rate-limiting it. From 5.3, PoracleNG drops that destination's **oldest** queued alert to make room for each new one, so other destinations aren't held up. The log line names the target.
+A single destination (a user, channel, webhook or Telegram chat) has `delivery_queue_size` alerts queued, nearly always because Discord or Telegram is rate-limiting it. From 5.4, PoracleNG drops that destination's **oldest** queued alert to make room for each new one, so other destinations aren't held up. The log line names the target.
 
 The usual fix is to narrow that destination's tracking, or lower its limit with an `[[alert_limits.overrides]]` entry. Raising `[tuning] delivery_queue_size` only buys time and costs memory. See [Rate Limits → Delivery Lanes](ratelimits.md#delivery-lanes).
 
@@ -106,7 +106,7 @@ Look for this warning in the log:
 WARN … PVP configuration mismatch: Golbat sent league 1500 ranks for level cap 51, which is not in [pvp] level_caps [50] - these ranks are ignored.
 ```
 
-`[pvp] level_caps` must match the level caps set in Golbat's PVP config. Ranks for any other cap are ignored. The warning is logged once per cap and is new in 5.3. Earlier versions dropped those ranks without saying so.
+`[pvp] level_caps` must match the level caps set in Golbat's PVP config. Ranks for any other cap are ignored. The warning is logged once per cap and is new in 5.4. Earlier versions dropped those ranks without saying so.
 
 ## Configuration Issues
 
@@ -139,13 +139,13 @@ It is deprecated and does nothing. Use `disable_lure`, `disable_invasion`, `disa
 - Check `logs/processor.log` for geofence and `[KOJI]` messages
 - Run `!poracle-admin reload geofence` after fixing files
 
-### After upgrading to 5.3, Telegram alerts stopped
+### After upgrading to 5.4, Telegram alerts stopped
 
-Check `[telegram] enabled`. From 5.3, `enabled = false` stops Telegram alerts as well as commands, and `config.example.toml` ships `enabled = false`. Set it to `true` or delete the line. The startup log warns `[telegram] has a token but enabled = false`. The same applies to `[discord] enabled`.
+Check `[telegram] enabled`. From 5.4, `enabled = false` stops Telegram alerts as well as commands, and `config.example.toml` ships `enabled = false`. Set it to `true` or delete the line. The startup log warns `[telegram] has a token but enabled = false`. The same applies to `[discord] enabled`.
 
-### After upgrading to 5.3, the API or webhooks are rejected with 403, or startup fails on an IP list
+### After upgrading to 5.4, the API or webhooks are rejected with 403, or startup fails on an IP list
 
-From 5.3, `X-Forwarded-For` is only believed from `[processor] trusted_proxies`. Behind a reverse proxy, every request now comes from the proxy's address, so add the proxy to `trusted_proxies`. An invalid entry in `ip_whitelist`, `ip_blacklist` or `trusted_proxies` stops startup with a message naming it. See [`[processor]`](../config/processor.md).
+From 5.4, `X-Forwarded-For` is only believed from `[processor] trusted_proxies`. Behind a reverse proxy, every request now comes from the proxy's address, so add the proxy to `trusted_proxies`. An invalid entry in `ip_whitelist`, `ip_blacklist` or `trusted_proxies` stops startup with a message naming it. See [`[processor]`](../config/processor.md).
 
 ## Database Issues
 
@@ -157,7 +157,7 @@ The processor uses golang-migrate for database schema management. If you see mig
 2. Look at the specific error in `logs/processor.log`
 3. If a migration was interrupted, the processor forces the recorded version and retries on the next start. If it keeps failing, restore your pre-upgrade backup and ask for help.
 
-### After upgrading to 5.3, some users' rules disappeared or their profile changed
+### After upgrading to 5.4, some users' rules disappeared or their profile changed
 
 Migration 000009 moves everyone who was on the non-existent "profile 0" to profile 1. Their profile-0 rules are merged into profile 1, with one exception: users who had already switched away from profile 0 and rebuilt their rules on profile 1 had the abandoned profile-0 rules **deleted**. This can't be reversed except from a backup. See [Upgrading → Migration 000009](upgrading.md#migration-000009-profile-0-profile-1).
 

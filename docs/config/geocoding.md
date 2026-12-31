@@ -12,6 +12,7 @@ Address lookups, nearest-intersection lookups, static map tiles, and time-of-day
 | `provider_url` | string | `""` | Base URL of your Nominatim or Photon instance. |
 | `geocoding_key` | array(string) | `[]` | Google Geocoding API keys. Poracle rotates through them. |
 | `forward_only` | bool | `false` | Disable reverse geocoding (coordinates to address). Forward lookups (place name to coordinates, e.g. `!location`) still work. |
+| `local_language` | string | `""` | **5.4+.** Language of the native place names in your area (e.g. `"pl"`). Lookups in this language are sent without a language parameter, so the provider returns its native names. See [Photon](../configuration/geocoding.md#photon). |
 | `cache_detail` | int | `3` | Decimal places of lat/lon used as the cache key. `4` gives a 100x finer cache. |
 | `intersection_users` | array(string) | `[]` | [GeoNames](https://www.geonames.org) usernames used to fill the `{{intersection}}` DTS field with the nearest street intersection. One is picked at random for each uncached lookup to spread credit use. Empty = off. Requires a restart. |
 
@@ -37,7 +38,7 @@ Address results are cached on disk in `config/.cache/geocache`. Intersection res
 Use `style: "#(style)"` inside tileserver templates to switch styles by time of day.
 
 !!! note "Unused keys"
-    `sprite_height`, `sprite_width` and `scale` are not read by PoracleNG and can be removed. The 5.3 `config.example.toml` no longer includes them.
+    `sprite_height`, `sprite_width` and `scale` are not read by PoracleNG and can be removed. The 5.4 `config.example.toml` no longer includes them.
 
 ### Circuit breakers
 

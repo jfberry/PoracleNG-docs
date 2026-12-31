@@ -5,13 +5,13 @@ The v1 endpoints (`/api/tracking/*`, `/api/humans/*`, `/api/profiles/*`) are fro
 ## Behaviour changes to plan for
 
 1. **Strict input.** Unknown body fields and query parameters → `422`. No string-for-number or number-for-bool coercion.
-2. **problem+json errors** instead of `{"status":"error","message":…}`.
+2. **problem+json errors** instead of `{"status":"error","message":…}`, including `401` (5.4+).
 3. **Omit means "any".** Stop sending sentinels (`9000`, `-1`, `4096`, …); reads return `null` for wildcards. GET → PUT round-trips unchanged.
 4. **Create bodies are always arrays.** PUT bodies are a single object.
 5. **`?silent=true`** replaces `silent` / `suppressMessage`; **`?profile=`** replaces `profile_no`; **`?include_descriptions=true`** replaces `includeDescriptions` and works on every tracking call.
 6. **No `{"status":"ok"}` envelope** on reads or tracking mutations.
-7. **PUT replaces in full.** Omitted fields reset to their defaults. In 5.3+ the rule keeps its `uid` (earlier builds returned a new one).
-8. **Typed human and profile records** (5.3+). `enabled`/`admin_disable` are booleans, `area`, `community_membership`, `blocked_alerts` and profile `area` are arrays, `area_restriction` is an array or `null`, and `language` is `""` when unset. v1 still returns `0`/`1` and JSON-encoded strings.
+7. **PUT replaces in full.** Omitted fields reset to their defaults. In 5.4+ the rule keeps its `uid` (earlier builds returned a new one).
+8. **Typed human and profile records** (5.4+). `enabled`/`admin_disable` are booleans, `area`, `community_membership`, `blocked_alerts` and profile `area` are arrays, `area_restriction` is an array or `null`, and `language` is `""` when unset. v1 still returns `0`/`1` and JSON-encoded strings.
 
 ## Tracking
 
@@ -20,6 +20,8 @@ The v1 endpoints (`/api/tracking/*`, `/api/humans/*`, `/api/profiles/*`) are fro
 | `GET /api/tracking/{type}/{id}` | `GET /api/v2/humans/{id}/tracking/{type}` → `{rules}` |
 | `POST /api/tracking/{type}/{id}` (object or array) | `POST /api/v2/humans/{id}/tracking/{type}` (array) → `{created, updated, unchanged}` |
 | — | `GET` / `PUT /api/v2/humans/{id}/tracking/{type}/{uid}` |
+| — | [`PATCH /api/v2/humans/{id}/tracking/{type}`](tracking.md#bulk-patch): delivery settings on several rules (5.4+) |
+| — | [`DELETE` / `PATCH /api/v2/humans/{id}/areas`](humans.md#remove-or-rename-one-area-54): remove or rename one area everywhere (5.4+) |
 | `DELETE /api/tracking/{type}/{id}/byUid/{uid}` | `DELETE /api/v2/humans/{id}/tracking/{type}/{uid}` → `{deleted}` |
 | `POST /api/tracking/{type}/{id}/delete` (body `[uids]`) | `DELETE /api/v2/humans/{id}/tracking/{type}?uid=1,2,3` |
 | `GET /api/tracking/all/{id}` | `GET /api/v2/humans/{id}/tracking` |
@@ -31,16 +33,16 @@ The v1 endpoints (`/api/tracking/*`, `/api/humans/*`, `/api/profiles/*`) are fro
 
 | v1 | v2 |
 |---|---|
-| — | `GET /api/v2/humans[?type=&id=]` (5.3+) |
+| — | `GET /api/v2/humans[?type=&id=]` (5.4+) |
 | `POST /api/humans` | `POST /api/v2/humans` |
 | `GET /api/humans/one/{id}` | `GET /api/v2/humans/{id}` |
-| — | `DELETE /api/v2/humans/{id}` (5.3+) |
+| — | `DELETE /api/v2/humans/{id}` (5.4+) |
 | `GET /api/humans/{id}` (available areas) | `GET /api/v2/humans/{id}/areas` |
 | `POST /api/humans/{id}/start` / `stop` | `POST /api/v2/humans/{id}/enable` / `disable` |
 | `POST /api/humans/{id}/adminDisabled` `{state}` | `POST /api/v2/humans/{id}/admin-disable` `{disabled}` |
 | `POST /api/humans/{id}/language` | `POST /api/v2/humans/{id}/language` |
 | `POST /api/humans/{id}/setLocation/{lat}/{lon}` | `POST /api/v2/humans/{id}/location` `{latitude, longitude}` |
-| — | `DELETE /api/v2/humans/{id}/location` (5.3+) |
+| — | `DELETE /api/v2/humans/{id}/location` (5.4+) |
 | `GET /api/humans/{id}/checkLocation/{lat}/{lon}` | `GET /api/v2/humans/{id}/check-location?latitude=&longitude=` |
 | `POST /api/humans/{id}/setAreas` (body `[names]`) | `POST /api/v2/humans/{id}/areas` `{areas}` |
 | `POST /api/humans/{id}/switchProfile/{n}` | `POST /api/v2/humans/{id}/profile` `{profile_no}` |
@@ -101,9 +103,9 @@ The v1 endpoints (`/api/tracking/*`, `/api/humans/*`, `/api/profiles/*`) are fro
 
 - **raid / egg** — v1 accepted `level` as an array and a `pokemon_form` array; v2 takes one `level` / one `pokemon_id` per rule object — send several objects.
 - **quest** — `reward_type` is required: `2` item, `3` stardust, `4` candy, `7` pokemon, `8` pokecoins, `12` mega energy.
-- **invasion** — choose with `type_id`, `grunt_id`, `everything` or `boss` (and `grunt_type` in 5.3+). Event stops moved to `incident`.
+- **invasion** — choose with `type_id`, `grunt_id`, `everything` or `boss` (and `grunt_type` in 5.4+). Event stops moved to `incident`.
 - **fort** — `include_empty` defaults to `true` when omitted (v1: `false`).
-- **all types** — `distance` is clamped to `[tracking] max_distance` (5.3+; v1 doesn't clamp). `ping` is accepted (5.3+).
+- **all types** — `distance` is clamped to `[tracking] max_distance` (5.4+, in v1 as well). `ping` is accepted (5.4+).
 - **`active_hours`** — typed array of `{day 1–7 (ISO, Monday = 1), hours, mins, step?, end_hours?, end_mins?}`, strict integers, no cross-midnight ranges. v1 stored any JSON string.
 
 ## Suggested order

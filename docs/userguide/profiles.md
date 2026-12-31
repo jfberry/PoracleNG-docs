@@ -9,8 +9,8 @@ Profiles let you save different sets of tracking subscriptions and switch betwee
 - Switching profiles changes which tracking rules are active
 - Profile 1 is the default profile — every user starts on it, and it can't be deleted
 
-!!! note "5.3+: profile 0 is gone"
-    Older builds created some users (via `!poracle`, role reconciliation, `!channel add`, `!webhook add`) on a hidden "profile 0". From 5.3 new users always start on profile 1, and the upgrade moves existing users and their rules from profile 0 onto profile 1.
+!!! note "5.4+: profile 0 is gone"
+    Older builds created some users (via `!poracle`, role reconciliation, `!channel add`, `!webhook add`) on a hidden "profile 0". From 5.4 new users always start on profile 1, and the upgrade moves existing users and their rules from profile 0 onto profile 1.
 
 ## Managing Profiles
 
@@ -92,8 +92,8 @@ Copy every tracking rule on your **current** profile to other profiles, by name 
 !!! warning
     `copyto` **replaces** the tracking on the target profiles — their existing rules are deleted first. Targets are matched by profile name (any case) or number; if several profiles share a name, all of them are copied to. Unknown targets, and your current profile, are reported back.
 
-!!! note "5.3+"
-    Before 5.3 `copyto` matched names only, so `!profile copyto 3` and every pick from the Discord `/profile copyto` autocomplete (which sends the profile number) failed.
+!!! note "5.4+"
+    Before 5.4 `copyto` matched names only, so `!profile copyto 3` and every pick from the Discord `/profile copyto` autocomplete (which sends the profile number) failed.
 
 ### Delete a Profile
 

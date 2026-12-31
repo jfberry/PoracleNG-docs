@@ -67,8 +67,8 @@ Ensure the pokemon has a minimum CP for that league:
 === "Discord"
 
     ```
-    !track pikachu great:5 greatcp:1400  # Great League rank 5+, CP >= 1400
-    !track pikachu ultra:10 ultracp:2350 # Ultra League rank 10+, CP >= 2350
+    !track pikachu great:5 greatcp:1400  # Great League rank 5 or better, CP >= 1400
+    !track pikachu ultra:10 ultracp:2350 # Ultra League rank 10 or better, CP >= 2350
     ```
 
 === "Telegram"

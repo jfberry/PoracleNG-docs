@@ -75,7 +75,7 @@ Only **one** level filter is read per command — `!raid legendary mega` or `!ra
 | 11–15 | `shadow` (all shadow levels) |
 
 !!! warning "No type or generation tracking for raids"
-    Raid rules are either *by boss* or *by level*. Pokemon type names (`dragon`, `fire`) and `gen:` are not raid filters: in 5.3+ `!raid dragon` or `!raid everything gen:1` is rejected with "Unrecognized: …" and nothing is saved. (Older builds silently ignored them on a level rule, so `!raid everything dragon` tracked every raid.) Name the bosses you want instead.
+    Raid rules are either *by boss* or *by level*. Pokemon type names (`dragon`, `fire`) and `gen:` are not raid filters: in 5.4+ `!raid dragon` or `!raid everything gen:1` is rejected with "Unrecognized: …" and nothing is saved. (Older builds silently ignored them on a level rule, so `!raid everything dragon` tracked every raid.) Name the bosses you want instead.
 
 ### Track by Form or Costume
 
@@ -168,7 +168,7 @@ If the name matches several gyms the bot lists them (up to 10) with their IDs so
     /raid mewtwo move:psystrike
     ```
 
-A move name the bot doesn't recognise is rejected with "Unknown move: …" (5.3+). Older builds treated it as "any move" and tracked the boss regardless. Use `!info moves` to check move names.
+A move name the bot doesn't recognise is rejected with "Unknown move: …" (5.4+). Older builds treated it as "any move" and tracked the boss regardless. Use `!info moves` to check move names.
 
 ### Track with Distance / Areas
 
@@ -295,6 +295,8 @@ Legacy no-colon forms (`level5`, `d1000`) still work.
     ```
 
 `form:` is **not** accepted on remove — removal is species-wide, so `!raid remove giratina form:origin` is rejected rather than deleting every Giratina rule. To remove a single form's rule, use its ID from `!tracked` (`!raid remove id:12`).
+
+A team, move or other filter isn't accepted on remove either: `!raid remove level:5 mystic` is refused, so it can't delete the level 5 rules of every team by accident. `costume:` works beside a named pokemon, a level or `everything`. A bare `!raid remove` or `!egg remove` is refused. See [How removing works](commands.md#how-removing-works).
 
 !!! note
     Plain `!untrack id:12` removes a **pokemon** rule. For raid and egg rules use `!raid remove id:12` / `!egg remove id:12`, or `!untrack raid id:12` / `!untrack egg id:12`.

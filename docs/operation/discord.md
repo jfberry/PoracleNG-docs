@@ -123,8 +123,8 @@ user_tracking_admins = ["user_id_1", "role_id_1"]
 
 Delegated admins can't run admin commands such as `!channel`, `!userlist` or `!pa`.
 
-!!! info "PoracleNG 5.3+"
-    Category targets work from 5.3, as they did in PoracleJS. In 5.2.x only channel and guild IDs were checked, so on 5.2.x use the guild ID or list each channel. Delegation applies to `!` text commands only: slash commands always act on the person running them.
+!!! info "PoracleNG 5.4+"
+    Category targets work from 5.4, as they did in PoracleJS. In 5.2.x only channel and guild IDs were checked, so on 5.2.x use the guild ID or list each channel. Delegation applies to `!` text commands only: slash commands always act on the person running them.
 
 !!! tip
     `[[discord.…]]` tables must come **after** all plain `[discord]` keys in `config.toml`, otherwise later keys get pulled into the table.

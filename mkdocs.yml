@@ -8,6 +8,7 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  custom_dir: overrides
   favicon: assets/favicon.ico
   logo: assets/PoracleNG.png
   features:
@@ -37,6 +38,103 @@ theme:
 
 plugins:
   - search
+  - i18n:
+      # English pages keep their names and URLs. A translation of page.md is page.<locale>.md.
+      # Pages with no translation are served in English under /<locale>/ (see overrides/main.html).
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: fr
+          name: Français
+          build: true
+          site_name: Documentation de PoracleNG
+          site_description: Documentation de PoracleNG, système de notifications pour Pokémon GO
+          nav_translations:
+            Home: "Accueil"
+            Migration: "Migration"
+            Installation: "Installation"
+            Configuration: "Configuration"
+            User Guide: "Guide utilisateur"
+            Registration: "Inscription"
+            Pokemon Tracking: "Suivi des Pokémon"
+            Raids & Eggs: "Raids et œufs"
+            PVP Tracking: "Suivi PvP"
+            Quests: "Quêtes"
+            Invasions: "Invasions"
+            Lures: "Leurres"
+            Nests: "Nids"
+            MAX Battles: "Combats Max"
+            Gyms & Forts: "Arènes et lieux"
+            Areas & Locations: "Zones et positions"
+            Profiles: "Profils"
+            Alert Summaries: "Résumés d’alertes"
+            Muting Alerts: "Mettre en sourdine"
+            Info & Lookups: "Infos et recherches"
+            Slash Commands: "Commandes slash"
+            Command Reference: "Référence des commandes"
+            Operation: "Exploitation"
+        - locale: de
+          name: Deutsch
+          build: true
+          site_name: PoracleNG-Dokumentation
+          site_description: Dokumentation für PoracleNG, ein Benachrichtigungssystem für Pokémon GO
+          nav_translations:
+            Home: "Startseite"
+            Migration: "Migration"
+            Installation: "Installation"
+            Configuration: "Konfiguration"
+            User Guide: "Benutzerhandbuch"
+            Registration: "Registrierung"
+            Pokemon Tracking: "Pokémon-Tracking"
+            Raids & Eggs: "Raids & Eier"
+            PVP Tracking: "PvP-Tracking"
+            Quests: "Quests"
+            Invasions: "Invasionen"
+            Lures: "Lockmodule"
+            Nests: "Nester"
+            MAX Battles: "Dyna-Kämpfe"
+            Gyms & Forts: "Arenen & Orte"
+            Areas & Locations: "Gebiete & Standorte"
+            Profiles: "Profile"
+            Alert Summaries: "Zusammenfassungen"
+            Muting Alerts: "Stummschalten"
+            Info & Lookups: "Infos & Abfragen"
+            Slash Commands: "Slash-Befehle"
+            Command Reference: "Befehlsreferenz"
+            Operation: "Betrieb"
+        - locale: es
+          name: Español
+          build: true
+          site_name: Documentación de PoracleNG
+          site_description: Documentación de PoracleNG, sistema de notificaciones para Pokémon GO
+          nav_translations:
+            Home: "Inicio"
+            Migration: "Migración"
+            Installation: "Instalación"
+            Configuration: "Configuración"
+            User Guide: "Guía de usuario"
+            Registration: "Registro"
+            Pokemon Tracking: "Seguimiento de Pokémon"
+            Raids & Eggs: "Incursiones y huevos"
+            PVP Tracking: "Seguimiento PVP"
+            Quests: "Misiones"
+            Invasions: "Invasiones"
+            Lures: "Cebos"
+            Nests: "Nidos"
+            MAX Battles: "Combates Max"
+            Gyms & Forts: "Gimnasios y forts"
+            Areas & Locations: "Áreas y ubicaciones"
+            Profiles: "Perfiles"
+            Alert Summaries: "Resúmenes de alertas"
+            Muting Alerts: "Silenciar alertas"
+            Info & Lookups: "Información y consultas"
+            Slash Commands: "Comandos de barra"
+            Command Reference: "Referencia de comandos"
+            Operation: "Operación"
 
 markdown_extensions:
   - admonition

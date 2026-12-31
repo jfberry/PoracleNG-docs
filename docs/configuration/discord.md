@@ -6,7 +6,7 @@ Full Discord configuration reference. For initial bot setup, see [Discord Bot Se
 
 ```toml
 [discord]
-enabled = true                           # false stops the bot and (5.3+) all Discord alerts
+enabled = true                           # false stops the bot and (5.4+) all Discord alerts
 token = "bot-token"                      # Bot token
 guilds = ["guild-id"]                    # Server IDs
 channels = ["channel-id"]               # Registration channel IDs
@@ -54,7 +54,7 @@ user_role = ["role-id"]                        # Roles that auto-grant access
 disable_auto_greetings = false                 # Don't greet users who get role access
 ```
 
-When `user_role` is set, users with those roles are automatically registered without needing to use `!poracle`.
+When `user_role` is set, users with those roles are automatically registered without needing to use `!poracle`. To accept every member of a server, use the server (guild) ID, which is Discord's `@everyone` role (5.4+).
 
 !!! note
     In [area security](areasecurity.md) mode, `channels` and `user_role` are configured per-community instead of here.
@@ -69,11 +69,11 @@ target = "channel_or_guild_id"
 admins = ["user_id_1", "role_id_2"]
 
 [[discord.delegated_admins]]
-target = "category_id"                   # 5.3+: covers channels (and their threads) in the category
+target = "category_id"                   # 5.4+: covers channels (and their threads) in the category
 admins = ["user_id_3"]
 ```
 
-A thread also matches its parent channel and that channel's category. Category and thread-parent matching are **5.3+**; in 5.2.x only channel and guild IDs were checked.
+A thread also matches its parent channel and that channel's category. Category and thread-parent matching are **5.4+**; in 5.2.x only channel and guild IDs were checked.
 
 ## Webhook Admins
 
@@ -130,7 +130,7 @@ Valid keys:
 - Whole commands: `monster` (`!track`), `raid`, `egg`, `quest`, `gym`, `lure`, `invasion` (covers `!invasion` and `!incident`), `nest`, `maxbattle`, `poracle_admin` (`!poracle-admin`)
 - Features: `pvp` (PVP filters in `!track`), `specificgym` (tracking a specific gym in `!gym`)
 
-Any other key (`area`, `location`, `profile`, `tracked`, `fort`, ...) is silently ignored. In DMs, the user's roles from all configured `guilds` are combined. Bot admins always bypass `command_security` (on text commands too from 5.3). See [`[discord.command_security]`](../config/discord.md#discordcommand_security) for details.
+Any other key (`area`, `location`, `profile`, `tracked`, `fort`, ...) is silently ignored. In DMs, the user's roles from all configured `guilds` are combined. Bot admins always bypass `command_security` (on text commands too from 5.4). See [`[discord.command_security]`](../config/discord.md#discordcommand_security) for details.
 
 !!! warning "Sub-table placement"
     `[discord.command_security]`, `[discord.slash_commands]` and the `[[discord.*]]` arrays must come **after** all plain `[discord]` keys. Any `[discord]` key placed below a sub-table header becomes part of that sub-table and is lost.

@@ -33,6 +33,8 @@ In the Bot settings page:
 !!! warning
     The bot will not function correctly without these intents enabled.
 
+The bot also asks for the `GUILDS` intent (on `develop`), which it uses to notice when a registered channel or thread is deleted. It isn't privileged, so there is nothing to switch on.
+
 ## Step 4: Invite the Bot to Your Server
 
 1. Go to the **OAuth2** section, then **URL Generator**

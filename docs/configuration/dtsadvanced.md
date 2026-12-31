@@ -4,7 +4,7 @@ Helpers, custom maps, emoji, multi-language templates and interactive buttons. F
 
 ## Handlebars Helpers
 
-PoracleNG uses a **fixed set** of helpers, listed in the [Helper Reference](#helper-reference) below. It does **not** include the `@budibase/handlebars-helpers` library that PoracleJS used. A helper that isn't in the list prints nothing and shows no error, so a template copied from PoracleJS can lose text without any warning. **5.3+** adds `capitalizeAll`, `ellipsis`, `startsWith` and `remove` to cover the PoracleJS helpers templates use most.
+PoracleNG uses a **fixed set** of helpers, listed in the [Helper Reference](#helper-reference) below. It does **not** include the `@budibase/handlebars-helpers` library that PoracleJS used. A helper that isn't in the list prints nothing and shows no error, so a template copied from PoracleJS can lose text without any warning. **5.4+** adds `capitalizeAll`, `ellipsis`, `startsWith` and `remove` to cover the PoracleJS helpers templates use most.
 
 ### Conditionals
 
@@ -68,7 +68,7 @@ Inside `each` and `forEach` you can use the PoracleJS-style `isFirst`/`isLast` f
 | `oneOf` | `{{#oneOf value a b c}}`: value equals one of the others |
 | `not` | `{{#not x}}…{{else}}…{{/not}}` (block only) |
 | `contains` | `{{#contains collection value}}`: text contains a substring, or a list contains an item (block only) |
-| `startsWith` (**5.3+**) | `{{#startsWith "EX" gymName}}`: the prefix comes **first**. Also works as a subexpression. |
+| `startsWith` (**5.4+**) | `{{#startsWith "EX" gymName}}`: the prefix comes **first**. Also works as a subexpression. |
 | `default` | `{{default value "fallback"}}`: the value if it's set, otherwise the fallback |
 
 **Math** (all return numbers)
@@ -92,12 +92,12 @@ There is no `sum` helper. Use `add`.
 |---|---|
 | `uppercase`, `lowercase` | Change case |
 | `capitalize` | Capitalise the first letter |
-| `capitalizeAll` (**5.3+**) | Capitalise the first letter of every word: `(old) church` gives `(Old) Church` |
+| `capitalizeAll` (**5.4+**) | Capitalise the first letter of every word: `(old) church` gives `(Old) Church` |
 | `concat` | `{{concat 'Level ' level ' raid'}}` (any number of arguments) |
 | `replace`, `replaceFirst` | `{{replace s "old" "new"}}` replaces every match; `replaceFirst` only the first |
-| `remove` (**5.3+**) | `{{remove gymName " (EX)"}}` removes every match |
+| `remove` (**5.4+**) | `{{remove gymName " (EX)"}}` removes every match |
 | `truncate` | `{{truncate s 20}}` or `{{truncate s 20 suffix="…"}}`. The suffix counts towards the length and defaults to `...`. Counts bytes. |
-| `ellipsis` (**5.3+**) | `{{ellipsis gymName 20}}`: the first 20 characters, plus `…` if the text was longer |
+| `ellipsis` (**5.4+**) | `{{ellipsis gymName 20}}`: the first 20 characters, plus `…` if the text was longer |
 | `escape` | HTML-escape a value |
 
 **Lists**
@@ -127,7 +127,7 @@ There is no `sum` helper. Use `add`.
 | `map`, `map2` | See [Custom Maps](#custom-maps) |
 
 !!! warning "Argument counts matter"
-    Calling a helper with too few arguments (e.g. `{{add 1}}`) makes the whole template fail. The user gets a fallback message instead of the alert (`Template render error: …` on 5.3+, `Template not found: …` on 5.2) and the admin channel is notified.
+    Calling a helper with too few arguments (e.g. `{{add 1}}`) makes the whole template fail. The user gets a fallback message instead of the alert (`Template render error: …` on 5.4+, `Template not found: …` on 5.2) and the admin channel is notified.
 
 ### Template Variables (`@language`, `@platform`, `@altLanguage`)
 
@@ -144,7 +144,7 @@ Each render sets three variables that templates can read:
 {{#ne @language 'en'}}({{nameEng}}){{/ne}}
 ```
 
-On 5.3+ `help` and `greeting` templates get `@language` and `@platform` too: `!help` and the `!poracle` greeting use the user's language, and greetings sent by role reconciliation use `[general] locale`. On 5.2 these templates have no variables, so their helpers always use English.
+On 5.4+ `help` and `greeting` templates get `@language` and `@platform` too: `!help` and the `!poracle` greeting use the user's language, and greetings sent by role reconciliation use `[general] locale`. On 5.2 these templates have no variables, so their helpers always use English.
 
 ## Pokemon Lookup Helpers
 
@@ -161,7 +161,7 @@ Inside the block you can use `name`, `nameEng`, `formName`, `formNameEng`, `full
 
 - `typeName`, `typeNameEng` and `typeEmoji` are **lists** here (unlike the alert fields), so use `join`.
 - `fullName` puts the form in brackets, e.g. `Pikachu (Libre)`, and leaves out Normal forms.
-- The form is optional on 5.3+: `{{#pokemon id}}` uses the base form. On 5.2 both arguments are required (pass `0` as the form), and `{{#pokemon id}}` makes the render fail.
+- The form is optional on 5.4+: `{{#pokemon id}}` uses the base form. On 5.2 both arguments are required (pass `0` as the form), and `{{#pokemon id}}` makes the render fail.
 - Used inline, `{{pokemon id formId}}` prints the `fullName`.
 
 ### CP and Power-Up Cost
@@ -182,7 +182,7 @@ Inside the block you can use `name`, `nameEng`, `formName`, `formNameEng`, `full
 Custom maps are lookup tables you define in `config/customMaps/*.json` and read in templates with `{{map}}`. They have nothing to do with static map images. Use them for things like friendly area names, counters for raid bosses, or IV symbols.
 
 !!! note
-    The file formats, block mode, `{{else}}` and language variants described below are **5.3+**. On 5.2 each file is a flat `{"key": "value"}` object named after the file, and a missing key prints the key itself.
+    The file formats, block mode, `{{else}}` and language variants described below are **5.4+**. On 5.2 each file is a flat `{"key": "value"}` object named after the file, and a missing key prints the key itself.
 
 ### File formats
 
@@ -261,7 +261,7 @@ The built-in keys are:
 | Gender | `gender-male`, `gender-female`, `gender-none` |
 | Directions | `north`, `northeast`, `east`, `southeast`, `south`, `southwest`, `west`, `northwest` |
 | Incidents | `incident-goldstop`, `incident-kecleon`, `incident-showcase` |
-| Showcase focus (**5.3+**) | `showcase-focus-pokemon`, `showcase-focus-type`, `showcase-focus-alignment`, `showcase-focus-class`, `showcase-focus-family`, `showcase-focus-buddy`, `showcase-focus-generation`, `showcase-focus-hatched`, `showcase-focus-mega`, `showcase-focus-shiny` (all 🏆 by default; used by `showcaseFocusEmoji`) |
+| Showcase focus (**5.4+**) | `showcase-focus-pokemon`, `showcase-focus-type`, `showcase-focus-alignment`, `showcase-focus-class`, `showcase-focus-family`, `showcase-focus-buddy`, `showcase-focus-generation`, `showcase-focus-hatched`, `showcase-focus-mega`, `showcase-focus-shiny` (all 🏆 by default; used by `showcaseFocusEmoji`) |
 | Other | `shiny`, `grunt-unknown` |
 
 `examples/emoji.json` has a complete Discord set of custom emoji. Use any key directly with `{{getEmoji 'team-valor'}}`. After editing, run `!poracle-admin emoji reload`.
@@ -359,9 +359,9 @@ type     = "raid"
 platform = "discord"
 language = "en"
 
-template = """
+template = '''
 { "embed": { "title": "{{fullName}} @ {{gymName}}" } }
-"""
+'''
 
   [[entry.buttons]]
   id     = "mute_gym_1h"

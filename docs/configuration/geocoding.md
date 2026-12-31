@@ -37,6 +37,13 @@ provider = "photon"
 provider_url = "https://photon.example.com"
 ```
 
+Photon's prebuilt indexes only accept the languages `default`, `en`, `de` and `fr`. Any other `[general] locale` gets an HTTP 400 and `{{addr}}` shows `Unknown`. From 5.4, set `local_language` to the language spoken in your area and PoracleNG leaves the language out of those lookups, so Photon returns its native names:
+
+```toml
+[geocoding]
+local_language = "pl"                    # with [general] locale = "pl"
+```
+
 ### Google
 
 ```toml

@@ -3,7 +3,7 @@
 PoracleNG is a complete rewrite of Poracle in Go. It runs as a single binary that receives webhooks, matches them against tracking rules held in memory, renders alerts, and delivers them to Discord and Telegram — the same job PoracleJS did, with far better throughput. This section covers what's changed and how to migrate your existing PoracleJS installation.
 
 !!! info "Already on PoracleNG?"
-    This section is for moving from PoracleJS. To move between PoracleNG versions (for example 5.2 → 5.3), see [Upgrading & Release Notes](../operation/upgrading.md).
+    This section is for moving from PoracleJS. To move between PoracleNG versions (for example 5.2 → 5.4), see [Upgrading & Release Notes](../operation/upgrading.md).
 
 ## What's Changed
 

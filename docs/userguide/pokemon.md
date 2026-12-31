@@ -264,8 +264,8 @@ Names work as well as numbers — `rarity:rare`, `rarity:very-rare`, `rarity:unc
 
 Tier 6 (`unseen`) covers species the scanner hasn't seen at all in the rarity window. It only applies once the server has collected enough sightings to work out tiers; until then no species has a tier, and rules with a rarity filter don't match. Because a species with no sightings is now tier 6, a range that reaches 6 (`rarity:5-6`, `rarity:rare-unseen`) also fires for a species the moment it first appears, and those alerts show the rarity as "Unseen". `!info rarity` lists only species that have been seen.
 
-!!! note "5.3+"
-    Before 5.3, `rarity:very-rare` and `rarity:ultra-rare` weren't recognised (the hyphen was read as a range separator), so only `maxrarity:` or the second half of a range accepted them. Tier 6 was never assigned, so `rarity:6` matched nothing.
+!!! note "5.4+"
+    Before 5.4, `rarity:very-rare` and `rarity:ultra-rare` weren't recognised (the hyphen was read as a range separator), so only `maxrarity:` or the second half of a range accepted them. Tier 6 was never assigned, so `rarity:6` matched nothing.
 
 ### Track by Size
 
@@ -350,7 +350,7 @@ On Discord, @mentioning a user or role in a `!track` command stores the mention 
 
 ### Shiny
 
-`!track` has no shiny filter. In 5.3+ `!track pikachu shiny` is rejected with "Unrecognized: shiny"; older builds accepted `shiny` but ignored it and tracked every Pikachu. (`!quest` does accept `shiny`, see [Quest Tracking](quests.md#shiny-eligible-quests).)
+`!track` has no shiny filter. In 5.4+ `!track pikachu shiny` is rejected with "Unrecognized: shiny"; older builds accepted `shiny` but ignored it and tracked every Pikachu. (`!quest` does accept `shiny`, see [Quest Tracking](quests.md#shiny-eligible-quests).)
 
 ### Clean and Edit
 
@@ -376,8 +376,8 @@ If the pokemon changes so that it **no longer matches** your rule (for example a
     /track dratini iv:90 edit
     ```
 
-!!! note "5.3+"
-    On 5.2.x `edit` is accepted on `!track` but pokemon alerts are not edited. From 5.3, pokemon edits happen only while the original alert is recent (default 5 minutes, `pokemon_edit_window_mins`) — older alerts get a threaded reply instead so the update isn't lost up a busy channel. Admins can also make editing the default for an alert type (`[tracking] default_edit`); `!tracked` then shows those rules as editing even without the `edit` keyword.
+!!! note "5.4+"
+    On 5.2.x `edit` is accepted on `!track` but pokemon alerts are not edited. From 5.4, pokemon edits happen only while the original alert is recent (default 5 minutes, `pokemon_edit_window_mins`) — older alerts get a threaded reply instead so the update isn't lost up a busy channel. Admins can also make editing the default for an alert type (`[tracking] default_edit`); `!tracked` then shows those rules as editing even without the `edit` keyword.
 
 ## All Options
 
@@ -415,7 +415,7 @@ If the pokemon changes so that it **no longer matches** your rule (for example a
 | `male` / `female` / `genderless` | Gender filter | `male` |
 | `template:<n>` | Alert template (see `!info templates`) | `template:2` |
 | `clean` | Auto-delete expired alerts | `clean` |
-| `edit` | Edit the original alert on updates instead of replying (5.3+) | `edit` |
+| `edit` | Edit the original alert on updates instead of replying (5.4+) | `edit` |
 | `@mention` | Discord: ping this user/role with the alert | `@Hunters` |
 | `everything` | All pokemon | `everything` |
 | `individually` | Track as individual rows | `individually` |
@@ -446,7 +446,7 @@ PVP ranks are limited by your admin's configuration: the worst rank you can ask 
     /untrack id:45
     ```
 
-`form:` is not accepted when removing — `!untrack <pokemon>` removes all forms; use `id:` to remove a single rule. In 5.3+ a rule keeps its ID when you edit it (re-running `!track` for the same pokemon with different filters), so an ID you noted earlier, a [rule mute](mute.md#muting-one-tracking-rule) and alert buttons keep working after the edit. `!untrack gen:N` and `!untrack <type>` remove rules for individual species only; they don't touch an `everything` catch-all rule.
+`form:` is not accepted when removing — `!untrack <pokemon>` removes all forms; use `id:` to remove a single rule. In 5.4+ a rule keeps its ID when you edit it (re-running `!track` for the same pokemon with different filters), so an ID you noted earlier, a [rule mute](mute.md#muting-one-tracking-rule) and alert buttons keep working after the edit. `!untrack gen:N` and `!untrack <type>` remove rules for individual species only; they don't touch an `everything` catch-all rule. `costume:` needs a pokemon, generation, type or `everything` beside it. See [How removing works](commands.md#how-removing-works).
 
 ### Removing other alert types
 
