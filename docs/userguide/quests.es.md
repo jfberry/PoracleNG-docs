@@ -39,7 +39,7 @@ Rastrea las misiones (tareas de investigación de campo) por sus recompensas: en
     /quest shiny spinda
     ```
 
-`all_pokemon` (y `all_items`, más abajo) se deben escribir con guion bajo. Junto con `everything`, son opciones masivas: si el administrador configura `everything_flag_permissions = "deny"`, solo los administradores pueden usarlas.
+`all_pokemon` (y `all_items`, más abajo) se deben escribir con guion bajo. Junto con `everything`, son opciones masivas: en algunos servidores, solo los administradores pueden usarlas.
 
 ## Recompensas de polvo estelar { #stardust-rewards }
 

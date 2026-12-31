@@ -361,7 +361,7 @@ Wenn du auf Discord in einem `!track`-Befehl einen Nutzer oder eine Rolle mit @ 
 | Nein | Eine neue Benachrichtigung als **Antwort im Thread** auf die ursprüngliche |
 | Ja | Die ursprüngliche Benachrichtigung wird **direkt bearbeitet** |
 
-Ändert sich das Pokémon so, dass es **nicht mehr zu deiner Regel passt** (zum Beispiel weil sich ein Ditto enttarnt, Form oder Geschlecht wechseln oder ein Wetterwechsel den Boost beendet), erhältst du eine Folgemeldung vom Typ `monsterChanged` — ebenfalls als Antwort im Thread oder, mit `edit`, als direkte Bearbeitung. So weißt du, dass die ursprüngliche Benachrichtigung nicht mehr stimmt. Dein Admin kann die Änderungsverfolgung abschalten (`pokemon_change_tracking`); dann kommen Updates als gewöhnliche neue Benachrichtigungen an.
+Ändert sich das Pokémon so, dass es **nicht mehr zu deiner Regel passt** (zum Beispiel weil sich ein Ditto enttarnt, Form oder Geschlecht wechseln oder ein Wetterwechsel den Boost beendet), erhältst du eine Folgemeldung vom Typ `monsterChanged` — ebenfalls als Antwort im Thread oder, mit `edit`, als direkte Bearbeitung. So weißt du, dass die ursprüngliche Benachrichtigung nicht mehr stimmt. Dein Admin kann die Änderungsverfolgung abschalten; dann kommen Updates als gewöhnliche neue Benachrichtigungen an.
 
 === "Discord"
 
@@ -377,7 +377,7 @@ Wenn du auf Discord in einem `!track`-Befehl einen Nutzer oder eine Rolle mit @ 
     ```
 
 !!! note "5.4+"
-    In 5.2.x wird `edit` bei `!track` zwar akzeptiert, Pokémon-Benachrichtigungen werden aber nicht bearbeitet. Ab 5.4 werden sie nur bearbeitet, solange die ursprüngliche Benachrichtigung noch frisch ist (standardmäßig 5 Minuten, `pokemon_edit_window_mins`) — ältere Benachrichtigungen bekommen stattdessen eine Antwort im Thread, damit das Update in einem vollen Kanal nicht weiter oben untergeht. Admins können das Bearbeiten für einen Benachrichtigungstyp auch zum Standard machen (`[tracking] default_edit`); `!tracked` zeigt diese Regeln dann auch ohne das Schlüsselwort `edit` als bearbeitbar an.
+    In 5.2.x wird `edit` bei `!track` zwar akzeptiert, Pokémon-Benachrichtigungen werden aber nicht bearbeitet. Ab 5.4 werden sie nur bearbeitet, solange die ursprüngliche Benachrichtigung noch frisch ist (auf den meisten Servern 5 Minuten) — ältere Benachrichtigungen bekommen stattdessen eine Antwort im Thread, damit das Update in einem vollen Kanal nicht weiter oben untergeht. Admins können das Bearbeiten für einen Benachrichtigungstyp auch zum Standard machen; `!tracked` zeigt diese Regeln dann auch ohne das Schlüsselwort `edit` als bearbeitbar an.
 
 ## Alle Optionen { #all-options }
 
@@ -422,7 +422,7 @@ Wenn du auf Discord in einem `!track`-Befehl einen Nutzer oder eine Rolle mit @ 
 
 Alte Schreibweisen ohne Doppelpunkt (`iv90`, `cp2000`, `d500`, `maxiv50`) werden weiterhin akzeptiert, empfohlen sind aber die Formen mit Doppelpunkt und Bereichen.
 
-PvP-Ränge werden durch die Konfiguration deines Admins begrenzt: Der schlechteste Rang, den du angeben kannst, ist auf `[pvp] filter_max_rank` gedeckelt, und die Mindest-WP für die Liga werden mindestens auf `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp` angehoben. Siehe [PvP-Tracking](pvp.md).
+Dein Server kann PvP-Filter begrenzen: Es kann einen schlechtesten erlaubten Rang und Mindest-WP für jede Liga geben. Siehe [PvP-Tracking](pvp.md).
 
 ## Tracking entfernen { #removing-tracks }
 

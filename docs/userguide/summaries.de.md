@@ -85,7 +85,7 @@ Du kannst in einem Befehl beliebig viele Zeiten angeben; zusammen beschreiben si
 
 ### Zeitzone { #timezone }
 
-Die Zeiten werden in der Zeitzone deines **Standorts** (`!location`) ausgewertet. Ist kein Standort festgelegt, gilt die `default_timezone` des Betreibers und ersatzweise die lokale Zeit des Servers. `!summary quest` zeigt, welche Zeitzone gilt und wie spät es dort gerade ist.
+Die Zeiten werden in der Zeitzone deines **Standorts** (`!location`) ausgewertet. Ist kein Standort festgelegt, gilt die Standardzeitzone des Servers. `!summary quest` zeigt, welche Zeitzone gilt und wie spät es dort gerade ist.
 
 ## Zeitplan prüfen { #checking-your-schedule }
 

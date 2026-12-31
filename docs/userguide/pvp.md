@@ -127,7 +127,7 @@ Specify a PVP level cap for calculations:
     ```
 
 !!! note
-    Available level caps depend on your admin's configuration (`[pvp] level_caps`). Use `cap:0` to match any configured cap. Asking for a cap that isn't configured is rejected with the list of valid caps.
+    Available level caps depend on your server. Use `cap:0` to match any of them. Asking for a cap your server doesn't use is rejected with the list of valid caps.
 
 ## Mega Evolution Ranks
 
@@ -150,21 +150,21 @@ PVP ranks can be calculated for a pokemon's mega evolution as well as its base f
 
 | Rule | Matches |
 |------|---------|
-| no `mega` | Base-form ranks only — unless your admin has turned on `[pvp] include_mega_evolution`, in which case mega ranks match too |
+| no `mega` | Base-form ranks only — unless your server includes megas by default, in which case mega ranks match too |
 | `mega` | Mega / temporary-evolution ranks only (any variant) |
 | `mega:x` / `mega:y` | Only that specific mega variant |
 
-The `mega` keywords always override the server's `include_mega_evolution` default.
+The `mega` keywords always override the server's default.
 
 !!! note
     `mega` only has an effect together with a league filter (`great:`, `ultra:`, `little:` …); on a non-PVP rule it is ignored. If you ask for `mega:x` / `mega:y` on a species that has no such mega form, the rule is still saved but the reply warns that it can never match.
 
 ## Server Limits
 
-Your admin's `[pvp]` settings bound what you can track:
+Your admin can set limits on what you can track:
 
-- **Worst rank** — the rank you ask for is capped at `filter_max_rank` (10 in the example config). With that setting `great:100` is stored as `great:10`.
-- **Minimum CP** — league rules are given a minimum CP of at least `filter_great_min_cp` / `filter_ultra_min_cp` / `filter_little_min_cp` (1400 / 2350 / 450 in the example config), even if you set a lower `greatcp:` etc.
+- **Worst rank** — if you ask for a worse rank than your server allows, the rule uses the server's limit. With a limit of 10, `great:100` is stored as `great:10`.
+- **Minimum CP** — your server can set a minimum CP for each league, which applies even if you set a lower `greatcp:` etc.
 - **Permission** — PVP tracking can be restricted to certain users or roles by your admin.
 
 ## Combining PVP with Other Filters

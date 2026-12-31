@@ -85,7 +85,7 @@ List as many times as you like in one command; together they describe the full w
 
 ### Timezone
 
-Times are evaluated in the timezone of your **location** (`!location`). With no location set, the operator's `default_timezone` is used, falling back to the server's local time. `!summary quest` shows which timezone applies and the current time there.
+Times are evaluated in the timezone of your **location** (`!location`). With no location set, the server's default timezone is used. `!summary quest` shows which timezone applies and the current time there.
 
 ## Checking Your Schedule
 

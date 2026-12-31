@@ -63,7 +63,7 @@ Par défaut, une règle d'arène ne se déclenche que lorsque l'arène change d'
     ```
 
 !!! note
-    `battle_changes` nécessite que l'admin ait défini `enable_gym_battle = true` dans la section de configuration `[tracking]` ; sinon, le bot répond « Battle changes tracking is not enabled ».
+    `battle_changes` n'est pas disponible sur tous les serveurs. Si votre admin ne l'a pas activé, le bot répond « Battle changes tracking is not enabled ».
 
 ### Suivre selon la distance ou la zone { #track-with-distance-areas }
 
@@ -97,7 +97,7 @@ Par défaut, une règle d'arène ne se déclenche que lorsque l'arène change d'
     /gym valor gym:central_park_fountain
     ```
 
-Si le nom correspond à plusieurs arènes, le bot les énumère (10 au maximum) avec leur ID. Les admins peuvent restreindre cette option avec la clé `specificgym` dans `command_security` ; sans cette clé, tout le monde peut l'utiliser.
+Si le nom correspond à plusieurs arènes, le bot les énumère (10 au maximum) avec leur ID. Votre admin peut réserver cette option à certaines personnes.
 
 !!! note
     Il n'y a pas d'option `ex` dans `!gym` : l'éligibilité EX est un filtre de raid ou d'œuf (`!raid level:5 ex`).
@@ -109,7 +109,7 @@ Si le nom correspond à plusieurs arènes, le bot les énumère (10 au maximum) 
 | `instinct` / `valor` / `mystic` / `harmony` (ou `yellow` / `red` / `blue` / `gray`) | Filtre d'équipe (nouvelle équipe) ; ne rien mettre pour toutes les équipes | `valor` |
 | `everything` | Une règle pour chacune des quatre équipes | `everything` |
 | `slot_changes` | Alerte aussi lors des changements de places de défenseur | `slot_changes` |
-| `battle_changes` | Alerte aussi quand l'arène est en combat (nécessite `enable_gym_battle`) | `battle_changes` |
+| `battle_changes` | Alerte aussi quand l'arène est en combat (pas sur tous les serveurs) | `battle_changes` |
 | `gym:<id\|name>` | Arène précise (tirets bas ou guillemets pour les noms en plusieurs mots) | `gym:hilltop_gym` |
 | `d:<n>` | Distance en mètres | `d:500` |
 | `location:<name>` | Distance depuis une position enregistrée (nécessite `d:`) | `location:Home` |
@@ -156,7 +156,7 @@ Suivez les modifications des PokéStops, des arènes et des stations : ajouts, 
     ```
 
 !!! note
-    Le suivi des forts est actif, sauf si l'admin le désactive avec `disable_fort_update = true` dans la section de configuration `[general]`.
+    Votre admin peut désactiver le suivi des forts pour tout le serveur.
 
 ### Type de fort { #fort-type }
 

@@ -163,7 +163,7 @@ Los prefijos en inglés se aceptan siempre; los traducidos a tu idioma también 
 
 ### Zona horaria { #timezone }
 
-Las programaciones se evalúan en la zona horaria de tu **ubicación** (`!location`). Si no has establecido ninguna, se usa el `default_timezone` del administrador y, en su defecto, la hora local del servidor. `!profile list` muestra qué zona horaria se aplica y qué hora es allí.
+Las programaciones se evalúan en la zona horaria de tu **ubicación** (`!location`). Si no has establecido ninguna, se usa la zona horaria predeterminada del servidor. `!profile list` muestra qué zona horaria se aplica y qué hora es allí.
 
 !!! tip
     `!summary quest settime` usa este mismo formato de horas para los [resúmenes de alertas programados](summaries.md#setting-a-delivery-schedule).

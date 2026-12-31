@@ -39,7 +39,7 @@ Track field research quests by their rewards — pokemon encounters, items, star
     /quest shiny spinda
     ```
 
-`all_pokemon` (and `all_items`, below) must be typed with the underscore. Together with `everything` they are bulk options: if the admin sets `everything_flag_permissions = "deny"`, only admins can use them.
+`all_pokemon` (and `all_items`, below) must be typed with the underscore. Together with `everything` they are bulk options: on some servers only admins can use them.
 
 ## Stardust Rewards
 

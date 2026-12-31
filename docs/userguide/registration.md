@@ -72,7 +72,7 @@ Or set a specific location:
 If your admin has configured auto-registration:
 
 - **Discord**: Users with specific roles are automatically registered when they receive the role
-- **Telegram**: If `register_on_start = true`, sending `/start` to the bot auto-registers you
+- **Telegram**: On some servers, sending `/start` to the bot registers you automatically
 
 ## Checking Your Status
 

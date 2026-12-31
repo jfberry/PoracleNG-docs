@@ -153,17 +153,6 @@ Indique quelles espèces se trouvent dans chaque niveau de rareté. À combiner 
 
 Ces taux reposent sur un échantillon propre au serveur : ils reflètent ce que le scanner de *votre* serveur a observé, et non les taux de base du jeu.
 
-## Recherches pour les admins { #admin-lookups }
-
-Les admins disposent aussi de :
-
-| Commande | Description |
-|---------|-------------|
-| `!info dts` | Récapitulatif des modèles DTS chargés, par type et par plateforme |
-| `!info translate <word>` | Déboguer une traduction : recherche d'un mot par clé, dans les deux sens |
-
-`!info poracle` et `!info config` sont devenus `!poracle-admin status` et `!poracle-admin config` ; les anciennes formes se contentent d'afficher un renvoi vers la nouvelle commande.
-
 ## Pages associées { #related }
 
 - [Suivi des Pokémon](pokemon.md) : `!track` utilise tout ce que `!info` affiche.

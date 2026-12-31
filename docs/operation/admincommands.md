@@ -462,3 +462,14 @@ DTS template type names also work as the type: `monster`, `egg`, `invasion`, `lu
 - `template:` picks a DTS template ID. If that template doesn't exist, the test is refused.
 - `language:` renders in another language.
 - Test data comes from the bundled `fallbacks/testdata.json`, merged with your own `config/testdata.json`. An entry with the same type and test ID in your file replaces the bundled one, and new entries are added. Timestamps are moved to the present, so test alerts don't show as already expired.
+
+## Info Lookups
+
+Two `!info` lookups are for admins only:
+
+| Command | Description |
+|---------|-------------|
+| `!info dts` | Summary of loaded DTS templates by type and platform |
+| `!info translate <word>` | Debug a translation: forward and reverse key lookup for a word |
+
+`!info poracle` and `!info config` have moved to `!poracle-admin status` and `!poracle-admin config`. The old forms only point to the new command.

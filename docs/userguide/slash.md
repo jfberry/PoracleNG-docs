@@ -6,12 +6,7 @@ If your server has slash commands enabled, type `/` in any channel where the bot
 
 ## Is It Enabled?
 
-Type `/` in the Poracle DM (or any channel where the bot is allowed). If you see Poracle commands in Discord's autocomplete list, it's enabled. If you don't, ask your admin to add this to `config.toml`:
-
-```toml
-[discord.slash_commands]
-enabled = true
-```
+Type `/` in the Poracle DM (or any channel where the bot is allowed). If you see Poracle commands in Discord's autocomplete list, it's enabled. If you don't, ask your admin whether they can turn it on.
 
 Existing `!` text commands keep working either way — slash is a parallel UI, not a replacement.
 
@@ -22,7 +17,6 @@ Existing `!` text commands keep working either way — slash is a parallel UI, n
 | Where you can use it | Channel or DM, both visible | Channel or DM — replies are **ephemeral** (only you see them, even in a channel) |
 | Discoverability | Memorise the syntax / use `!help` | Discord's UI shows options + descriptions |
 | Autocomplete | None | Pokemon names, forms, costumes, areas, templates, profiles, help topics all autocomplete |
-| Admin overrides | `user:` / `name:` for managing other users | Not supported — slash always targets yourself |
 | Filter syntax | `iv:90-100 d:500 great:1-10` | One option per filter (e.g. `iv: 90-100`, `distance: 500`, `great_rank: 10`) |
 
 Slash and text commands hit the **same backend**. A `/track` rule shows up in `!tracked`, can be removed with `!untrack`, and uses the same templates and areas as anything you set up with `!track`.
@@ -139,17 +133,16 @@ The `times` option takes one or more specs separated by commas (or spaces), usin
 
 ## Limitations
 
-- **No `user:` / `name:` overrides.** Slash always targets you personally — there's no admin-on-behalf-of-someone-else surface. Admins who need that keep using the text form.
 - **Replies are ephemeral.** Used in a channel or a DM, the response is visible only to you. Slash invocations are recorded in the operator's DM log channel if one is configured.
-- **Same restrictions as text.** `disabled_commands` and `command_security` apply to slash commands exactly as they do to `!` commands, and you must be registered (except for `/version`).
+- **Same restrictions as text.** If your admin has turned a command off or limited who can use it, that applies to the slash version too, and you must be registered (except for `/version`).
 - **Discord caps options at 25 per command.** Less-common text filters (moves, individual-stat ranges, CP/level, PVP mega, …) aren't surfaced as slash options — use the text form for those.
-- **Operator can restrict the surface.** Admins can choose a subset via `enable = [...]` in `[discord.slash_commands]`. If a particular command isn't showing up, that's why.
+- **Not every command may be offered.** Your admin can choose which slash commands to provide. If a particular command isn't showing up, that's why.
 
 ## Text-Only Commands
 
-These remain text-only — they're either admin operations or don't fit the slash model:
+These commands have no slash version:
 
-`!poracle`, `!poracle-test`, `!poracle-admin`, `!poracle-clean`, `!poracle-id`, `!poracle-emoji`, `!broadcast`, `!apply`, `!enable`, `!disable`, `!unregister`, `!channel`, `!webhook`, `!autocreate`, `!community`, `!role`, `!ask`, `!script`, `!userlist`, `!backup`, `!restore`, `!mute`, `!unmute`.
+`!poracle`, `!unregister`, `!mute`, `!unmute`, `!ask`, `!role`, `!script`.
 
 ## Related
 

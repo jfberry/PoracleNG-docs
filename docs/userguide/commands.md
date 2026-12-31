@@ -203,12 +203,7 @@ If your operator has enabled them, all the above (except admin-only ones) are al
 |---------|-------------|
 | `!ask <question>` | Describe what you want to track in plain English; the bot suggests the equivalent tracking command |
 
-`!ask` is available only when the operator has enabled it in `config.toml`:
-
-```toml
-[ai]
-enabled = true
-```
+`!ask` isn't available on every server; your admin has to turn it on.
 
 Example:
 
@@ -216,7 +211,7 @@ Example:
 !ask track any shiny pokemon within 2km of me
 ```
 
-The bot replies with a suggested `!track` command you can copy, edit, and send — it doesn't run the command for you. Operators can also enable `suggest_on_dm` in `[ai]` to have unrecognised DMs silently parsed as `!ask` queries.
+The bot replies with a suggested `!track` command you can copy, edit, and send — it doesn't run the command for you. On some servers the bot also does this for direct messages it doesn't recognise, without `!ask`.
 
 ## Common Options
 
@@ -247,13 +242,6 @@ From 5.4 every tracking command removes rules in the same way:
 
 !!! note "5.4+"
     Older builds treated a bare `!quest remove`, `!gym remove`, `!fort remove` or `!invasion remove` as "remove everything".
-
-!!! note "Words starting with `name` or `user`"
-    Admins can run a command for someone else with `user<ID>` / `user:<ID>` or `name<webhook>` / `name:<webhook>`. Any argument starting with `name` is still read that way, so a command containing a word such as an area called `Namesake` fails with a "webhook … not found" error unless a webhook has that name. In 5.4+ `user` only counts when a numeric ID follows (`user:123456`), so words like `Userton` are left alone. Older builds treated any word starting with `user` as an override too.
-
-## Testing
-
-`!poracle-test` (Telegram `/poracle-test`) is an **admin-only** command for sending sample alerts — see [Admin Commands](../operation/admincommands.md).
 
 ## Discord-Specific
 

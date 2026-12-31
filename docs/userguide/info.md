@@ -153,17 +153,6 @@ Lists which species are in each rarity tier. Pair with `rarity:` filters — e.g
 
 Sample-based and server-specific — the rates reflect what *your* server's scanner has observed, not in-game baseline rates.
 
-## Admin Lookups
-
-Admins also have:
-
-| Command | Description |
-|---------|-------------|
-| `!info dts` | Summary of loaded DTS templates by type and platform |
-| `!info translate <word>` | Debug a translation — forward/reverse key lookup for a word |
-
-`!info poracle` and `!info config` have moved to `!poracle-admin status` and `!poracle-admin config`; the old forms just print a pointer to the new command.
-
 ## Related
 
 - [Pokemon Tracking](pokemon.md) — `!track` uses everything `!info` returns.

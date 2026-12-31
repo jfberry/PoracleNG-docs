@@ -39,7 +39,7 @@ Suivez les études de terrain selon leurs récompenses : rencontres de Pokémon
     /quest shiny spinda
     ```
 
-`all_pokemon` (et `all_items`, plus bas) doit s'écrire avec le tiret bas. Avec `everything`, ce sont des options globales : si l'admin définit `everything_flag_permissions = "deny"`, seuls les admins peuvent les utiliser.
+`all_pokemon` (et `all_items`, plus bas) doit s'écrire avec le tiret bas. Avec `everything`, ce sont des options globales : sur certains serveurs, seuls les admins peuvent les utiliser.
 
 ## Poussières d'étoile { #stardust-rewards }
 

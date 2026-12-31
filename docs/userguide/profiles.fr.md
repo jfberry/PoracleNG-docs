@@ -163,7 +163,7 @@ Les préfixes anglais sont toujours acceptés ; les préfixes traduits dans vot
 
 ### Fuseau horaire { #timezone }
 
-Les programmations suivent le fuseau horaire de votre **position** (`!location`). Si vous n'avez pas défini de position, c'est le `default_timezone` de l'opérateur qui est utilisé ou, à défaut, l'heure locale du serveur. `!profile list` indique le fuseau horaire appliqué et l'heure qu'il y est.
+Les programmations suivent le fuseau horaire de votre **position** (`!location`). Si vous n'avez pas défini de position, c'est le fuseau horaire par défaut du serveur qui est utilisé. `!profile list` indique le fuseau horaire appliqué et l'heure qu'il y est.
 
 !!! tip
     La même syntaxe d'horaires est utilisée par `!summary quest settime` pour les [résumés d'alertes programmés](summaries.md#setting-a-delivery-schedule).

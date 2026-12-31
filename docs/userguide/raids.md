@@ -151,7 +151,7 @@ Team names: `instinct`/`yellow`, `valor`/`red`, `mystic`/`blue`, `harmony`/`gray
     /raid level:5 gym:central_park_fountain
     ```
 
-If the name matches several gyms the bot lists them (up to 10) with their IDs so you can re-run with the exact ID. Gym lookup needs the scanner database to be configured.
+If the name matches several gyms the bot lists them (up to 10) with their IDs so you can re-run with the exact ID. Looking up gyms by name isn't available on every server.
 
 ### Track by Move
 

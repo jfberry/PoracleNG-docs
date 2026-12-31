@@ -81,7 +81,7 @@ Your admin may limit how many areas you can select (5.4+). If an add would take 
 
 ### Show Areas on a Map
 
-If the operator has a static map provider configured, Poracle can draw your areas:
+If maps are set up on your server, Poracle can draw your areas:
 
 === "Discord"
 
@@ -114,7 +114,7 @@ Your **default location** is a single latitude/longitude used by any tracking ru
     ```
     !location 40.7128,-74.0060          # By coordinates
     !location 40.7128, -74.0060         # Spaces around the comma are fine (Google Maps copy/paste)
-    !location 10 Downing Street, London # By address (requires the operator to have a geocoder configured)
+    !location 10 Downing Street, London # By address (if your server supports address lookup)
     ```
 
 === "Telegram"
@@ -241,7 +241,7 @@ The override options interact with strict rules:
 | `area:` + `location:` | **rejected** — one or the other |
 | `location:` alone (no `d:`) | **rejected** — `location:` requires `d:` |
 
-If the operator has set a `default_distance`, it is applied to rules that have no `d:` — but never to rules with `area:`, so `area:` rules are not rejected by the distance/area rule above.
+If your server has a default distance, it is applied to rules that have no `d:` — but never to rules with `area:`, so `area:` rules are not rejected by the distance/area rule above.
 
 ### Seeing the Overrides on `!tracked`
 

@@ -203,12 +203,7 @@ Falls dein Betreiber sie aktiviert hat, gibt es alle oben genannten Befehle (au�
 |---------|-------------|
 | `!ask <question>` | Beschreibe in einfachem Englisch, was du tracken möchtest; der Bot schlägt den passenden Tracking-Befehl vor |
 
-`!ask` ist nur verfügbar, wenn der Betreiber es in `config.toml` aktiviert hat:
-
-```toml
-[ai]
-enabled = true
-```
+`!ask` gibt es nicht auf jedem Server; dein Admin muss es einschalten.
 
 Beispiel:
 
@@ -216,7 +211,7 @@ Beispiel:
 !ask track any shiny pokemon within 2km of me
 ```
 
-Der Bot antwortet mit einem Vorschlag für einen `!track`-Befehl, den du kopieren, anpassen und senden kannst — er führt den Befehl nicht für dich aus. Betreiber können in `[ai]` außerdem `suggest_on_dm` aktivieren, damit nicht erkannte Direktnachrichten im Hintergrund als `!ask`-Anfragen ausgewertet werden.
+Der Bot antwortet mit einem Vorschlag für einen `!track`-Befehl, den du kopieren, anpassen und senden kannst — er führt den Befehl nicht für dich aus. Auf manchen Servern macht der Bot das auch ohne `!ask` bei Direktnachrichten, die er nicht erkennt.
 
 ## Gemeinsame Optionen { #common-options }
 
@@ -247,13 +242,6 @@ Ab 5.4 entfernen alle Tracking-Befehle Regeln auf dieselbe Weise:
 
 !!! note "5.4+"
     Ältere Versionen behandelten ein alleinstehendes `!quest remove`, `!gym remove`, `!fort remove` oder `!invasion remove` als „alles entfernen“.
-
-!!! note "Wörter, die mit `name` oder `user` beginnen"
-    Admins können einen Befehl für jemand anderen ausführen: mit `user<ID>` / `user:<ID>` oder `name<webhook>` / `name:<webhook>`. Jedes Argument, das mit `name` beginnt, wird immer noch so gelesen. Ein Befehl mit einem solchen Wort, etwa einem Gebiet namens `Namesake`, schlägt daher mit der Fehlermeldung „webhook … not found“ fehl, sofern kein Webhook so heißt. Ab 5.4 zählt `user` nur noch, wenn eine numerische ID folgt (`user:123456`); Wörter wie `Userton` bleiben also unberührt. Ältere Versionen behandelten auch jedes Wort, das mit `user` beginnt, als eine solche Angabe.
-
-## Testen { #testing }
-
-`!poracle-test` (Telegram: `/poracle-test`) ist ein **reiner Admin-Befehl** zum Senden von Beispielbenachrichtigungen — siehe [Admin-Befehle](../operation/admincommands.md).
 
 ## Nur auf Discord { #discord-specific }
 

@@ -153,17 +153,6 @@ Listet auf, welche Arten zu welcher Seltenheitsstufe gehören. Kombiniere das mi
 
 Die Werte beruhen auf Stichproben und gelten nur für diesen Server — sie zeigen, was der Scanner *deines* Servers beobachtet hat, nicht die Grundraten im Spiel.
 
-## Abfragen für Admins { #admin-lookups }
-
-Admins haben außerdem:
-
-| Befehl | Beschreibung |
-|---------|-------------|
-| `!info dts` | Übersicht der geladenen DTS-Vorlagen nach Typ und Plattform |
-| `!info translate <word>` | Eine Übersetzung prüfen — Schlüsselsuche für ein Wort in beide Richtungen |
-
-`!info poracle` und `!info config` heißen jetzt `!poracle-admin status` und `!poracle-admin config`; die alten Formen geben nur noch einen Hinweis auf den neuen Befehl aus.
-
 ## Siehe auch { #related }
 
 - [Pokémon-Tracking](pokemon.md) — `!track` nutzt alles, was `!info` ausgibt.

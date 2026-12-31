@@ -3,7 +3,7 @@
 `!mute` silencia las alertas de un gimnasio, un Pokémon, un área, una Poképarada o una estación concretos, o todas las alertas a la vez, durante un tiempo limitado. A diferencia de `!stop` (que lo pausa todo) y de eliminar una regla de seguimiento, un silencio es **temporal** y tiene un **ámbito** concreto.
 
 !!! note "Los silencios no sobreviven a un reinicio"
-    `!mute` siempre está disponible: el administrador no tiene que activar nada. Los silencios se guardan solo en memoria, así que se pierden si Poracle se reinicia; si pasa, vuelve a ejecutar el comando.
+    Los silencios se guardan solo en memoria, así que se pierden si Poracle se reinicia; si pasa, vuelve a ejecutar el comando.
 
 ## Uso básico { #basic-usage }
 
@@ -124,9 +124,9 @@ La palabra del tipo no acota el silencio: `!raid mute gym "Hilltop Gym"` silenci
 
 ## Botones para silenciar { #mute-buttons }
 
-Algunas alertas pueden incluir también un botón **"Mute this gym (1h)"** (silenciar este gimnasio 1 h) o similar; al hacer clic, se ejecuta por ti el comando `!mute` correspondiente. El administrador tiene que activar los botones; consulta [Plantillas de alertas (DTS)](../configuration/dtsadvanced.md#interactive-buttons).
+Algunas alertas pueden incluir también un botón **"Mute this gym (1h)"** (silenciar este gimnasio 1 h) o similar; al hacer clic, se ejecuta por ti el comando `!mute` correspondiente. No todos los servidores tienen botones.
 
-Los administradores también pueden añadir un botón **Unsubscribe** (cancelar la suscripción), que borra de forma permanente las reglas de seguimiento que generaron esa alerta en lugar de silenciarlas (5.4+ para alertas de Pokémon y de forts).
+También puede haber un botón **Unsubscribe** (cancelar la suscripción), que borra de forma permanente las reglas de seguimiento que generaron esa alerta en lugar de silenciarlas (5.4+ para alertas de Pokémon y de forts).
 
 ## Quitar un silencio antes de tiempo { #removing-a-mute-early }
 
@@ -181,4 +181,3 @@ Los silencios caducados se limpian solos: solo necesitas `!unmute` para terminar
 
 - [`!stop` / `!start`](commands.md#registration-status): pausa indefinida de todas las alertas.
 - [`!tracked`](commands.md#registration-status): revisa las reglas de seguimiento y los silencios activos.
-- [Plantillas de alertas (DTS): botones interactivos](../configuration/dtsadvanced.md#interactive-buttons): los administradores pueden añadir a las alertas botones para silenciar con un clic.

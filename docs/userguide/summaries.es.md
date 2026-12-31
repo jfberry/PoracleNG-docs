@@ -85,7 +85,7 @@ Indica tantas horas como quieras en un mismo comando; entre todas forman el hora
 
 ### Zona horaria { #timezone }
 
-Las horas se evalúan en la zona horaria de tu **ubicación** (`!location`). Si no has establecido ninguna, se usa el `default_timezone` del administrador y, en su defecto, la hora local del servidor. `!summary quest` muestra qué zona horaria se aplica y qué hora es allí.
+Las horas se evalúan en la zona horaria de tu **ubicación** (`!location`). Si no has establecido ninguna, se usa la zona horaria predeterminada del servidor. `!summary quest` muestra qué zona horaria se aplica y qué hora es allí.
 
 ## Consultar tu horario { #checking-your-schedule }
 

@@ -3,7 +3,7 @@
 `!mute` silences alerts for a specific gym, pokemon, area, pokestop, station, or all alerts at once — for a time-bounded window. Unlike `!stop` (which pauses everything) and unlike removing a tracking rule, a mute is **temporary** and **scoped**.
 
 !!! note "Mutes don't survive a restart"
-    `!mute` is always available — there is nothing for the operator to switch on. Mutes are held in memory only, so they are lost if Poracle restarts; just re-run the command if that happens.
+    Mutes are held in memory only, so they are lost if Poracle restarts; just re-run the command if that happens.
 
 ## Basic Usage
 
@@ -124,9 +124,9 @@ The type word doesn't narrow the mute: `!raid mute gym "Hilltop Gym"` silences e
 
 ## Mute Buttons
 
-Some alerts may also include a **"Mute this gym (1h)"** button (or similar) — clicking it has the same effect as running the matching `!mute` command for you. Buttons must be enabled by the operator; see [Alert Templates (DTS)](../configuration/dtsadvanced.md#interactive-buttons).
+Some alerts may also include a **"Mute this gym (1h)"** button (or similar) — clicking it has the same effect as running the matching `!mute` command for you. Not every server has buttons.
 
-Operators can also add an **Unsubscribe** button, which permanently deletes the tracking rule(s) that produced that alert rather than muting them (5.4+ for pokemon and fort alerts).
+There may also be an **Unsubscribe** button, which permanently deletes the tracking rule(s) that produced that alert rather than muting them (5.4+ for pokemon and fort alerts).
 
 ## Removing a Mute Early
 
@@ -181,4 +181,3 @@ Expired mutes clean themselves up — you only need `!unmute` to end one early.
 
 - [`!stop` / `!start`](commands.md#registration-status) — indefinite pause across all alerts.
 - [`!tracked`](commands.md#registration-status) — review tracking rules and active mutes.
-- [Alert Templates (DTS) — Interactive Buttons](../configuration/dtsadvanced.md#interactive-buttons) — operators can attach one-click mute buttons to alerts.
